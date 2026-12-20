@@ -1,0 +1,31 @@
+{
+  "added_by_station": {
+    "francisco-2024": 24
+  },
+  "after": {
+    "commit": "fa96f773771aa551e7c33c748abbdfa5100d02b5",
+    "index": "ae0bc13ceb8cf18bafe3aba97956b20ffbcbf96d762244619ab33788c8562c39",
+    "report": "ac9505dc2993b58e37e0941357d3f044451072a3927a72a355f19f5bcb23e78e"
+  },
+  "before": {
+    "commit": "d3ac74c9d95cff9851615be86413f271663d4756",
+    "index": "4129b4824295a7a2a68ba7c4fbb34be0b14bd46c1387e7834c6b9d880877128d",
+    "report": "580579694eda73e057f21df61f716b7c5f164b8d27bc66a1a2a839eec0b597d9"
+  },
+  "handle": null,
+  "id": "wave-2024",
+  "kind": "work",
+  "previous_tasks": 0,
+  "protocol": "science-engine/change-1",
+  "published_tasks": 24,
+  "publisher": "seankd3/science-engine",
+  "question": "In 2024, did the latest wave height again beat the three-reading average for six-hour predictions at both Bodega Bay and Canaveral?",
+  "remaining_by_station": {
+    "bodega-2024": 24,
+    "canaveral-2024": 24
+  },
+  "repository": "seankd3/science-engine",
+  "scope": "Task receipts compared. Run volunteer.py verify for archive replay. No scientific conclusion follows from task counts.",
+  "status": "open",
+  "study": "e7551cdeccab53ffc43ba54ce2e0e6a0ff12aef6ab3619d105c051abf010f502"
+}

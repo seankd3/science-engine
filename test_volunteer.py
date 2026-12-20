@@ -1,6 +1,7 @@
 import copy
 import gzip
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -10,6 +11,7 @@ from unittest.mock import patch
 
 import catalog
 import exchange
+import follow
 import network
 import public_client
 import publisher
@@ -67,6 +69,39 @@ class Volunteer(unittest.TestCase):
         path.parent.mkdir(exist_ok=True)
         path.write_bytes(encode(batch))
         return path
+
+    def test_follow_distinguishes_receipts_from_conclusions(self):
+        base = self.root.parent / "base"
+        shutil.copytree(self.root / "public", base / "public")
+        original = public_client.Exchange(mirror=base)
+        batch, details = volunteer.run(
+            self.api, self.name, self.pin, "Reader", "first", 2
+        )
+        self.install(batch)
+        self.refresh()
+        change = follow.compare(original, self.api, "work", self.name, "Reader")
+        self.assertEqual(change["status"], "open")
+        self.assertEqual(change["new_profile_receipts"], details["receipts"])
+        self.assertEqual(change["remaining_by_station"], {"first": 22, "second": 24})
+        with self.assertRaisesRegex(ValueError, "earlier evidence"):
+            follow.compare(self.api, original, "work", self.name)
+        with (
+            patch.object(
+                self.api,
+                "profile",
+                return_value=encode(
+                    {
+                        "handle": "Reader",
+                        "work": {self.name: {"study": self.pin, "receipts": {}}},
+                    }
+                ),
+            ),
+            self.assertRaisesRegex(ValueError, "profile"),
+        ):
+            follow.compare(original, self.api, "work", self.name, "Reader")
+        self.api.index["repository"] = "South/sea"
+        with self.assertRaisesRegex(ValueError, "publisher"):
+            follow.compare(original, self.api, "work", self.name)
 
     def test_contribute_replay_finish(self):
         first, detail = volunteer.run(

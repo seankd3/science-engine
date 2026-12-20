@@ -4,6 +4,8 @@
 
 The [public exchange](PUBLIC.md) and [investigations](RESEARCH.md) implement part of this proposal. Anyone can read, copy and check published records. [Independent groups](NETWORK.md) can publish compatible records and make their own review decisions. Formal recognition and the rules for resolving disagreements across groups remain open questions.
 
+See the [architecture decision](ARCHITECTURE.md), [comparison with existing projects](architecture/precedents.md) and [cost model](architecture/operations.md) for implementation choices and tests.
+
 ## What participation should guarantee
 
 - **Access.** Keep reading, downloading and checking free. Give every question a plain-language entry point and an agent-readable equivalent. Publish reusable examples and document the limits on sharing data.

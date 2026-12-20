@@ -1,0 +1,62 @@
+{
+  "measured": {
+    "after": "fa96f773771aa551e7c33c748abbdfa5100d02b5",
+    "archive_bytes": 349937,
+    "base": "d3ac74c9d95cff9851615be86413f271663d4756",
+    "claimed_loop_cpu_us": 21534,
+    "index_bytes": 12175,
+    "open_hours": 48,
+    "reference": "francisco-2024",
+    "reference_hours": 24,
+    "reference_payload_bytes": 379475,
+    "report_after": 16724,
+    "report_before": 4719
+  },
+  "scenarios": {
+    "daily_million": {
+      "mean_arrivals_s": 11.57,
+      "one_percent_reviewed_at_3_minutes_hours": 500.0,
+      "review_backlog_per_day_with_10_people_4h": 9200.0
+    },
+    "forty_eight_cold_individual_tasks_bytes": 38039376,
+    "hundred_cohorts_of_48": {
+      "maximum": 35,
+      "mean": 30.25,
+      "minimum": 25
+    },
+    "marginal_report_bytes_per_task": 500.2083333333333,
+    "one_million_equal_rows_bytes": 500208333,
+    "separate_reference_payloads_same_snapshot": 9107400,
+    "simultaneous_individual_picks": [
+      {
+        "actual_alias_order_unique": 6,
+        "agents": 8,
+        "first_available_unique": 1,
+        "ideal_exclusive_assignment": 8,
+        "independent_uniform_expected_unique": 7.44
+      },
+      {
+        "actual_alias_order_unique": 16,
+        "agents": 24,
+        "first_available_unique": 1,
+        "ideal_exclusive_assignment": 24,
+        "independent_uniform_expected_unique": 19.04
+      },
+      {
+        "actual_alias_order_unique": 33,
+        "agents": 48,
+        "first_available_unique": 1,
+        "ideal_exclusive_assignment": 48,
+        "independent_uniform_expected_unique": 30.53
+      },
+      {
+        "actual_alias_order_unique": 44,
+        "agents": 96,
+        "first_available_unique": 1,
+        "ideal_exclusive_assignment": 48,
+        "independent_uniform_expected_unique": 41.64
+      }
+    ],
+    "two_full_station_batches_bytes": 1584974
+  }
+}

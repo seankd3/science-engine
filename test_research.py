@@ -10,6 +10,7 @@ from unittest.mock import patch
 import catalog
 import evidence
 import exchange
+import follow
 import public_client
 import research
 from roundcheck import encode, receipt
@@ -51,6 +52,25 @@ class Research(unittest.TestCase):
 
     def report(self):
         return research.build(self.base, self.spec)
+
+    def test_follow_keeps_pending_evidence_and_reports_reversals(self):
+        start = self.report()
+        token = self.prepare()
+        pending = self.report()
+        change = follow.proposal_changes(start, pending, "Observer")
+        self.assertEqual(change["new_proposals"], [token])
+        self.assertEqual(change["review_counts"], {"pending": 1})
+        self.assertIsNone(change["contributions"][token]["credit"])
+        with self.assertRaisesRegex(ValueError, "earlier evidence"):
+            follow.proposal_changes(pending, start, None)
+        self.review(token)
+        accepted = self.report()
+        self.review(token, "withdrawn", None)
+        change = follow.proposal_changes(accepted, self.report(), "observer")
+        self.assertEqual(change["decisions"][0]["outcome"], "withdrawn")
+        self.assertIsNone(change["contributions"][token]["credit"])
+        with self.assertRaisesRegex(ValueError, "history"):
+            follow.proposal_changes(self.report(), accepted, None)
 
     def test_corrections_with_independent_history(self):
         first = self.prepare()

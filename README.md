@@ -10,7 +10,7 @@ Prefer historical research? A ship's log could [help place a giant squid encount
 
 **[Find a test](public/v1/) · [Share data](https://github.com/seankd3/science-engine/issues/new?template=dataset.yml) · [Ask a question](https://github.com/seankd3/science-engine/issues/new?template=challenge.yml) · [Challenge a result](https://github.com/seankd3/science-engine/issues/new?template=evidence.yml)**
 
-Each suggested test says what to check, what would change either way and when to stop. When the public evidence changes, the suggestion expires until someone reassesses it. [Read the open science framework](OPEN_SCIENCE.md).
+Each suggested test says what to check, what would change either way and when to stop. When the public evidence changes, the suggestion expires until someone reassesses it. [Follow a question across releases](ARCHITECTURE.md#try-it-on-the-public-record) · [Architecture](ARCHITECTURE.md) · [Open science principles](OPEN_SCIENCE.md)
 
 ## Give your agent a question
 

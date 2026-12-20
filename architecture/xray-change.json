@@ -1,0 +1,44 @@
+{
+  "after": {
+    "commit": "50048bdd2cc92fb6fc64c88e19422faaa3a93025",
+    "index": "0e4746989dfc32056c19242d4a45f2ed45833c3481e400f29699bca280b08810",
+    "report": "02dcec36e8c06c9762fa8c2bde86ab65ef80c025a0c9d9840af0ec17383b62db"
+  },
+  "before": {
+    "commit": "cc4ddb79c0a8640a97aee8072990e68fd6b563e0",
+    "index": "5d3591a71e5e7efccbe60c5a4eb2b4a536e54ae0b9bab84a6f56eb91d4516bfa",
+    "report": "2daed6136ee48cd940e1bfd6d4fbc97b6d2fef01c0bd30c6c7732ca74ae5c266"
+  },
+  "contributions": {
+    "90ce1d119ba5463dba75dc66e7cb044a338b299e099895b527b9252e426d0632": {
+      "credit": null,
+      "outcome": "pending"
+    }
+  },
+  "decision_head": "4245934346ce8748d05da59f9813f6226812d72fd4f852bc02eed8b5faf67ef2",
+  "decisions": [],
+  "handle": "engine-audit",
+  "id": "xray-audit",
+  "kind": "question",
+  "new_proposals": [
+    "90ce1d119ba5463dba75dc66e7cb044a338b299e099895b527b9252e426d0632"
+  ],
+  "next_test": {
+    "basis": "02dcec36e8c06c9762fa8c2bde86ab65ef80c025a0c9d9840af0ec17383b62db",
+    "if_no": "If nearby emission explains the detection equally well, report what can be bounded for the proposed source and withhold a single-object amplitude.",
+    "if_yes": "If the proposed source can be isolated, report its flux uncertainty and request a comparison of matching energy bands and epochs before inferring variability.",
+    "skill": "image-analysis",
+    "stop": "Limit this pass to one observation. If event data, calibration or counts cannot distinguish the models, document that limit. Do not infer an identity from the nearest position alone.",
+    "test": "For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare 2CXO J121033.5+392433 with the nearby extended emission around 2CXO J121032.5+392420. Account for the telescope response during the slew, pointing error, exposure and background. State a decision rule before comparing single-source and blended models. Cite the files and selection used.",
+    "title": "Could the XMM slew separate the proposed source from its neighbors?"
+  },
+  "protocol": "science-engine/change-1",
+  "publisher": "seankd3/science-engine",
+  "question": "Does a reported brightness change survive a check of source identity, energy band and observation coverage?",
+  "repository": "seankd3/science-engine",
+  "review_counts": {
+    "pending": 1
+  },
+  "scope": "Proposal receipts and review history replayed. Scientific sources and reviewer independence require separate checks.",
+  "suggestion_changed": true
+}
