@@ -1,0 +1,68 @@
+{
+  "all_read_bytes": 7318310484,
+  "assumed_seconds": 300,
+  "clips": 100,
+  "collections": {
+    "kodiak-images": "50d92c2707492b2522b252fd0fd672e39135d6bd1cf3a408601cc5853ce8c29f",
+    "kodiak-videos": "81143f842ed00fb6335e6ece5431fa8b8609f0e88ceda3faa6dd3608d6ac2bd8"
+  },
+  "scenarios": [
+    {
+      "clips": 2,
+      "flagged": 1,
+      "margin_seconds": 0,
+      "read_bytes": 120318752,
+      "stable": 346
+    },
+    {
+      "clips": 2,
+      "flagged": 1,
+      "margin_seconds": 1,
+      "read_bytes": 120318752,
+      "stable": 346
+    },
+    {
+      "cases": [
+        {
+          "clips": [
+            "616b25030d56aae8d69c14b226f4ccf7af7a5bb9bfcba5d85255518063d28388",
+            "8e6ec40f14bd8231c52e1fea4b8364b0b8ff50ff7e62a184099ccc2f3688ac42"
+          ],
+          "still": "cd529ef87b761af42378d0dd3a73a3c626d80f378fa257552512d80af8ea970a"
+        },
+        {
+          "clips": [
+            "8e5e464b3e36e8aeca331b4f0fcab1968196609f3c0adc00aadc7e8db25dd9e3"
+          ],
+          "still": "16ac6107e88ba6cd90f1e3d9f04e15936470dd0037d32f8b0570cdaefb00be96"
+        }
+      ],
+      "clips": 3,
+      "flagged": 2,
+      "margin_seconds": 2,
+      "read_bytes": 192930010,
+      "stable": 345
+    },
+    {
+      "clips": 17,
+      "flagged": 9,
+      "margin_seconds": 5,
+      "read_bytes": 1207477696,
+      "stable": 338
+    },
+    {
+      "clips": 37,
+      "flagged": 25,
+      "margin_seconds": 10,
+      "read_bytes": 2658943131,
+      "stable": 322
+    }
+  ],
+  "scope": "Nominal windows from labels only. No measured durations, clock bounds or accuracy estimates.",
+  "start_spacing_seconds": {
+    "200": 1,
+    "299": 49,
+    "301": 49
+  },
+  "stills": 347
+}

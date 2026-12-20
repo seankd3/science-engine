@@ -137,6 +137,21 @@ Then give the next person a reason to join.
 
 Measure how much work the second group saves against its normal process, whether the correction holds on fresh data and what it cost both teams to check. If each new archive still needs a custom integration or an expert to reinterpret every flag, improve the handoff before adding more projects.
 
+### A concrete test of the design
+
+[The Kodiak pilot](audits/kodiak/) separates four things that are easy to confuse.
+
+| What has an address? | What can be reused? | What invalidates the reuse? |
+|---|---|---|
+| A source and its terms | A steward's link and [file index](COLLECTIONS.md) | A changed directory, access policy or description calls for a new review. |
+| A selection | Which camera, interval and files were eligible, how much they cost, which failed | A renamed or repacked file gets a new file ID. A matching content digest can still establish byte equality. |
+| An observation | A photo and the seconds of video that may show the same event | Two files, two methods or two computers can still describe one encounter. Keep the relationship uncertain until checked. |
+| A decision | Whether to offer the proposed video interval to a reviewer | A failed transfer test or a clock discrepancy can change the recommendation without erasing the original computation. |
+
+The key engineering choice is to let the **observation travel independently of the job**. A worker receives only the inputs, rule and cost limit it needs. The reviewer can recover the original scene. The project keeps its own interpretation. One archive can change its storage layout without manufacturing new encounters. Conversely, a different observation can be scientifically valuable even when a program returns exactly the same number.
+
+The ZIP reader and pilot implement retrieval and comparison. Grouping encounters and recording adoption by an archive are still open. Before funding an entire dive, compare a reviewer's ordinary filename lookup with content-assisted lookup on a preselected sample from another dive. Include bad clocks, missing footage and ordinary cases if available. Measure correct scenes found per reviewer minute and the rate of confident mistakes against independent scene judgments. If filenames work equally well, keep the cheaper method and use content search only for exceptions. Publish that outcome too.
+
 ## Try it on the public record
 
 [follow.py](follow.py) compares two selected releases. It makes read-only requests. In a trusted checkout, run either example with standard Python 3.10 or later.
@@ -155,7 +170,7 @@ A comparison does not authenticate a publisher, prove global consistency, establ
 
 ## How to build it without a rewrite
 
-**Shipped.** [Public snapshots](PUBLIC.md), [independent catalogs](NETWORK.md), [local agent API](AGENT_API.md), [review history](RESEARCH.md), [verified volunteer batches](COOPERATE.md), [release comparisons](follow.py), [instrument series](SERIES.md), [opt-in research profiles](RESEARCH.md#see-what-your-evidence-changed), [watchlists](WATCH.md), [local budget planning](ALLOCATE.md) and separate practice standings. Publishers still control their own releases. The public site has no live write service or verified identity provider.
+**Shipped.** [Public snapshots](PUBLIC.md), [independent catalogs](NETWORK.md), [local agent API](AGENT_API.md), [review history](RESEARCH.md), [verified volunteer batches](COOPERATE.md), [release comparisons](follow.py), [instrument series](SERIES.md), [opt-in research profiles](RESEARCH.md#see-what-your-evidence-changed), [watchlists](WATCH.md), [local budget planning](ALLOCATE.md), [recalculation packets](REPEAT.md), [selective archive reads](COLLECTIONS.md) and separate practice standings. Publishers still control their own releases. The public site has no live write service or verified identity provider.
 
 **Next pilot.** Pick a steward with authority to adopt a correction. Ask for one unresolved decision, a permitted data subset, a review budget and an explicit destination. For the marine example, first establish whether duplicated tracks materially change an existing count. Offer a small random sample with independent labels, then a targeted sample of suspected errors. Measure unique encounters, review time, false merges, missed splits and unusable footage. Return corrected intervals with stable references. No new-species inference follows from a detector anomaly.
 

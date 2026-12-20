@@ -1,0 +1,67 @@
+{
+  "clip": "EX2306_VID_20230824T210000Z_ROVHD_Low.mp4",
+  "frames": 300,
+  "hits": 8,
+  "inputs": "73e599e05c61ffbdd87938ae38c2bd98cdc376be219741f50a0173a8177eb6fd",
+  "member_bytes": 74647056,
+  "results": {
+    "EX2306_IMG_20230824T210032Z_ROVHD.jpg": {
+      "delta": 1,
+      "error_sum": 887,
+      "label_second": 32,
+      "second": 33,
+      "ties": 1
+    },
+    "EX2306_IMG_20230824T210138Z_ROVHD.jpg": {
+      "delta": 1,
+      "error_sum": 1549,
+      "label_second": 98,
+      "second": 99,
+      "ties": 1
+    },
+    "EX2306_IMG_20230824T210213Z_ROVHD.jpg": {
+      "delta": 0,
+      "error_sum": 1427,
+      "label_second": 133,
+      "second": 133,
+      "ties": 1
+    },
+    "EX2306_IMG_20230824T210244Z_ROVHD.jpg": {
+      "delta": 0,
+      "error_sum": 2674,
+      "label_second": 164,
+      "second": 164,
+      "ties": 1
+    },
+    "EX2306_IMG_20230824T210302Z_ROVHD.jpg": {
+      "delta": 0,
+      "error_sum": 1452,
+      "label_second": 182,
+      "second": 182,
+      "ties": 1
+    },
+    "EX2306_IMG_20230824T210341Z_ROVHD.jpg": {
+      "delta": 0,
+      "error_sum": 3069,
+      "label_second": 221,
+      "second": 221,
+      "ties": 1
+    },
+    "EX2306_IMG_20230824T210419Z_ROVHD.jpg": {
+      "delta": 0,
+      "error_sum": 1881,
+      "label_second": 259,
+      "second": 259,
+      "ties": 1
+    },
+    "EX2306_IMG_20230824T210422Z_ROVHD.jpg": {
+      "delta": 0,
+      "error_sum": 2916,
+      "label_second": 262,
+      "second": 262,
+      "ties": 1
+    }
+  },
+  "wrong_label_hits": 0,
+  "wrong_label_pairs": 56
+}

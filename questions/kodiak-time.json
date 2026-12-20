@@ -1,0 +1,16 @@
+{
+  "dataset": "kodiak-images",
+  "project": {
+    "title": "Can we locate a deep-sea still inside a dive video?",
+    "question": "Can an agent match the ROV frame grabs in an EX2306 Kodiak Slope window to their source seconds in the low-resolution video, using picture content alone, within two seconds of the archive labels?",
+    "already_known": [
+      "NOAA Ocean Exploration publishes frame grabs and low-resolution video clips separately for dive 01. They include several different cameras. Filename times are labels, with unknown clock calibration.",
+      "A correct alignment lets another observer check the surrounding footage. Stills selected by people need not represent the full dive."
+    ],
+    "method": "Fix one video and the corresponding camera and time interval before scoring. Exclude filenames, metadata and timestamps from the matching features. Report one integer second from the start of the clip or abstain for every still. Afterwards compare to the filename offsets. Score absolute differences up to two seconds inclusive. Count abstentions as misses and compare against all other label pairings.",
+    "acceptance": "Provide the exact archive and member fingerprints, data selection, matching rule, all predicted times, offsets, ties, exclusions and mismatched-label counts. Identify any prior access to the labels. Keep all eligible stills in the denominator. Report partial results explicitly.",
+    "limits": "An exploratory alignment check against archive labels. Neighboring frames can depict the same scene. Neither alignment nor visual similarity establishes a species, distinct encounters or population size. No sensitive locations or unpublished footage.",
+    "credit": "One reviewed new camera window or substantive correction per case. Replays and alternate methods on the same clip do not add independent observations.",
+    "appeal": "Cite the camera, file, decoded frame, time basis and discrepancy. Show how the result changes with the correction."
+  }
+}

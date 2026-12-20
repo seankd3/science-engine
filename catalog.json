@@ -18,6 +18,24 @@
                 "title": "Extend a historical observation list"
             }
         },
+        "kodiak-time": {
+            "dataset": "kodiak-images",
+            "kind": "evidence",
+            "project": {
+                "acceptance": "Provide the exact archive and member fingerprints, data selection, matching rule, all predicted times, offsets, ties, exclusions and mismatched-label counts. Identify any prior access to the labels. Keep all eligible stills in the denominator. Report partial results explicitly.",
+                "already_known": [
+                    "NOAA Ocean Exploration publishes frame grabs and low-resolution video clips separately for dive 01. They include several different cameras. Filename times are labels, with unknown clock calibration.",
+                    "A correct alignment lets another observer check the surrounding footage. Stills selected by people need not represent the full dive."
+                ],
+                "appeal": "Cite the camera, file, decoded frame, time basis and discrepancy. Show how the result changes with the correction.",
+                "credit": "One reviewed new camera window or substantive correction per case. Replays and alternate methods on the same clip do not add independent observations.",
+                "limits": "An exploratory alignment check against archive labels. Neighboring frames can depict the same scene. Neither alignment nor visual similarity establishes a species, distinct encounters or population size. No sensitive locations or unpublished footage.",
+                "method": "Fix one video and the corresponding camera and time interval before scoring. Exclude filenames, metadata and timestamps from the matching features. Report one integer second from the start of the clip or abstain for every still. Afterwards compare to the filename offsets. Score absolute differences up to two seconds inclusive. Count abstentions as misses and compare against all other label pairings.",
+                "question": "Can an agent match the ROV frame grabs in an EX2306 Kodiak Slope window to their source seconds in the low-resolution video, using picture content alone, within two seconds of the archive labels?",
+                "source": "https://oer.hpc.msstate.edu/okeanos/ex2306/ex2306-DIVE01-images.zip",
+                "title": "Can we locate a deep-sea still inside a dive video?"
+            }
+        },
         "marine-links": {
             "dataset": "record-pairs",
             "kind": "benchmark",
@@ -213,6 +231,28 @@
             "title": "San Francisco buoy 46026 \u00b7 2024 standard meteorology",
             "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
             "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46026h2024.txt.gz"
+        },
+        "kodiak-images": {
+            "attribution": "NOAA Ocean Exploration, Seascape Alaska 5, EX2306 dive 01, August 2023. Unofficial analysis.",
+            "bytes": null,
+            "format": "zip",
+            "notes": "Dive package linked by NCEI. Frame grabs and low-resolution clips have different selection procedures. Keep camera streams separate. Filenames alone cannot establish exact time alignment, independent encounters or detection probabilities.",
+            "rights": "NOAA Ocean Exploration video portal material is public domain. Use NOAA attribution. See https://oceanexplorer.noaa.gov/data/access/",
+            "sha256": null,
+            "title": "Kodiak Slope \u00b7 EX2306 dive 1 \u00b7 ROV and camera platform images",
+            "units": "UTC labels in filenames. Use the camera suffix to distinguish platforms.",
+            "url": "https://oer.hpc.msstate.edu/okeanos/ex2306/ex2306-DIVE01-images.zip"
+        },
+        "kodiak-videos": {
+            "attribution": "NOAA Ocean Exploration, Seascape Alaska 5, EX2306 dive 01, August 2023. Unofficial analysis.",
+            "bytes": null,
+            "format": "zip",
+            "notes": "Dive package linked by NCEI. Frame grabs and low-resolution clips have different selection procedures. Keep camera streams separate. Filenames alone cannot establish exact time alignment, independent encounters or detection probabilities.",
+            "rights": "NOAA Ocean Exploration video portal material is public domain. Use NOAA attribution. See https://oceanexplorer.noaa.gov/data/access/",
+            "sha256": null,
+            "title": "Kodiak Slope \u00b7 EX2306 dive 1 \u00b7 ROV and camera platform videos",
+            "units": "UTC labels in filenames. Use the camera suffix to distinguish platforms.",
+            "url": "https://oer.hpc.msstate.edu/okeanos/ex2306/ex2306-DIVE01-videos.zip"
         },
         "monterey-2022": {
             "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46042.",

@@ -22,6 +22,10 @@ Use a trusted Science Engine checkout and give the worker only the folder produc
 
 Find one independently recorded ship position or dated navigational entry for the Alecton on 30 November 1861. Compare its uncertainty with the reported bearing northeast of Tenerife. Cite the archive and page.
 
+**[Does the alignment work on the next five minutes of dive 01?](questions/kodiak-time.md)**
+
+For EX2306 on 2023-08-24 use the ROVHD low-resolution clip labeled 21&#58;04&#58;59 UTC. Include all eight ROVHD JPG labels from 21&#58;04&#58;59 inclusive to 21&#58;09&#58;59 exclusive. Lock predictions using only pixels, then compare to filename seconds relative to 21&#58;04&#58;59. Can at least seven match within two seconds? Provide all errors and the 56 wrong-label comparisons. See audits/kodiak/README.md for packet, costs and scoring.
+
 **[Did days with one missing observation have larger observed waves?](questions/wave-peaks.md)**
 
 Use all 133 dates with exactly one missing minute-40 WVHT value at Monterey in 2022. Compare each 23-hour maximum with the mean maximum on complete dates in the same UTC month after hiding that same hour. Is the mean paired difference positive? Give each matched gap date one vote. Report matched and unmatched counts, monthly means, the overall difference and its range after leaving out each month in turn.
@@ -33,6 +37,7 @@ For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare
 ## Investigations
 
 - [`canary-squid`](questions/canary-squid.md) · Which pre-2000 Canary Islands giant squid encounters can be documented beyond this two-event starting list?
+- [`kodiak-time`](questions/kodiak-time.md) · Can an agent match the ROV frame grabs in an EX2306 Kodiak Slope window to their source seconds in the low-resolution video, using picture content alone, within two seconds of the archive labels?
 - [`wave-peaks`](questions/wave-peaks.md) · Does a six-reading schedule chosen from three 2023 buoy archives still capture the largest hourly significant wave height within 25 cm on at least 90% of complete days per station in a different year?
 - [`xray-audit`](questions/xray-audit.md) · Does a reported brightness change survive a check of source identity, energy band and observation coverage?
 
@@ -53,6 +58,8 @@ For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare
 - [`canaveral-waves`](../../datasets/canaveral-waves.json) · Canaveral buoy 41009 · 2023 standard meteorology · 8677/8760 usable samples
 - [`cmp-field`](../../datasets/cmp-field.json) · XMM-Newton slew 9328500003 and Chandra entries in its field
 - [`francisco-2024`](../../datasets/francisco-2024.json) · San Francisco buoy 46026 · 2024 standard meteorology
+- [`kodiak-images`](../../datasets/kodiak-images.json) · Kodiak Slope · EX2306 dive 1 · ROV and camera platform images · [486 files](collections/kodiak-images.json) · 189,165,397 archive bytes
+- [`kodiak-videos`](../../datasets/kodiak-videos.json) · Kodiak Slope · EX2306 dive 1 · ROV and camera platform videos · [235 files](collections/kodiak-videos.json) · 14,957,179,763 archive bytes
 - [`monterey-2022`](../../datasets/monterey-2022.json) · NDBC buoy 46042 · 2022 standard meteorology · 8329/8760 usable samples
 - [`monterey-waves`](../../datasets/monterey-waves.json) · Monterey buoy 46042 · 2023 standard meteorology · 7694/8760 usable samples
 - [`record-pairs`](../../datasets/record-pairs.json) · Simulated archive crossmatches

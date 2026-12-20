@@ -20,9 +20,9 @@
     }
   },
   "datasets": {
-    "bytes": 22720,
+    "bytes": 25259,
     "path": "datasets.json",
-    "sha256": "467b651d2243f3b660252021e4dc2c015fff2dcc9ebab85f3270f43b85f973eb"
+    "sha256": "a95cb1f99057539b7fbc7cf67497edb854dd3c9c35e0ec1556ce06f950495f03"
   },
   "guide": "../../CONTRIBUTING.md",
   "leaderboard": {
@@ -55,6 +55,35 @@
         "bytes": 4401,
         "path": "questions/canary-squid.json",
         "sha256": "deb8fd2b1ae97a92bb81d4a578230eab56d4d4207b808eceb9a04163e2a7f015"
+      }
+    },
+    "kodiak-time": {
+      "context_sha256": "2fc335c5c7ce522d9b3648fbe5e6b860e3e05ad4c6636b6464656a0668fe8cb0",
+      "dataset": "kodiak-images",
+      "guide": {
+        "bytes": 4752,
+        "path": "questions/kodiak-time.md",
+        "sha256": "11dc9d12f81ab3902cba528148800459a7ddcefa7d9aee69f7589b9f1125fedc"
+      },
+      "next": {
+        "basis": "1f3b9fbde59dc89807f917f9b67611e32a1b8d3e0a46d864b3ac138221b41427",
+        "if_no": "Identify the largest discrepancies. Check cuts, repeated scenes and video timing. Preserve the original predictions before trying another method.",
+        "if_yes": "Report whether a still could match an adjacent scene as well. Provide the offsets and ambiguous cases for a future camera comparison.",
+        "skill": "video-alignment",
+        "stop": "Use only the specified window and camera. Treat absent inputs as missing data. No new tuning on the evaluation labels, species identification or animal counting.",
+        "test": "For EX2306 on 2023-08-24 use the ROVHD low-resolution clip labeled 21:04:59 UTC. Include all eight ROVHD JPG labels from 21:04:59 inclusive to 21:09:59 exclusive. Lock predictions using only pixels, then compare to filename seconds relative to 21:04:59. Can at least seven match within two seconds? Provide all errors and the 56 wrong-label comparisons. See audits/kodiak/README.md for packet, costs and scoring.",
+        "title": "Does the alignment work on the next five minutes of dive 01?"
+      },
+      "question": "Can an agent match the ROV frame grabs in an EX2306 Kodiak Slope window to their source seconds in the low-resolution video, using picture content alone, within two seconds of the archive labels?",
+      "report": {
+        "bytes": 3994,
+        "path": "questions/kodiak-time.json",
+        "sha256": "1f3b9fbde59dc89807f917f9b67611e32a1b8d3e0a46d864b3ac138221b41427"
+      },
+      "uses": {
+        "bytes": 1604,
+        "path": "questions/kodiak-time/uses.json",
+        "sha256": "da875d33a996cc7b03bbc913663755ebce20c5dd54ef43d0af334f4eebc5fdc2"
       }
     },
     "wave-peaks": {

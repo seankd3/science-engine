@@ -1,0 +1,13 @@
+{
+  "context_sha256": "2fc335c5c7ce522d9b3648fbe5e6b860e3e05ad4c6636b6464656a0668fe8cb0",
+  "proposal": {
+    "claim": "On EX2306 dive 01, a content search matched all eight eligible ROVHD stills from the 21:00 UTC window on August 24, 2023 within two seconds of the filename offsets. Six matched the labeled second and two were one second later. No wrong-label pair out of 56 was within tolerance.",
+    "handle": "engine-audit",
+    "locator": "Kodiak Slope, Dive 01, EX2306_VID_20230824T210000Z_ROVHD_Low.mp4. All eight ROVHD still labels in [21:00, 21:05) UTC. See audits/kodiak/inputs.json and result.json for fingerprints and individual predictions.",
+    "method": "Use one frame per second, 32 by 18 grayscale, area scaling. Compare every still against all 300 frames using summed absolute pixel differences. Choose the earliest minimum. Score the returned second against the filename offset and every alternative label.",
+    "question_sha256": "badb1513a1dab606af05317ebd271e2af7e1f103cb04bde3b38820e63cbb03cf",
+    "source": "https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ex2306/",
+    "uncertainty": "First-party exploratory analysis. The window contains the closest pair of ROVHD still labels in this archive. The analyst saw filenames. Timing labels are not ground truth. Reused frames and wrong-label comparisons are dependent. No test of species recognition."
+  },
+  "relation": null
+}

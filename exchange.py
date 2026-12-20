@@ -8,6 +8,7 @@ from pathlib import Path
 import buoy
 import catalog
 import influence
+import parts
 import publisher
 import repeat
 import research
@@ -122,6 +123,9 @@ def render_board(standings, boards, index, sources):
     )
     for ident, item in sources.items():
         suffix = ""
+        if "collection" in item:
+            collection = item["collection"]
+            suffix = f" · [{collection['files']:,} files]({collection['listing']['path']}) · {collection['archive_bytes']:,} archive bytes"
         if "series" in item:
             stats = item["series"]["coverage"]
             suffix = f" · {stats['usable']}/{stats['slots']} usable samples"
@@ -364,6 +368,7 @@ def datasets(rounds, studies, add, work=None):
                 spec, info, read(path, MAX_PACKET)
             )
     require(not definitions, "unknown series dataset")
+    parts.publish(records, add)
     return records
 
 

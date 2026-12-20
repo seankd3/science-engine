@@ -1,0 +1,11 @@
+{
+    "attribution": "NOAA Ocean Exploration, Seascape Alaska 5, EX2306 dive 01, August 2023. Unofficial analysis.",
+    "bytes": null,
+    "format": "zip",
+    "notes": "Dive package linked by NCEI. Frame grabs and low-resolution clips have different selection procedures. Keep camera streams separate. Filenames alone cannot establish exact time alignment, independent encounters or detection probabilities.",
+    "rights": "NOAA Ocean Exploration video portal material is public domain. Use NOAA attribution. See https://oceanexplorer.noaa.gov/data/access/",
+    "sha256": null,
+    "title": "Kodiak Slope \u00b7 EX2306 dive 1 \u00b7 ROV and camera platform images",
+    "units": "UTC labels in filenames. Use the camera suffix to distinguish platforms.",
+    "url": "https://oer.hpc.msstate.edu/okeanos/ex2306/ex2306-DIVE01-images.zip"
+}

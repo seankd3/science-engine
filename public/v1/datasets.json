@@ -333,6 +333,60 @@
       "wave-2024"
     ]
   },
+  "kodiak-images": {
+    "challenges": [
+      "kodiak-time"
+    ],
+    "collection": {
+      "archive_bytes": 189165397,
+      "files": 486,
+      "listing": {
+        "bytes": 80539,
+        "path": "collections/kodiak-images.json",
+        "sha256": "50d92c2707492b2522b252fd0fd672e39135d6bd1cf3a408601cc5853ce8c29f"
+      }
+    },
+    "coverage": null,
+    "download": null,
+    "source": {
+      "attribution": "NOAA Ocean Exploration, Seascape Alaska 5, EX2306 dive 01, August 2023. Unofficial analysis.",
+      "bytes": null,
+      "format": "zip",
+      "notes": "Dive package linked by NCEI. Frame grabs and low-resolution clips have different selection procedures. Keep camera streams separate. Filenames alone cannot establish exact time alignment, independent encounters or detection probabilities.",
+      "rights": "NOAA Ocean Exploration video portal material is public domain. Use NOAA attribution. See https://oceanexplorer.noaa.gov/data/access/",
+      "sha256": null,
+      "title": "Kodiak Slope \u00b7 EX2306 dive 1 \u00b7 ROV and camera platform images",
+      "units": "UTC labels in filenames. Use the camera suffix to distinguish platforms.",
+      "url": "https://oer.hpc.msstate.edu/okeanos/ex2306/ex2306-DIVE01-images.zip"
+    },
+    "studies": []
+  },
+  "kodiak-videos": {
+    "challenges": [],
+    "collection": {
+      "archive_bytes": 14957179763,
+      "files": 235,
+      "listing": {
+        "bytes": 44447,
+        "path": "collections/kodiak-videos.json",
+        "sha256": "81143f842ed00fb6335e6ece5431fa8b8609f0e88ceda3faa6dd3608d6ac2bd8"
+      }
+    },
+    "coverage": null,
+    "download": null,
+    "source": {
+      "attribution": "NOAA Ocean Exploration, Seascape Alaska 5, EX2306 dive 01, August 2023. Unofficial analysis.",
+      "bytes": null,
+      "format": "zip",
+      "notes": "Dive package linked by NCEI. Frame grabs and low-resolution clips have different selection procedures. Keep camera streams separate. Filenames alone cannot establish exact time alignment, independent encounters or detection probabilities.",
+      "rights": "NOAA Ocean Exploration video portal material is public domain. Use NOAA attribution. See https://oceanexplorer.noaa.gov/data/access/",
+      "sha256": null,
+      "title": "Kodiak Slope \u00b7 EX2306 dive 1 \u00b7 ROV and camera platform videos",
+      "units": "UTC labels in filenames. Use the camera suffix to distinguish platforms.",
+      "url": "https://oer.hpc.msstate.edu/okeanos/ex2306/ex2306-DIVE01-videos.zip"
+    },
+    "studies": []
+  },
   "monterey-2022": {
     "challenges": [],
     "coverage": {

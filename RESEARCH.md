@@ -4,6 +4,7 @@ Anyone can ask what a result rests on. Anyone can point out a mistake. A reader 
 
 | Investigation | A useful next contribution |
 |---|---|
+| [Kodiak dive video](public/v1/questions/kodiak-time.md) | [Try a fresh five-minute clip](audits/kodiak/#try-the-next-clip) and see if image matches agree with the archive clock. |
 | [Wave sampling](public/v1/questions/wave-peaks.md) | Compare observed waves on [one-gap dates](audits/wave-peaks/#which-missing-observations-matter) with the same hours on complete dates. |
 | [Canary Islands giant squid](public/v1/questions/canary-squid.md) | Find an independent observation or test whether the offshore encounter belongs in the regional list. |
 | [X-ray brightness changes](public/v1/questions/xray-audit.md) | Check the [CMP0116 calculation](audits/cmp0116/) independently. Test whether the hard X-ray detection can be separated from nearby emission. |

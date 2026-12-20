@@ -22,7 +22,17 @@ from public_client import (
 PROTOCOL = "science-engine/directory-1"
 MAX_SOURCES = 16
 MAX_FEED = 2 * 1024 * 1024
-KINDS = ("repeat", "work", "next", "round", "question", "study", "dataset", "series")
+KINDS = (
+    "collection",
+    "repeat",
+    "work",
+    "next",
+    "round",
+    "question",
+    "study",
+    "dataset",
+    "series",
+)
 ERRORS = (
     ValueError,
     KeyError,
@@ -142,6 +152,30 @@ def inventory(api):
             )
             key = doc["sha256"]
         downloads[name] = count
+        if "collection" in item:
+            group = item["collection"]
+            listing = group["listing"]
+            length = size(listing, f"collections/{name}.json", MAX_FEED)
+            require(
+                source["format"] == "zip"
+                and doc is None
+                and type(group["files"]) is int
+                and 1 <= group["files"] <= 4096
+                and type(group["archive_bytes"]) is int
+                and 0 < group["archive_bytes"] <= 2**50,
+                "invalid collection",
+            )
+            yield (
+                "collection",
+                listing["sha256"],
+                dict(
+                    id=name,
+                    label=source["title"],
+                    files=group["files"],
+                    archive_bytes=group["archive_bytes"],
+                    input_bytes=length,
+                ),
+            )
         if "series" in item:
             series = item["series"]
             spec = series["definition"]
