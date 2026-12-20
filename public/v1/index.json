@@ -18,8 +18,39 @@
     "path": "leaderboard.json",
     "sha256": "87e885cb71f29068aa58eecda2bd93896225208b444f54b5b6d98757c5deba3b"
   },
-  "limits": "Public practice data. No private hosted rounds, evidence proposals or local profiles.",
+  "limits": "Public practice results and opt-in research records. Local proposals, hosted rounds and private profiles stay on their node.",
   "protocol": "science-engine/public-v1",
+  "questions": {
+    "canary-squid": {
+      "dataset": "squid-records",
+      "guide": {
+        "bytes": 3660,
+        "path": "questions/canary-squid.md",
+        "sha256": "2103984399d30e782a176b018cdbbe06a5ccefc7b47198c9a8877dadf75d75a9"
+      },
+      "question": "Which pre-2000 Canary Islands giant squid encounters can be documented beyond this two-event starting list?",
+      "report": {
+        "bytes": 4401,
+        "path": "questions/canary-squid.json",
+        "sha256": "deb8fd2b1ae97a92bb81d4a578230eab56d4d4207b808eceb9a04163e2a7f015"
+      }
+    },
+    "xray-audit": {
+      "dataset": "xray",
+      "guide": {
+        "bytes": 1206,
+        "path": "questions/xray-audit.md",
+        "sha256": "a48b2a21781621e89bb7a3dfa91eea38929b789d64dd1d0bfd0e7e30e0812fcd"
+      },
+      "question": "Does a reported brightness change survive a check of source identity, energy band and observation coverage?",
+      "report": {
+        "bytes": 1662,
+        "path": "questions/xray-audit.json",
+        "sha256": "2daed6136ee48cd940e1bfd6d4fbc97b6d2fef01c0bd30c6c7732ca74ae5c266"
+      }
+    }
+  },
+  "research_guide": "../../RESEARCH.md",
   "rounds": {
     "marine-links": {
       "cases": 64,

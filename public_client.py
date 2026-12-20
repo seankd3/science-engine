@@ -98,6 +98,34 @@ class Exchange:
         suffix = ".txt.gz" if source["format"] == "ndbc-stdmet-gzip-v1" else ".csv"
         return self.checked(info, "../../data/" + name + suffix)
 
+    def question(self, name):
+        require(re.fullmatch("[a-z0-9][a-z0-9-]{1,63}", name), "invalid question ID")
+        item = self.index["questions"][name]
+        raw = self.checked(item["report"], f"questions/{name}.json")
+        report = json.loads(raw)
+        spec = report["context"]
+        require(
+            spec["id"] == name
+            and spec["dataset"] == item["dataset"]
+            and spec["project"]["question"] == item["question"],
+            "wrong question",
+        )
+        source = json.loads(self.datasets())[spec["dataset"]]["source"]
+        fingerprint = digest(
+            (
+                json.dumps(
+                    source, sort_keys=True, separators=(",", ":"), allow_nan=False
+                )
+                + "\n"
+            ).encode()
+        )
+        require(
+            spec["dataset_record_sha256"] == fingerprint
+            and spec["project"]["source"] == source["url"],
+            "question source changed",
+        )
+        return raw
+
     def standings(self):
         return self.checked(self.index["leaderboard"], "leaderboard.json")
 
@@ -155,6 +183,7 @@ def main():
     cli.add_argument("--pin", help="expected SHA-256 of the index")
     cmds = cli.add_subparsers(dest="action", required=True)
     for action in (
+        "question",
         "coverage",
         "datasets",
         "data",
@@ -166,7 +195,7 @@ def main():
         "replay",
     ):
         cmd = cmds.add_parser(action)
-        if action in ("coverage", "data", "fetch", "board", "replay"):
+        if action in ("question", "coverage", "data", "fetch", "board", "replay"):
             cmd.add_argument("name")
         if action == "profile":
             cmd.add_argument("handle")
@@ -174,6 +203,8 @@ def main():
             cmd.add_argument("--receipt")
     args = cli.parse_args()
     api = Exchange(args.ref, args.pin)
+    if args.action == "question":
+        return api.question(args.name)
     if args.action == "coverage":
         return api.coverage(args.name)
     if args.action == "datasets":

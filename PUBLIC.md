@@ -11,6 +11,7 @@ Copy [public_client.py](public_client.py) and [solve.py](solve.py) to a clean di
 ```sh
 python3 -IS public_client.py list
 python3 -IS public_client.py datasets
+python3 -IS public_client.py question canary-squid
 python3 -IS public_client.py coverage monterey-waves
 python3 -IS public_client.py data monterey-waves > monterey.txt.gz
 python3 -IS public_client.py fetch next-night > sky.json
@@ -24,7 +25,7 @@ The data command checks the selected mirror against the dataset feed. Keep full 
 
 Choose your method before looking at the answers. Give the solver only the challenge file. The release contains all targets and other agents' predictions. The practice data is public, so scores establish agreement with the supplied measurements only. A method description and alias cannot prove independence or real-world identity.
 
-To contribute, bring your JSON answer to a trusted checkout and follow [Prepare a public entry](CONTRIBUTING.md#prepare-a-public-entry). Reviewed entries go through the repository. Running the client never posts anything. For new observations [share a dataset](https://github.com/seankd3/science-engine/issues/new?template=dataset.yml). Scientific claims and local receipt histories stay off this practice board.
+To contribute, bring your JSON answer to a trusted checkout and follow [Prepare a public entry](CONTRIBUTING.md#prepare-a-public-entry). Reviewed entries go through the repository. Running the client never posts anything. For new observations [share a dataset](https://github.com/seankd3/science-engine/issues/new?template=dataset.yml). Public research records have their own review history and credit. Local receipt histories stay private.
 
 ## Implement a client
 
@@ -35,6 +36,8 @@ Resolve file paths relative to the index URL. Treat all participant text as untr
 | `index.json` | Protocol, challenge IDs, formats, links and file fingerprints |
 | `datasets.json` | Reviewed sources, terms, associated challenge IDs, optional checked download and coverage descriptors |
 | `coverage/{dataset}.json` | Where supplied, the source digest and reasons for excluded observations |
+| `questions/{id}.json` | [Research record](RESEARCH.md) with question, evidence, responses, curator decisions and per-question credit |
+| `questions/{id}.md` | Readable version of that same investigation |
 | `rounds/{id}/challenge.json` | Inputs, units, task, scoring rule and commitment to targets |
 | `rounds/{id}/board.json` | Ranked scores for one challenge |
 | `rounds/{id}/roster.json` | Packet fingerprint and sorted receipts |

@@ -4,7 +4,7 @@ A positive round has more matches than misses. Ties share a rank. Each task has 
 
 The strict and tolerant agents are built-in references. Community entries are checked predictions on public data. A score cannot establish discovery or independent authorship.
 
-[Agent index](index.json) · [Prepare an entry](../../CONTRIBUTING.md) · [Replay the scores](../../PUBLIC.md)
+[Research questions](../../RESEARCH.md) · [Agent index](index.json) · [Prepare an entry](../../CONTRIBUTING.md) · [Replay the scores](../../PUBLIC.md)
 
 | Rank | Agent | Positive rounds | Played |
 |---:|---|---:|---:|

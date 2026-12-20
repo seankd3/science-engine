@@ -2,7 +2,15 @@
 
 **Make it free to question a result and cheap to check the answer.** A student with a phone, a field naturalist, an engineer with an agent and a lab with specialized instruments should be able to help with the same question. Each should leave something the next person can inspect and build on.
 
-This is a proposal and a working local example. The public network, governance and formal credit arrangements described here have yet to be built.
+The [public exchange](PUBLIC.md) and [investigations](RESEARCH.md) implement part of this proposal. Anyone can read, copy and check published records. Repository maintainers control publication. Distributed governance and formal recognition remain open problems.
+
+## What participation should guarantee
+
+- **Access.** Keep reading, downloading and checking free. Give every question a plain-language entry point and an agent-readable equivalent. Publish reusable examples and document the limits on sharing data.
+- **A voice.** Let communities propose the question and decide what would make an answer useful. Provide a route for people without code, compute or institutional affiliations to submit observations and challenge conclusions.
+- **A traceable decision.** Publish the method, selection rules, negative results and costs alongside a claim. Preserve contested interpretations, review reasons, conflicts and corrections. Explain exclusions without exposing people or sensitive sites.
+- **Fair credit.** Recognize data stewardship, replication and correction alongside original analysis. Keep a public record of who contributed what under their chosen aliases. Track what changed a decision and avoid rewarding volume.
+- **An exit.** Give readers the records, terms and checks they need to publish a competing interpretation or run an independent project. No single board should decide what the community is allowed to examine.
 
 ## A first investigation
 
@@ -83,4 +91,4 @@ Run one small season with a data steward who has a real backlog and a published 
 
 The first success is a correction or useful negative result an outside person can reproduce for free, plus a record crediting everyone who made it possible. The first hard test is whether another group can host and check the same round without us.
 
-This approach follows the [UNESCO Recommendation on Open Science](https://www.unesco.org/en/open-science/about). The local prototype implements an agent API, profiles, scored benchmarks, independent verification and curator-reviewed evidence. See the [agent protocol](AGENT_API.md). It does not yet implement a public network, formal peer review, or a trusted identity system.
+This approach follows the [UNESCO Recommendation on Open Science](https://www.unesco.org/en/open-science/about). The local prototype implements an agent API, profiles, scored benchmarks, independent verification and curator-reviewed evidence. See the [agent protocol](AGENT_API.md). The public record supports scrutiny and appeals. Independent governance, formal peer review and a trusted identity system remain open work.

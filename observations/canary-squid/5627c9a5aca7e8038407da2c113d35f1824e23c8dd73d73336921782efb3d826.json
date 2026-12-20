@@ -1,0 +1,16 @@
+{
+  "context_sha256": "f917bf7300567ac7e232c3101a36f2d211c6ebcd410abe98c493f33ced23b225",
+  "proposal": {
+    "claim": "The French report supports 30 November 1861 for the Alecton encounter. It places the ship about 40 leagues northeast of Tenerife. The English passage on page [54] omits the direction.",
+    "handle": "archive-example",
+    "locator": "Comptes rendus, vol. 53 (1861), printed pp. 1263 and 1264, scan images 1264 and 1265. Bouyer's report under Zoologie. Read the dateline, itinerary and first description of the encounter.",
+    "method": "Read the 2 December 1861 dateline with the 27 November to 1 December itinerary and the encounter date on the next page. Compare the bearing with the English translation. Count both texts as the same report.",
+    "question_sha256": "83a5030367e56caa43632c7757838298b1c56e824d290b2cf0458a9f63001ffc",
+    "source": "https://commons.wikimedia.org/wiki/File:Comptes_rendus_hebdomadaires_des_s%C3%A9ances_de_l%E2%80%99Acad%C3%A9mie_des_sciences,_tome_053,_1861.djvu",
+    "uncertainty": "The date follows from the itinerary. Neither an exact coordinate nor a species identification follows from the text. The original and translation share a witness. A second citation does not add an independent sighting."
+  },
+  "relation": {
+    "kind": "supports",
+    "receipt": "6addb68b5e81977561678c7290c2d4259afda40ac846acdeace594b6637b2380"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "context_sha256": "f917bf7300567ac7e232c3101a36f2d211c6ebcd410abe98c493f33ced23b225",
+  "proposal": {
+    "claim": "One possible encounter. Bouyer's Alecton report describes a large cephalopod on 30 November, about 40 leagues from Tenerife. The letter is dated 2 December 1861. Verrill's preceding summary gives 1860.",
+    "handle": "archive-example",
+    "locator": "A. E. Verrill, Report on the cephalopods of the northeastern coast of America, numbered pages [53] and [54]. See the introduction to Bouyer's report and the translated letter.",
+    "method": "Compare the vessel, commander and capture attempt in the introduction and letter. Treat the conflicting years as one account needing a date check. Both precede the 1994 and 1995 records.",
+    "question_sha256": "83a5030367e56caa43632c7757838298b1c56e824d290b2cf0458a9f63001ffc",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Report_on_the_cephalopods_of_the_northeastern_coast_of_America_%28IA_reportoncephalop1882verr%29.pdf",
+    "uncertainty": "The translated report gives no exact position. Verify the original French text and whether this falls within the intended region. The description alone cannot confirm Architeuthis or establish a new species."
+  },
+  "relation": null
+}

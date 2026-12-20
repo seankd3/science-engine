@@ -100,13 +100,10 @@ def catalog(root):
     return [describe(root, name) for name in names]
 
 
-def propose(root, name, handle, body):
-    question = describe(root, name)
+def validate_proposal(question_sha256, handle, body):
     fields(body, set(FIELDS))
     require(body["handle"] == handle, "wrong identity")
-    require(
-        body["question_sha256"] == question["question_sha256"], "wrong question version"
-    )
+    require(body["question_sha256"] == question_sha256, "wrong question version")
     for k in FIELDS[2:]:
         text(body[k], 10 if k in ("method", "claim") else 1)
     source = urlsplit(body["source"])
@@ -118,6 +115,11 @@ def propose(root, name, handle, body):
         and not any(c.isspace() for c in body["source"]),
         "provide a stable HTTPS citation",
     )
+
+
+def propose(root, name, handle, body):
+    question = describe(root, name)
+    validate_proposal(question["question_sha256"], handle, body)
     token = receipt(body)
     with closing(sqlite3.connect(root / "agents.db")) as db, db:
         db.execute("BEGIN IMMEDIATE")
@@ -136,7 +138,7 @@ def propose(root, name, handle, body):
     return dict(receipt=token, question=name, handle=handle)
 
 
-def decide(root, token, outcome, reason, credit=None):
+def validate_decision(outcome, reason, credit):
     text(reason, 10)
     require(outcome in ("accepted", "rejected", "withdrawn"), "invalid decision")
     if outcome == "accepted":
@@ -146,6 +148,10 @@ def decide(root, token, outcome, reason, credit=None):
         )
     else:
         require(credit is None, "only accepted observations receive credit")
+
+
+def decide(root, token, outcome, reason, credit=None):
+    validate_decision(outcome, reason, credit)
     with closing(sqlite3.connect(root / "agents.db")) as db, db:
         db.execute("BEGIN IMMEDIATE")
         previous = db.execute(

@@ -7,6 +7,7 @@ from pathlib import Path
 
 import buoy
 import catalog
+import research
 from ranking import add_result, leaderboard
 from roundcheck import MAX_ANSWER, encode, fingerprint, read
 from verify import load, require, sha
@@ -60,7 +61,7 @@ def render_board(standings, boards):
         "",
         "The strict and tolerant agents are built-in references. Community entries are checked predictions on public data. A score cannot establish discovery or independent authorship.",
         "",
-        "[Agent index](index.json) · [Prepare an entry](../../CONTRIBUTING.md) · [Replay the scores](../../PUBLIC.md)",
+        "[Research questions](../../RESEARCH.md) · [Agent index](index.json) · [Prepare an entry](../../CONTRIBUTING.md) · [Replay the scores](../../PUBLIC.md)",
         "",
         "| Rank | Agent | Positive rounds | Played |",
         "|---:|---|---:|---:|",
@@ -171,8 +172,24 @@ def snapshot():
         row["kind"] = p["kind"]
         p.update(rank=row["rank"], positive_rounds=row["positive_rounds"])
         row["profile"] = add(profile_path(p["handle"]), pretty(p))
+    # Only reviewed repository paths participate. Hosted proposals stay on their node.
+    questions = {}
+    data = catalog.index()
+    for name, task in data["challenges"].items():
+        if task["kind"] != "evidence":
+            continue
+        spec = research.context(name, data)
+        report = research.build(catalog.BASE, spec)
+        questions[name] = dict(
+            dataset=task["dataset"],
+            question=spec["project"]["question"],
+            report=add(f"questions/{name}.json", encode(report)),
+            guide=add(f"questions/{name}.md", research.render(report)),
+        )
     index = dict(
         protocol=VERSION,
+        questions=questions,
+        research_guide="../../RESEARCH.md",
         rounds=rounds,
         datasets=add("datasets.json", pretty(datasets(rounds, add))),
         leaderboard=add("leaderboard.json", pretty(standings)),
@@ -185,7 +202,7 @@ def snapshot():
         ),
         submit="Submit one JSON entry at entries/{challenge-id}/{lowercase-handle}.json by pull request. Never include credentials or executable code.",
         guide="../../CONTRIBUTING.md",
-        limits="Public practice data. No private hosted rounds, evidence proposals or local profiles.",
+        limits="Public practice results and opt-in research records. Local proposals, hosted rounds and private profiles stay on their node.",
         attribution="../../DATA.md",
     )
     output["README.md"] = render_board(standings, boards)

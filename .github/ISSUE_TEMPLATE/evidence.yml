@@ -1,0 +1,47 @@
+name: Share evidence or question a decision
+description: Give a source, explain a correction or ask for another review. No code required.
+title: "[Evidence] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GitHub issues and your account name are public. Keep private or restricted material, personal details, credentials and sensitive sites out of this form.
+        A suggestion is not an accepted finding. A maintainer checks permission and attribution before adding anything to the research record.
+  - type: input
+    id: question
+    attributes:
+      label: Which question or record?
+      description: Give the investigation name or link. Include the record or decision number if responding to one.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: How does this help?
+      options:
+        - Add an observation or a useful negative result
+        - Support a record
+        - Challenge a claim
+        - Correct an error
+        - Request another review
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: What did you find or what should change?
+      description: One specific claim, in your own words. Say which earlier result it affects.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How can someone check it?
+      description: Give a public source link and page, specimen, time or row. Describe the steps and what you could not verify. For a review request, explain which check was missed.
+    validations:
+      required: true
+  - type: textarea
+    id: attribution
+    attributes:
+      label: May we include this in the public record?
+      description: Optional. Give a public alias and reuse terms for your own contribution. The original source keeps its terms. Leave blank for discussion only.
