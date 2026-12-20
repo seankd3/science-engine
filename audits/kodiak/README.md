@@ -73,9 +73,17 @@ python3 -ESB -m audits.kodiak.brightness --score state/gray-lock.json
 
 For a fresh check give a worker only the new folder from the first command. Use its answer instead of the known-answer example. Record exposure honestly. [See which discrepancies could change the answer](../../REPEAT.md#does-a-disagreement-change-the-answer).
 
-### Next test on a different camera
+### Try a different camera
 
-[The open test](../../next/kodiak-time.json) uses the two CPHD windows with exactly two stills each. We inspected the archive indexes only. Running `python3 -ESB -m audits.kodiak.camera` reproduces the [selection and cost](camera.json) from 98 clip starts and 100 CPHD stills. The two windows start at 17:10 and 23:40 UTC on August 24, 2023. Nominal windows include the start and exclude the end 300 seconds later. This selection favors windows with multiple photos. Lighting differences have yet to be checked.
+[The open test](../../next/kodiak-time.json) uses the two CPHD windows with exactly two stills each. We chose the windows from archive indexes before downloading media. Running `python3 -ESB -m audits.kodiak.camera` reproduces the [selection and cost](camera.json) from 98 clip starts and 100 CPHD stills. The two windows start at 17:10 and 23:40 UTC on August 24, 2023. Nominal windows include the start and exclude the end 300 seconds later. This selection favors windows with multiple photos. [Give a worker one small table](../../INPUTS.md) or [see the first-party result and remaining uncertainty](paired/).
+
+For an independent extraction, use FFmpeg and the [six pinned members](camera-files.json). The reference decoder was n9.1. Omit the fetch option to use an existing cache offline. Each output directory must be new.
+
+```sh
+python3 -ESB -m audits.kodiak.reduce state/cphd-media state/reduced --fetch 152677967
+cmp state/reduced/cphd-a.csv data/cphd-a.csv
+cmp state/reduced/cphd-b.csv data/cphd-b.csv
+```
 
 Budget **145,127,554 archive bytes** and **152,677,967 output bytes** for the six files before overhead. [Fetch by member ID](../../COLLECTIONS.md#choose-before-spending) only with permission and sufficient budget. Preserve content hashes. Have a separate worker use one clip with its two stills at a time. Remove timestamps from names and avoid metadata. Use the FFmpeg settings below with both matching rules and save all predictions and ties before scoring. Compare each prediction with both labels in its own window. The target is four of four sorted matches within two seconds. Any missing input or clip with fewer than 300 samples leaves the test incomplete. Report exposure, decoder, lighting and discrepancies even if the target is missed.
 

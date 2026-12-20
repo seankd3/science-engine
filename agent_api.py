@@ -290,6 +290,7 @@ def create_app(root=ROOT, *, mirror=None):
             datasets="GET /v1/datasets or POST a dataset link for local review. Read /v1/challenges to choose processing tasks.",
             discover="GET /v1/questions for open investigations and GET /v1/problems for scored benchmarks",
             compute="GET /v1/studies for shared jobs. POST the study fingerprint to claims, then POST lease and entry to results. Only checked work counts.",
+            inputs="GET /v1/inputs for open tests with approved inputs. Pin the packet when reading a file.",
             repeats="GET /v1/repeats and POST a calculation to /v1/repeats/{id}/returns. Private receipts appear in /v1/me.",
             evidence="POST evidence to the question proposals URL. Save the receipt and check /v1/me for review. Only local curator decisions award observation credit.",
             schema="/openapi.json",
@@ -446,6 +447,49 @@ def create_app(root=ROOT, *, mirror=None):
             study=name,
             metric="Distinct tasks checked against the recordings",
             rankings=rank_rows(rows, "checked"),
+        )
+
+    @api.get("/v1/inputs")
+    def available_inputs():
+        api = public_client.Exchange(mirror=mirror)
+        return {
+            row["id"]: dict(
+                test=pin,
+                title=row["label"],
+                skill=row["skill"],
+                packet_sha256=row["packet_sha256"],
+                archive_bytes=row["archive_bytes"],
+                packet=f"/v1/inputs/{row['id']}",
+            )
+            for kind, pin, row in network.inventory(api)
+            if kind == "next" and row["packet_sha256"]
+        }
+
+    def input_packet(name, packet):
+        api = public_client.Exchange(mirror=mirror)
+        if "inputs" not in api.index["questions"].get(name, {}):
+            raise HTTPException(404, "No active inputs")
+        return api, api.inputs(name, expected=packet)
+
+    @api.get("/v1/inputs/{name}")
+    def describe_inputs(name: str, packet: str):
+        _, plan = input_packet(name, packet)
+        return dict(
+            task=plan,
+            inputs={
+                k: f"/v1/inputs/{name}/{k}?packet={plan['packet_sha256']}"
+                for k in plan["sources"]
+            },
+        )
+
+    @api.get("/v1/inputs/{name}/{key}", response_class=Response)
+    def read_input(name: str, key: str, packet: str):
+        api, plan = input_packet(name, packet)
+        if key not in plan["sources"]:
+            raise HTTPException(404, "Source outside this packet")
+        return Response(
+            api.data(key, expected=plan["sources"][key]["source"]),
+            media_type="application/octet-stream",
         )
 
     @api.get("/v1/repeats")

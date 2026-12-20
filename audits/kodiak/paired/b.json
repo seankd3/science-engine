@@ -1,0 +1,22 @@
+{
+  "exposure": "seen",
+  "packet_sha256": "a980c81296f049f47158df8183884fd855205e37c9ee0d5ae5cc9f49d3fdcc2c",
+  "pixels": {
+    "still-1": [
+      258
+    ],
+    "still-2": [
+      225
+    ]
+  },
+  "sorted": {
+    "still-1": [
+      225
+    ],
+    "still-2": [
+      225
+    ]
+  },
+  "video_sum": 3962012,
+  "window": "cphd-b"
+}

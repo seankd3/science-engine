@@ -25,7 +25,7 @@ def read(folder, name):
     return data
 
 
-def kodiak_errors(raw, *, brightness=False):
+def kodiak_errors(raw, *, brightness=False, still_count=8):
     # Read only the packet. No archive timestamps, labels or reference results.
     reader = csv.reader(raw.decode("ascii").splitlines())
     if next(reader, None) != ["sample", "gray_hex"]:
@@ -34,7 +34,7 @@ def kodiak_errors(raw, *, brightness=False):
     errors = {}
     for i, (key, pixels) in enumerate(reader):
         expected = str(i) if i < 300 else f"still-{i - 299}"
-        if i >= 308 or key != expected or len(pixels) != 1152:
+        if i >= 300 + still_count or key != expected or len(pixels) != 1152:
             raise ValueError("invalid sample")
         sample = bytes.fromhex(pixels)
         if len(sample) != 576:
@@ -47,7 +47,7 @@ def kodiak_errors(raw, *, brightness=False):
             errors[key] = [
                 sum(abs(x - y) for x, y in zip(sample, frame)) for frame in frames
             ]
-    if len(errors) != 8:
+    if len(errors) != still_count:
         raise ValueError("incomplete samples")
     return errors
 

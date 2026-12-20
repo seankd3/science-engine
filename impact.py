@@ -34,6 +34,15 @@ def trace(api, dataset):
             "inconsistent alias size",
         )
 
+    open_tests = {}
+    for name, question in api.index["questions"].items():
+        if "inputs" in question:
+            task = client.input_plan(question, feed)
+            used = sorted(set(task["sources"]).intersection(aliases))
+            if used:
+                open_tests[name] = dict(
+                    test=task["test"], packet_sha256=task["packet_sha256"], inputs=used
+                )
     checks = {}
     views = {}
     questions = {}
@@ -63,8 +72,9 @@ def trace(api, dataset):
         names_for_same_bytes=aliases,
         repeats_scanned=len(names),
         recheck=checks,
+        open_tests=open_tests,
         questions=questions,
-        scope="Declared repeat inputs and their linked proposals and uses only. Other observations may share errors. No finding or review has been changed.",
+        scope="Declared open test inputs, repeat inputs and their linked proposals and uses only. Other observations may share errors. No finding or review has been changed.",
     )
 
 

@@ -112,6 +112,9 @@ def resolve(api, key, item):
         task = delta["next_test"]
         require(task and receipt(task) == pin, "changed proposal")
         target.update(skill=task["skill"], test=task)
+        if item.get("packet_sha256"):
+            archive = item["archive_bytes"]
+            target.update(archive_bytes=archive, packet_sha256=item["packet_sha256"])
     elif kind == "repeat":
         task, _, _ = repeat.open_task(api, name, pin)
         _, review = repeat.evidence(api, task)

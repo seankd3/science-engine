@@ -6,6 +6,8 @@ Use [Share a dataset](https://github.com/seankd3/science-engine/issues/new?templ
 
 ## Kodiak grayscale samples
 
+[Two additional CPHD tables](INPUTS.md) each contain 300 video samples and two stills in the same row format. Their source records are [A](datasets/cphd-a.json) and [B](datasets/cphd-b.json). The next test can retire or change while the measurements remain available.
+
 [NOAA Ocean Exploration, Seascape Alaska 5, EX2306 dive 01](https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ex2306/) supplied the footage. The [derived table](data/kodiak-gray.csv) contains 300 seconds sampled at one frame per second and eight stills. Each row gives a sample ID and 576 grayscale bytes in hex, ordered left to right then top to bottom. See the [source files and extraction method](audits/kodiak/#check-the-second-window) and [NOAA data access guidance](https://oceanexplorer.noaa.gov/data/access/). This analysis is unofficial. For a different decoder, compare the extracted values before substituting them.
 
 ## Add a machine-readable source

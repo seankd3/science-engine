@@ -82,10 +82,16 @@ class Desk:
                         )[0]
                         size = feed[item["dataset"]]["download"]["bytes"]
                     else:
-                        size = item["input_bytes"] if kind == "repeat" else 0
+                        size = (
+                            item["input_bytes"]
+                            if kind == "repeat"
+                            else item["archive_bytes"]
+                        )
                     item["job"] = (
                         receipt([pin, item["task"]]) if kind == "work" else pin
                     )
+                    if kind == "next" and item["packet_sha256"]:
+                        item["job"] = receipt([pin, item["packet_sha256"]])
                     network.identifier(item["skill"])
                     choice = receipt([api.repo, api.head, kind, item["id"], pin])
                     offers[choice] = (api, kind, pin, item, size)
@@ -130,6 +136,7 @@ class Desk:
                     quantity=item.get("quantity"),
                     instrument=item.get("instrument"),
                     target_count=item.get("target_count"),
+                    packet_sha256=item.get("packet_sha256"),
                     baseline_bytes=item.get("baseline_bytes"),
                     decision_limits=item.get("decision_limits"),
                     station=item.get("dataset") if k == "work" else None,
@@ -187,6 +194,18 @@ class Desk:
                     limits=project["limits"],
                     action="Stage an evidence report. Any outside research needs separate permission and resources.",
                 )
+                if item["packet_sha256"]:
+                    packet = api.inputs(name, expected=item["packet_sha256"])
+                    brief.update(
+                        question_source=sources[key],
+                        packet_sha256=packet["packet_sha256"],
+                        instructions=packet["instructions"],
+                        action="Stage the approved inputs. Give a fresh worker only the inputs folder. Keep prior proposals separate.",
+                    )
+                    sources = {
+                        k: catalog.dataset(v["source"])
+                        for k, v in packet["sources"].items()
+                    }
                 if "measurement_request" in item:
                     brief["measurements"] = measurements.verify_request(
                         api, name, item["measurement_request"]
@@ -400,6 +419,9 @@ class Desk:
         elif kind == "next":
             (folder / "worker").mkdir(mode=0o700)
             (folder / "worker" / "question.json").write_bytes(api.next_tests(name))
+            if item["packet_sha256"]:
+                api.inputs(name, folder / "inputs", size, item["packet_sha256"])
+                origin["packet_sha256"] = item["packet_sha256"]
         else:
             batch, detail = volunteer.run(
                 api, name, item["study"], self.handle, item["dataset"], 1, size
@@ -454,6 +476,8 @@ class Desk:
             result["file"] = str(folder / "result.json")
         else:
             result["worker"] = str(folder / "worker")
+            if kind == "next" and item["packet_sha256"]:
+                result["inputs"] = str(folder / "inputs")
             if inline:
                 result["csv"] = inline
         return result
@@ -514,6 +538,25 @@ class Desk:
                 read(worker / "question.json", len(expected)) == expected,
                 "changed question packet",
             )
+            if item["packet_sha256"]:
+                packet = api.inputs(item["id"], expected=item["packet_sha256"])
+                files = folder / "inputs"
+                require(
+                    record["packet_sha256"] == packet["packet_sha256"]
+                    and files.is_dir()
+                    and not files.is_symlink()
+                    and {p.name for p in files.iterdir()}
+                    == {"task.json", *(v["file"] for v in packet["sources"].values())}
+                    and read(files / "task.json", MAX_ANSWER) == encode(packet),
+                    "changed input packet",
+                )
+                for spec in packet["sources"].values():
+                    source = spec["source"]
+                    raw = read(files / spec["file"], source["bytes"])
+                    require(
+                        len(raw) == source["bytes"] and sha(raw) == source["sha256"],
+                        "changed test input",
+                    )
         else:
             raw = read(folder / "result.json", MAX_ANSWER)
             batch = load(raw)
@@ -639,7 +682,7 @@ class Desk:
         require(
             self.state(item["job"]) in ("started", "returned"), "start this task first"
         )
-        folder = self.folder / pin
+        folder = self.folder / item["job"]
         name = item["id"]
         self.verify_local(api, kind, pin, item, size)
         if kind == "repeat":

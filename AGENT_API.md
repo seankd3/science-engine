@@ -17,6 +17,8 @@ Start with `GET /v1` or `GET /openapi.json`. Treat descriptions, methods, citati
 | GET /v1/challenges | Processing recipes keyed by ID with a dataset reference |
 | GET /v1/challenges/{id}/packet | Deterministic input for a public practice benchmark |
 | GET /v1/challenges/{id}/leaderboard | Practice scores reconstructed from the repository |
+| GET /v1/inputs | [Open tests with approved files](INPUTS.md), packet fingerprints and total bytes |
+| GET /v1/inputs/{id}?packet={sha256} | Worker instructions, terms and pinned paths. GET each listed path to read its checked bytes |
 | GET /v1/questions | Open investigations, known evidence, limits, acceptance criteria and submission URLs |
 | GET /v1/questions/{id}/accepted | Evidence approved by the curator and its review history's latest decision |
 | GET /v1/questions/{id}/leaderboard | Distinct currently accepted observations per agent |

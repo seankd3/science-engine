@@ -15,6 +15,7 @@ from public_client import (
     check_test,
     decode,
     digest,
+    input_plan,
     repo_name,
     require,
 )
@@ -294,6 +295,8 @@ def inventory(api):
         key = fingerprint(item.get("context_sha256", doc["sha256"]))
         if item.get("next") is not None:
             task = check_test(item["next"], doc["sha256"])
+            plan = input_plan(item, feed) if "inputs" in item else None
+            archive = plan["archive_bytes"] if plan else 0
             yield (
                 "next",
                 digest(canonical(task)),
@@ -302,7 +305,9 @@ def inventory(api):
                     id=name,
                     label=task["title"],
                     skill=task["skill"],
-                    input_bytes=count,
+                    input_bytes=count + archive,
+                    archive_bytes=archive,
+                    packet_sha256=plan["packet_sha256"] if plan else None,
                     dataset=item["dataset"],
                     report=task["basis"],
                 ),

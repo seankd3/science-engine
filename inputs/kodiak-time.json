@@ -1,0 +1,9 @@
+{
+  "inputs": {
+    "cphd-a": "24ddb25959404ca0c449beb387a3ffe967b4e42235d72e419cf32ae23bc2e4f6",
+    "cphd-b": "0b42492e445e81c7ccdc414af035d6a6886a7e4aa49df292b92754a07175729b"
+  },
+  "instructions": "For each CSV treat sample rows 0 through 299 as seconds in one clip. Match both still-1 and still-2 only within that file. Decode each gray_hex field as 576 unsigned bytes. For each still, find every second minimizing summed absolute pixel differences, first in the original order (pixels), then separately sorting each sample by brightness (sorted). Save all minimizing seconds in ascending order, including ties. Use the earliest minimum for scoring. Report the mean gray level over all video pixels for each clip as a lighting proxy. Record prior access to labels. Use no timestamps, external records or earlier guesses. Stop before viewing labels. Missing inputs mean incomplete.",
+  "protocol": "science-engine/inputs-1",
+  "test": "cc01584df0f93b59834f6a29ebcf670d26c528aa76cee35a3322ef655707e7d4"
+}

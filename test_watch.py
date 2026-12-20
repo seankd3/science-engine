@@ -55,6 +55,15 @@ class Watch(unittest.TestCase):
             self.db, items, watch.Budget(max_bytes, max_reads), config or self.config
         )
 
+    def test_packet_withdrawal_is_separate_from_changing_the_test(self):
+        items = [dict(kind="question", repo=REPO, id="kodiak-time")]
+        self.assertEqual(self.poll(items)["started"], 1)
+        change(self.root, lambda i: i["questions"]["kodiak-time"].pop("inputs"))
+        notice = self.poll(items)["notices"][0]["change"]
+        self.assertFalse(notice["test_changed"])
+        self.assertTrue(notice["inputs_changed"])
+        self.assertEqual(self.poll(items)["quiet"], 1)
+
     def test_reviewer_inbox_distinguishes_numeric_and_threshold_disputes(self):
         items = [dict(kind="repeat", repo=REPO, id="three-buoys")]
         self.assertEqual(self.poll(items)["started"], 1)

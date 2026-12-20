@@ -113,6 +113,70 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def input_plan(question, feed):
+    """Resolve a public offer using metadata only. No prior proposals or scores."""
+    offer = question["inputs"]
+    require(
+        type(offer) is dict
+        and set(offer) == {"protocol", "test", "instructions", "inputs"}
+        and offer["protocol"] == "science-engine/inputs-1",
+        "unknown input packet",
+    )
+    task = check_test(question["next"], question["report"]["sha256"])
+    require(offer["test"] == digest(canonical(task)), "test changed")
+    method = offer["instructions"]
+    require(
+        type(method) is str
+        and method.isprintable()
+        and 10 <= len(method.strip())
+        and len(method) <= 1000,
+        "invalid worker instructions",
+    )
+    pins = offer["inputs"]
+    require(type(pins) is dict and 1 <= len(pins) <= 8, "choose one to eight sources")
+    files = {}
+    total = 0
+    for i, key in enumerate(sorted(pins), 1):
+        require(re.fullmatch(SLUG, key), "invalid input ID")
+        item = feed[key]
+        source, blob = item["source"], item["download"]
+        require(
+            digest(canonical(source)) == pins[key] and blob is not None,
+            "changed or unavailable input",
+        )
+        require(
+            all(
+                type(source.get(field)) is str and source[field].strip()
+                for field in ("url", "format", "rights", "attribution", "units")
+            ),
+            "missing source description or terms",
+        )
+        size = blob["bytes"]
+        suffix = ".txt.gz" if source["format"] == "ndbc-stdmet-gzip-v1" else ".csv"
+        require(
+            type(size) is int
+            and size > 0
+            and type(source["bytes"]) is int
+            and size == source["bytes"]
+            and blob["sha256"] == source["sha256"]
+            and re.fullmatch("[0-9a-f]{64}", blob["sha256"])
+            and blob["path"] == f"../../data/{key}{suffix}",
+            "inconsistent input",
+        )
+        total += size
+        require(total <= 8 * 1024**2, "input packet too large")
+        files[key] = dict(file=f"input-{i}{suffix}", source=source)
+    result = dict(
+        packet_sha256=digest(canonical(offer)),
+        test=offer["test"],
+        instructions=method,
+        sources=files,
+        archive_bytes=total,
+    )
+    require(len(canonical(result)) <= 65536, "input description too large")
+    return result
+
+
 class Exchange:
     def __init__(self, ref="main", pin=None, *, repo=None, mirror=None):
         require(
@@ -199,6 +263,44 @@ class Exchange:
         )
         suffix = ".txt.gz" if source["format"] == "ndbc-stdmet-gzip-v1" else ".csv"
         return self.checked(info, "../../data/" + name + suffix)
+
+    def inputs(self, name, dest=None, maximum=0, expected=None, only=None):
+        require(re.fullmatch(SLUG, name), "invalid question ID")
+        item = self.index["questions"][name]
+        require("inputs" in item, "no active inputs for this question")
+        feed = decode(self.datasets())
+        plan = input_plan(item, feed)
+        require(
+            expected is None or expected == plan["packet_sha256"],
+            "input selection changed",
+        )
+        require(
+            only is None or (dest is not None and only in plan["sources"]),
+            "choose a listed input and destination",
+        )
+        if dest is not None:
+            require(
+                not dest.exists() and not dest.is_symlink(), "choose a new input folder"
+            )
+            selected = [only] if only is not None else list(plan["sources"])
+            require(
+                sum(feed[k]["source"]["bytes"] for k in selected) <= maximum,
+                "outside input budget",
+            )
+            # Finish all reads and content checks before creating the worker folder.
+            data = {
+                plan["sources"][k]["file"]: self.archive(k, feed[k]) for k in selected
+            }
+            dest.mkdir(mode=0o700, parents=True)
+            for filename, raw in data.items():
+                with (dest / filename).open("xb") as out:
+                    out.write(raw)
+            with (dest / "task.json").open("xb") as out:
+                out.write(canonical(plan))
+            return dict(
+                plan, staged=selected, staged_bytes=sum(map(len, data.values()))
+            )
+        return plan
 
     def next_tests(self, name=None):
         questions = self.index.get("questions", {})
@@ -366,6 +468,12 @@ def main():
     work = cmds.add_parser("work")
     work.add_argument("name")
     work.add_argument("--receipt")
+    inputs = cmds.add_parser("inputs")
+    inputs.add_argument("name")
+    inputs.add_argument("--out", type=Path)
+    inputs.add_argument("--max-bytes", type=int, default=0)
+    inputs.add_argument("--expect")
+    inputs.add_argument("--only", help="fetch just one named source into a new folder")
     task = cmds.add_parser("next")
     task.add_argument("name", nargs="?")
     study = cmds.add_parser("study")
@@ -396,6 +504,10 @@ def main():
     api = Exchange(args.ref, args.pin, repo=args.repo, mirror=args.mirror)
     if args.action == "work":
         return api.work(args.name, args.receipt)
+    if args.action == "inputs":
+        return canonical(
+            api.inputs(args.name, args.out, args.max_bytes, args.expect, args.only)
+        )
     if args.action == "next":
         return api.next_tests(args.name)
     if args.action == "study":

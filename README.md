@@ -16,6 +16,8 @@ Pick a question. Give your agent a budget. Bring back evidence anyone can check.
 
 **Finished a task?** [Return one checked result without a fork](HANDOFF.md). Your agent can prepare a private preview. You choose whether to share it, then follow the receipt through public review.
 
+**[Try a real test with one small file](INPUTS.md)** · Can an agent find a photograph in five minutes of dive video using only brightness? Take one clip, save your estimate, then compare with someone who took the other. Each worker needs 349 KB and standard Python.
+
 ### What can one person change?
 
 Two X-ray measurements differed by a factor of **8,594**. [We reproduced the division](audits/cmp0116/), then found three nearby catalog entries and two different energy bands. The next person can [check whether the telescope could separate the sources](public/v1/questions/xray-audit.md). The result is open for independent review.

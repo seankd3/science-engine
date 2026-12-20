@@ -1,0 +1,106 @@
+{
+  "media": "c0ccb05392a66d221b4dba7ff5d546137c9b8bb153e50acb61c3f5c2fcb3fc9c",
+  "meets_target": false,
+  "packet_sha256": "a980c81296f049f47158df8183884fd855205e37c9ee0d5ae5cc9f49d3fdcc2c",
+  "selection": "94b2b04a40f3cbf7564685f2081060c783553327836dec670bc717c285f1791e",
+  "totals": {
+    "pixels": {
+      "exact": 1,
+      "swapped_within_two": 0,
+      "within_two": 1
+    },
+    "sorted": {
+      "exact": 1,
+      "swapped_within_two": 1,
+      "within_two": 1
+    }
+  },
+  "windows": {
+    "cphd-a": {
+      "exposure": "seen",
+      "mean_gray": 64.08608796296296,
+      "predictions": "8a9a8e99ec2a07150d2fb772e279578edac303a47c3ecfd5e56063b0c696704e",
+      "rows": {
+        "still-1": {
+          "label": 56,
+          "pixels": {
+            "delta": 238,
+            "minima": [
+              294
+            ],
+            "swapped_delta": 264
+          },
+          "sorted": {
+            "delta": 238,
+            "minima": [
+              294,
+              298
+            ],
+            "swapped_delta": 264
+          }
+        },
+        "still-2": {
+          "label": 30,
+          "pixels": {
+            "delta": 264,
+            "minima": [
+              294
+            ],
+            "swapped_delta": 238
+          },
+          "sorted": {
+            "delta": 264,
+            "minima": [
+              294,
+              298
+            ],
+            "swapped_delta": 238
+          }
+        }
+      },
+      "video_sum": 11074076
+    },
+    "cphd-b": {
+      "exposure": "seen",
+      "mean_gray": 22.928310185185186,
+      "predictions": "1c8fb93c4340d450e33d67cf1673157f014979064a82b814a46a4818a969392a",
+      "rows": {
+        "still-1": {
+          "label": 234,
+          "pixels": {
+            "delta": 24,
+            "minima": [
+              258
+            ],
+            "swapped_delta": 33
+          },
+          "sorted": {
+            "delta": -9,
+            "minima": [
+              225
+            ],
+            "swapped_delta": 0
+          }
+        },
+        "still-2": {
+          "label": 225,
+          "pixels": {
+            "delta": 0,
+            "minima": [
+              225
+            ],
+            "swapped_delta": -9
+          },
+          "sorted": {
+            "delta": 0,
+            "minima": [
+              225
+            ],
+            "swapped_delta": -9
+          }
+        }
+      },
+      "video_sum": 3962012
+    }
+  }
+}

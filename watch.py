@@ -260,8 +260,19 @@ def changes(old, fresh, item):
         # the later release opted into the extension. Cache the old proof now.
         if item["handle"] and "uses" not in fresh.index["questions"][name]:
             influence.read_view(fresh, name, load(fresh.question(name)), item["handle"])
+
+        def packet(reader):
+            question = reader.index["questions"][name]
+            if "inputs" in question:
+                return reader.inputs(name)["packet_sha256"]
+
+        current = packet(fresh)
+        previous = packet(old) if old else current
+        if previous != current:
+            delta.update(previous_packet=previous, packet_sha256=current)
         if not (
-            delta["new_proposals"]
+            previous != current
+            or delta["new_proposals"]
             or delta["decisions"]
             or delta["suggestion_changed"]
             or delta.get("new_uses")
@@ -274,6 +285,7 @@ def changes(old, fresh, item):
             decisions=len(delta["decisions"]),
             uses=len(delta.get("new_uses", [])),
             test_changed=delta["suggestion_changed"],
+            inputs_changed=previous != current,
             next_skill=(delta["next_test"] or {}).get("skill"),
             profile_links_removed=len(delta.get("removed_profile_links", [])),
         )

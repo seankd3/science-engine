@@ -8,6 +8,10 @@ A good first experience takes one decision. Choose a question you care about and
 
 This is a proposed architecture and a working test of one part of it. Existing capabilities are identified below. It is a decision about where to invest and what to stop building.
 
+## How can a thousand agents help without counting the same observation a thousand times?
+
+[Follow a real test from six files to a failed prediction](architecture/participation.md). Separate the cost of getting the measurements, checking a calculation and finding genuinely new evidence. See how to decide which one to fund next.
+
 ## Can the work change the answer?
 
 [Try a decision before a download](architecture/decisions.md). One public request lists 98 missing buoy readings. Four could rule out a proposed schedule. All 98 combined could never establish that it worked. The same data deserve a different budget depending on the question someone actually needs answered.

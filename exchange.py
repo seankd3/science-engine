@@ -17,7 +17,7 @@ import returns
 import series
 import volunteer
 import waveclock
-from public_client import check_test
+from public_client import check_test, input_plan
 from ranking import add_result, leaderboard
 from roundcheck import MAX_ANSWER, MAX_PACKET, encode, fingerprint, read, receipt
 from verify import load, require, sha
@@ -116,6 +116,14 @@ def render_board(standings, boards, index, sources):
                     "",
                 ]
             )
+            if "inputs" in item:
+                packet = input_plan(item, sources)
+                lines.extend(
+                    [
+                        f"**{packet['archive_bytes']:,} input bytes** · {len(packet['sources'])} files · [Get this open test](https://github.com/seankd3/science-engine/blob/main/INPUTS.md) with `public_client.py inputs {name}`",
+                        "",
+                    ]
+                )
             if "measurements" in item:
                 req = item["measurements"]
                 lines.extend(
@@ -491,6 +499,22 @@ def snapshot():
     require(not studies.keys() & work.keys(), "duplicate study ID")
     sources = datasets(rounds, studies, add, work)
     measurements.publish(questions, sources)
+    for name, offer in catalog.records("inputs"):
+        require(name in questions, "unknown question for input packet")
+        question = questions[name]
+        fingerprint(offer["test"])
+        if not question["next"] or receipt(question["next"]) != offer["test"]:
+            continue
+        # A source or permission change retires the offer without retiring the test.
+        require(type(offer.get("inputs")) is dict, "invalid inputs")
+        for key, pin in offer["inputs"].items():
+            fingerprint(pin)
+            source = sources.get(key)
+            if not source or not source["download"] or receipt(source["source"]) != pin:
+                break
+        else:
+            question["inputs"] = offer
+            input_plan(question, sources)
     index = dict(
         protocol=VERSION,
         repository=repository,

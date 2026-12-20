@@ -54,7 +54,7 @@ def server(workspace):
 
     @mcp.tool(annotations=local_write)
     def start_work(ticket: str) -> dict[str, Any]:
-        """Stage an approved packet privately or run a built-in buoy calculation or instrument audit. Reuse prior local work. Small CSV inputs can appear inline."""
+        """Stage an approved packet privately or run a built-in buoy calculation or instrument audit. Reuse prior local work. Give fresh workers only the inputs folder for open tests that include one. Small CSV inputs can appear inline."""
         return run(workspace.start, ticket)
 
     @mcp.tool(annotations=local_write)

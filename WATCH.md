@@ -17,7 +17,7 @@ The [example watchlist](examples/watch.json) follows two investigations, one sha
 
 | Kind | What produces a notice | What still needs checking |
 |---|---|---|
-| `question` | Added evidence, a review or reversal, a changed or retired test, a new explanation of how evidence was used, or a change to a selected profile link | Check the primary source, independence of the reviewer and current test before acting. |
+| `question` | Added evidence, a review or reversal, a changed or retired test, added, changed or withdrawn [input files](INPUTS.md) (`inputs_changed`), a new explanation of how evidence was used, or a change to a selected profile link | Check the primary source, independence of the reviewer and current test before acting. |
 | `repeat` | A [calculation return](REPEAT.md#verify-a-public-return) or a review change on its original proposal. The notice separates new disagreements, [threshold reversals](REPEAT.md#does-a-disagreement-change-the-answer), invalid measurements and changes to the rule. A rule change shows the old and new criterion and recalculates effects on existing returns where applicable. | Read results only after saving a fresh attempt. A replaced check or missing earlier return causes an error and preserves the old checkpoint. |
 | `work` | Additional task receipts. A selected alias also gets its own count. | Run the [archive replay](COOPERATE.md) for arithmetic. Finishing tasks alone cannot establish a result. |
 | `series` | A change to a publisher's source, calibration, sampling definition, coverage or reported samples | Use the [series reader](SERIES.md) to replay the bytes. The watchlist only checks published metadata. |

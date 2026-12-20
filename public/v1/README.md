@@ -29,6 +29,8 @@ Find one independently recorded ship position or dated navigational entry for th
 
 Use both EX2306 dive 01 CPHD clips with exactly two CPHD stills in the next 300 seconds, start included. See audits/kodiak/camera.json. Use the previous 32 by 18 sampling and earliest minimum absolute difference with and without sorting. Save both predictions before scoring. Are all four sorted matches within two seconds of filename offsets? Report all deltas, ties, swapped labels, lighting differences and prior exposure.
 
+**698,656 input bytes** · 2 files · [Get this open test](https://github.com/seankd3/science-engine/blob/main/INPUTS.md) with `public_client.py inputs kodiak-time`
+
 **[Can original readings settle four more misses?](questions/wave-peaks.md)**
 
 If a new archive is available, check the 98 unresolved one-gap dates in audits/wave-peaks/bounds.json against original 2022 WVHT observations at station 46042, UTC minute 40. Can at least four distinct dates be proved misses for the six-hour selection? Report the source, quality flags, exact timestamps, units, and counts searched, usable, conflicting and decisive. Compare each valid reading with its inclusive hit threshold.
@@ -62,6 +64,8 @@ For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare
 - [`canaveral-2024`](../../datasets/canaveral-2024.json) · Canaveral buoy 41009 · 2024 standard meteorology
 - [`canaveral-waves`](../../datasets/canaveral-waves.json) · Canaveral buoy 41009 · 2023 standard meteorology · 8677/8760 usable samples
 - [`cmp-field`](../../datasets/cmp-field.json) · XMM-Newton slew 9328500003 and Chandra entries in its field
+- [`cphd-a`](../../datasets/cphd-a.json) · Kodiak Slope dive 01 · CPHD samples A
+- [`cphd-b`](../../datasets/cphd-b.json) · Kodiak Slope dive 01 · CPHD samples B
 - [`francisco-2024`](../../datasets/francisco-2024.json) · San Francisco buoy 46026 · 2024 standard meteorology
 - [`kodiak-gray`](../../datasets/kodiak-gray.json) · Kodiak Slope dive 01 grayscale samples
 - [`kodiak-images`](../../datasets/kodiak-images.json) · Kodiak Slope · EX2306 dive 1 · ROV and camera platform images · [486 files](collections/kodiak-images.json) · 189,165,397 archive bytes

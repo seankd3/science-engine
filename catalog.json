@@ -221,6 +221,28 @@
             "units": "RA and Dec in degrees. Fluxes in erg cm^-2 s^-1. XMM hard 2-12 keV. CSC broad 0.5-7 keV.",
             "url": "https://github.com/seankd3/science-engine/tree/76fb9fe36b1e0a4319e0f9cba3dc11f965e3733c/audits/cmp0116"
         },
+        "cphd-a": {
+            "attribution": "NOAA Ocean Exploration, Seascape Alaska 5, EX2306 dive 01, August 2023. Unofficial analysis.",
+            "bytes": 349328,
+            "format": "csv",
+            "notes": "One CPHD window. FFmpeg 1 fps, area scaled to 32 by 18 unsigned grayscale, 300 frames and two stills. Row order of the stills is sorted by source file SHA-256. Input labels and file hashes are in audits/kodiak/camera.json and camera-files.json. See audits/kodiak/reduce.py for extraction. Avoid those records during prediction.",
+            "rights": "NOAA Ocean Exploration video portal material is public domain. Use NOAA attribution. See https://oceanexplorer.noaa.gov/data/access/",
+            "sha256": "a514fad8c8fe0cbe8dd08a40e840c490f419f31dc0f6394a62b5d68d81e01037",
+            "title": "Kodiak Slope dive 01 \u00b7 CPHD samples A",
+            "units": "Video samples in whole seconds from zero. Pixel intensities are unsigned bytes.",
+            "url": "https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ex2306/"
+        },
+        "cphd-b": {
+            "attribution": "NOAA Ocean Exploration, Seascape Alaska 5, EX2306 dive 01, August 2023. Unofficial analysis.",
+            "bytes": 349328,
+            "format": "csv",
+            "notes": "One CPHD window. FFmpeg 1 fps, area scaled to 32 by 18 unsigned grayscale, 300 frames and two stills. Row order of the stills is sorted by source file SHA-256. Input labels and file hashes are in audits/kodiak/camera.json and camera-files.json. See audits/kodiak/reduce.py for extraction. Avoid those records during prediction.",
+            "rights": "NOAA Ocean Exploration video portal material is public domain. Use NOAA attribution. See https://oceanexplorer.noaa.gov/data/access/",
+            "sha256": "78f5c52453cc6e6a6e62313c0eba40d92efea9b53e7fc739b784cc3cf1fe3648",
+            "title": "Kodiak Slope dive 01 \u00b7 CPHD samples B",
+            "units": "Video samples in whole seconds from zero. Pixel intensities are unsigned bytes.",
+            "url": "https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ex2306/"
+        },
         "francisco-2024": {
             "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46026.",
             "bytes": 349937,
