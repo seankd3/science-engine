@@ -1,14 +1,16 @@
 import json
 import tempfile
 import unittest
+from itertools import accumulate
 from pathlib import Path
 from unittest.mock import patch
 
 import desk
 import public_client
+import repeat
 import watch
-from audits.kodiak import align, replay, trial
-from audits.kodiak.check import BASE, ROOT
+from audits.kodiak import align, brightness, camera, replay, trial
+from audits.kodiak.check import BASE, ROOT, second
 from examples.recalculate import kodiak, solve
 
 TABLE = ROOT / "data/kodiak-gray.csv"
@@ -45,6 +47,77 @@ class Kodiak(unittest.TestCase):
             self.assertEqual(
                 next(pair for pair in costs if abs(pair[1] - t) > 2),
                 (item["runner_sum"], item["runner_second"]),
+            )
+
+    def test_brightness_against_cumulative_counts(self):
+        locked = json.loads((BASE / "brightness-lock.json").read_bytes())
+        report = json.loads((BASE / "brightness.json").read_bytes())
+        self.assertEqual(locked, brightness.lock())
+        self.assertEqual(report, brightness.score(locked))
+        # Count how many pixels cross each of the 255 cut points.
+        rows = []
+        for raw in TABLE.read_bytes().splitlines()[1:]:
+            counts = [0] * 256
+            for x in bytes.fromhex(raw.partition(b",")[2].decode()):
+                counts[x] += 1
+            rows.append(list(accumulate(counts))[:-1])
+        predictions = {}
+        for i, still in enumerate(rows[300:], 1):
+            distances = [
+                sum(abs(a - b) for a, b in zip(still, frame)) for frame in rows[:300]
+            ]
+            costs = sorted((n, sec) for sec, n in enumerate(distances))
+            expected = locked["results"][f"still-{i}"]
+            self.assertEqual(costs[0], (expected["error"], expected["second"]))
+            self.assertGreater(costs[1][0], costs[0][0])
+            self.assertEqual(expected["minima"], [costs[0][1]])
+            predictions[f"gray-{i}"] = costs[0][1]
+        # Independently recover offsets from the archive index.
+        records = trial.plan()[1]
+        by_id = sorted((item["id"], name) for name, _, _, item in records[:-1])
+
+        labels = {
+            f"still-{i}": second(name) - second(records[-1][0])
+            for i, (_, name) in enumerate(by_id, 1)
+        }
+        for key, row in report["rows"].items():
+            self.assertEqual(row["label"], labels[key])
+            self.assertEqual(row["guess"], predictions[key.replace("still", "gray")])
+            self.assertEqual(row["delta"], row["guess"] - labels[key])
+            self.assertEqual(
+                row["wrong_deltas"],
+                {k: row["guess"] - v for k, v in labels.items() if k != key},
+            )
+        for name, prefix in [("kodiak-frame", "still"), ("kodiak-brightness", "gray")]:
+            api = public_client.Exchange(mirror=ROOT)
+            task, _, _ = repeat.open_task(api, name)
+            ref = repeat.reference(api, name, task)
+            if prefix == "gray":
+                self.assertEqual(ref, predictions)
+            rule = json.loads(
+                (ROOT / f"public/v1/repeats/{name}/criterion.json").read_bytes()
+            )["rule"]
+            self.assertEqual(
+                rule["labels"],
+                {k.replace("still", prefix): v for k, v in labels.items()},
+            )
+        self.assertEqual(
+            (
+                report["hits"],
+                report["exact"],
+                report["wrong_comparisons"],
+                report["wrong_hits"],
+            ),
+            (7, 2, 56, 0),
+        )
+        locked["results"]["still-1"]["second"] -= 1
+        with self.assertRaisesRegex(ValueError, "predictions"):
+            brightness.score(locked)
+
+    def test_camera_selection_by_index_only(self):
+        with patch("http.client.HTTPSConnection", side_effect=AssertionError):
+            self.assertEqual(
+                camera.plan(), json.loads((BASE / "camera.json").read_bytes())
             )
 
     def test_bad_inputs_before_decode(self):

@@ -1,0 +1,1 @@
+{"check":"3240ce94d717d72f29b83a11b35e0b713718ddeac7d2100ad911af00f28d1e93","rule":{"kind":"within","labels":{"still-1":178,"still-2":290,"still-3":253,"still-4":157,"still-5":207,"still-6":59,"still-7":126,"still-8":18},"maximum":299,"minimum":0,"question":"Do at least seven of eight predictions land within two seconds of their own filename offsets?","required":7,"tolerance":2}}

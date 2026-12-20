@@ -12,9 +12,28 @@
         },
         "uses": {
           "5745004b751ce4d27391e94bcbbe40f4348435b96b065a53d28b7dc65e76fbe4": {
-            "current_test": true,
+            "current_test": false,
             "reason": "All eight were close on the adjacent clip. Test whether the brightness distribution alone can do this before interpreting the role of scene layout.",
             "title": "Can brightness alone locate the eight stills?"
+          },
+          "92466b96f888827882b89aa3dff36a5baf1d9e677d7c24df67bddeedcdd7196f": {
+            "current_test": true,
+            "reason": "Whole-image matching gave eight hits within two seconds. Keep it as the paired baseline on another camera.",
+            "title": "Can brightness alone locate both photographs in each of two CPHD clips?"
+          }
+        }
+      },
+      "d4c147d1c66acf7a453de5b57be7bf5fda16a180961c1dd389488d8fdd193041": {
+        "responses": {},
+        "review": {
+          "credit": null,
+          "outcome": "pending"
+        },
+        "uses": {
+          "92466b96f888827882b89aa3dff36a5baf1d9e677d7c24df67bddeedcdd7196f": {
+            "current_test": true,
+            "reason": "Sorting pixels still met the target but lost five exact matches. Compare both methods in the only two CPHD windows with two stills each.",
+            "title": "Can brightness alone locate both photographs in each of two CPHD clips?"
           }
         }
       }

@@ -38,7 +38,46 @@ python3 -ESB -m audits.kodiak.replay
 
 The first three commands check the eight minima. The final command also checks the saved distances and scores the predictions against the public indexes. See [how to return a disagreement](../../REPEAT.md). For the full check, stage the original media below and run `python3 -ESB -m audits.kodiak.align state/next/worker state/extracted`. Compare the three output files with [the table](../../data/kodiak-gray.csv), [predictions](answer.json) and [distances](distances.json). Record decoder differences. Still numbers follow the sorted worker image IDs.
 
-**Open test.** [Remove the spatial layout](../../public/v1/questions/kodiak-time.md) by sorting the brightness values inside each image. Can the same eight photographs be located from brightness distributions alone? This would test a possible shortcut without another media download.
+## Can brightness alone locate the stills?
+
+**Seven of eight photographs still matched within two seconds after we discarded every pixel's position.** The [published test](https://github.com/seankd3/science-engine/blob/76131cb8c0de6118b201d464718fc264d3527cfc/next/kodiak-time.json) required seven. Keeping the positions gave eight hits and improved exact matches from two to seven. A close timestamp alone is weak evidence that a method recognized the scene.
+
+For each of the same 308 grayscale samples, sort its 576 values from dark to light. Compare each still with every second by summing absolute differences between the sorted lists. Save the earliest minimum and every tie, then compare with the label offsets. Every minimum was unique. Neither method scored a hit against any of the 56 other labels.
+
+| Still | Label offset (s) | Pixels in place (s) | Sorted (s) | Sorted minus label (s) |
+|---|---:|---:|---:|---:|
+| 1 | 178 | 178 | 181 | +3 |
+| 2 | 290 | 290 | 290 | 0 |
+| 3 | 253 | 253 | 254 | +1 |
+| 4 | 157 | 157 | 158 | +1 |
+| 5 | 207 | 208 | 208 | +1 |
+| 6 | 59 | 59 | 57 | −2 |
+| 7 | 126 | 126 | 127 | +1 |
+| 8 | 18 | 18 | 18 | 0 |
+
+[Saved predictions and minima](brightness-lock.json) · [Signed offsets and all wrong pairings](brightness.json) · [Source file fingerprints](trial-files.json) · [Pending evidence](../../public/v1/questions/kodiak-time.md#record-d4c147d1c66a)
+
+The project had prior access to the labels and whole-image predictions. The rule was already public. We saved the sorted guesses before scoring them, with no retuning. The [second calculation](../../test_kodiak.py) counts pixels at or below each level from 0 through 254. For each pair it sums the absolute differences in those counts. Each unequal sorted pair contributes once for every threshold between its two values. This reproduces the same minimum costs and seconds by a different computation. Both calculations use the same samples. Individual brightness distributions may reflect lighting, scenery, overlays or processing. We cannot isolate their effects or identify any animal.
+
+### Reproduce the comparison
+
+Use a trusted checkout and a new local destination. The standard Python commands below run offline.
+
+```sh
+python3 -ESB repeat.py fetch kodiak-brightness state/gray --mirror . --max-bytes 356294
+python3 -IS examples/recalculate.py state/gray > state/gray-answer.json
+python3 -ESB repeat.py compare kodiak-brightness state/gray-answer.json --mirror .
+python3 -ESB -m audits.kodiak.brightness --lock state/gray-lock.json
+python3 -ESB -m audits.kodiak.brightness --score state/gray-lock.json
+```
+
+For a fresh check give a worker only the new folder from the first command. Use its answer instead of the known-answer example. Record exposure honestly. [See which discrepancies could change the answer](../../REPEAT.md#does-a-disagreement-change-the-answer).
+
+### Next test on a different camera
+
+[The open test](../../next/kodiak-time.json) uses the two CPHD windows with exactly two stills each. We inspected the archive indexes only. Running `python3 -ESB -m audits.kodiak.camera` reproduces the [selection and cost](camera.json) from 98 clip starts and 100 CPHD stills. The two windows start at 17:10 and 23:40 UTC on August 24, 2023. Nominal windows include the start and exclude the end 300 seconds later. This selection favors windows with multiple photos. Lighting differences have yet to be checked.
+
+Budget **145,127,554 archive bytes** and **152,677,967 output bytes** for the six files before overhead. [Fetch by member ID](../../COLLECTIONS.md#choose-before-spending) only with permission and sufficient budget. Preserve content hashes. Have a separate worker use one clip with its two stills at a time. Remove timestamps from names and avoid metadata. Use the FFmpeg settings below with both matching rules and save all predictions and ties before scoring. Compare each prediction with both labels in its own window. The target is four of four sorted matches within two seconds. Any missing input or clip with fewer than 300 samples leaves the test incomplete. Report exposure, decoder, lighting and discrepancies even if the target is missed.
 
 ## When is it worth downloading a clip?
 
@@ -55,7 +94,7 @@ Suppose each clip covers exactly 300 seconds starting at its label, excluding th
 
 At two seconds, the 16:36:24 still could fall into two nominal windows. The 20:09:57 still could fall into a gap. Verify actual clip durations first. In particular the initial clip could simply be shorter. These estimates depend on assumed durations and offsets. Actual clock error and accuracy remain unknown. Checking only flagged cases would miss unexpected errors in apparently easy ones. Reserve a random sample of the stable cases before estimating performance across the dive. Reading the entire ROVHD subset once would cost 7,318,310,484 archive bytes.
 
-## Try the next clip
+## Retrieve the second clip
 
 Can the method transfer to a different scene? We fixed the adjacent clip labeled 21:04:59 UTC on August 24, 2023 and all eight ROVHD stills labeled from that time up to but excluding 21:09:59. The target is **at least seven out of eight within two seconds**. This tests another window from the same dive. The nominal intervals overlap by one second.
 

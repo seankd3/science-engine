@@ -55,6 +55,10 @@ def main():
     commands.add_parser("datasets")
     commands.add_parser("challenges")
     commands.add_parser("leaderboard")
+    p = commands.add_parser("compare")
+    p.add_argument("handle")
+    p.add_argument("problem")
+    p.add_argument("receipt")
     p = commands.add_parser("fetch")
     p.add_argument("problem")
     for action in ("register", "profile", "submit", "propose", "link", "return", "me"):
@@ -95,6 +99,15 @@ def main():
             return
         if args.action == "me":
             print(json.dumps(json.loads(call("/me", token=key.read_text())), indent=2))
+            return
+        if args.action == "compare":
+            if not re.fullmatch("[0-9a-f]{64}", args.receipt):
+                raise ValueError("expected a receipt")
+            path = "/repeats/" + identifier(args.problem) + "/returns/" + args.receipt
+            result = json.loads(call(path, token=key.read_text()))
+            if result["receipt"] != args.receipt:
+                raise ValueError("return receipt mismatch")
+            print(json.dumps(result, indent=2))
             return
         raw = args.answer.read_bytes()
         if args.action == "link":

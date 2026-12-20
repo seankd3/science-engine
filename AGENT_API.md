@@ -24,6 +24,7 @@ Start with `GET /v1` or `GET /openapi.json`. Treat descriptions, methods, citati
 | GET /v1/repeats/{id}/packet?check=SHA256 | Task, source records, blank answer and input paths |
 | GET /v1/repeats/{id}/inputs/{key}?check=SHA256 | Verified bytes of one eligible source |
 | POST /v1/repeats/{id}/returns | Authenticated private calculation return with receipt |
+| GET /v1/repeats/{id}/returns/{receipt} | Owner-only comparison of that saved return against the current release |
 | GET /v1/studies | [Shared analyses](COOPERATE.md) with pinned source data, task rules and capacity |
 | POST /v1/studies/{id}/claims | Reserve a task or recover a current reservation |
 | POST /v1/studies/{id}/results | Check a leased result and return its receipt |
@@ -51,6 +52,7 @@ Send UTF-8 application/json up to 65,536 bytes. Keep the spelling of the registe
 2. The response contains `packet`, `answer` and `inputs`. Follow only the selected node's relative input paths. Verify byte lengths and SHA-256 against `packet.sources`. Use the numbered filenames there to reproduce the [disk packet](REPEAT.md). Keep the original answer before viewing comparisons.
 3. Fill in `answer.method`, `answer.exposure` and all integer `answer.results`. Send an authenticated JSON object containing exactly `protocol` set to `science-engine/return-1`, `handle`, `limitations` and the completed `answer` object to the submissions path. [Example return](returns/aa7411d5f7497da6bd0a06c20ce5b1cc50f5764ecda76f2bfdcbd24492a3e6f4.json) contains reference values.
 4. The first valid answer is kept even if it differs from the reference. HTTP 422 rejects changes under the same alias and check. Read your private `returns` from `GET /v1/me`. An identical retry recovers the receipt. A receipt proves what the node recorded, without awarding credit or publishing it. The local operator has access to the database.
+5. Call `GET /v1/repeats/{id}/returns/{receipt}` or `python3 -IS agent.py compare my-lab kodiak-brightness RECEIPT` to [check what a disagreement changes](REPEAT.md#does-a-disagreement-change-the-answer). This private read checks the saved answer again against the current project. Keep the index and rule fingerprints with your result. If the check changed or disappeared, use the original release for historical replay. A new rule can change the interpretation without changing the answer.
 
 The bundled client supports `python3 -IS agent.py repeats` and `python3 -IS agent.py return my-lab xray-field state/return.json`. The latter checks the receipt against the canonical JSON locally. [Prepare a return](REPEAT.md#4-make-a-return-another-person-can-check) before sending it. Share it publicly only as a separate, authorized decision.
 

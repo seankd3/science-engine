@@ -1,0 +1,63 @@
+{
+  "results": {
+    "still-1": {
+      "error": 925,
+      "minima": [
+        181
+      ],
+      "second": 181
+    },
+    "still-2": {
+      "error": 250,
+      "minima": [
+        290
+      ],
+      "second": 290
+    },
+    "still-3": {
+      "error": 594,
+      "minima": [
+        254
+      ],
+      "second": 254
+    },
+    "still-4": {
+      "error": 806,
+      "minima": [
+        158
+      ],
+      "second": 158
+    },
+    "still-5": {
+      "error": 1062,
+      "minima": [
+        208
+      ],
+      "second": 208
+    },
+    "still-6": {
+      "error": 673,
+      "minima": [
+        57
+      ],
+      "second": 57
+    },
+    "still-7": {
+      "error": 867,
+      "minima": [
+        127
+      ],
+      "second": 127
+    },
+    "still-8": {
+      "error": 1882,
+      "minima": [
+        18
+      ],
+      "second": 18
+    }
+  },
+  "table_sha256": "319eb61c8fe22f7228cdf8cbd5fbb7f617f7fcfaaeba87fee3af2e38fb34f2b3",
+  "test": "8168719bc2b19156607b6d3ea10db987177e92dca8c06d32fbedae67a2d2959e",
+  "use": "5745004b751ce4d27391e94bcbbe40f4348435b96b065a53d28b7dc65e76fbe4"
+}

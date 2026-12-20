@@ -10,10 +10,11 @@
 
 ## Recalculate a result
 
-- [`kodiak-frame`](repeats/kodiak-frame/task.json) · Which video second best matches each of eight dive photographs? · 356,294 input bytes
+- [`kodiak-brightness`](repeats/kodiak-brightness/task.json) · Can an agent locate eight photographs using only their distributions of gray levels? · 356,294 input bytes · [Decision rule](repeats/kodiak-brightness/criterion.json)
+- [`kodiak-frame`](repeats/kodiak-frame/task.json) · Which video second best matches each of eight dive photographs? · 356,294 input bytes · [Decision rule](repeats/kodiak-frame/criterion.json)
 - [`monterey-gaps`](repeats/monterey-gaps/task.json) · How many daily peaks can be classified despite missing readings? · 613,602 input bytes · [Returned calculations](repeats/monterey-gaps/returns.json)
 - [`monterey-matched`](repeats/monterey-matched/task.json) · How did one-gap dates compare with complete dates on the same clock hours? · 613,602 input bytes
-- [`three-buoys`](repeats/three-buoys/task.json) · How often did a fixed schedule capture the hourly peak at three stations? · 1,747,166 input bytes · [Returned calculations](repeats/three-buoys/returns.json)
+- [`three-buoys`](repeats/three-buoys/task.json) · How often did a fixed schedule capture the hourly peak at three stations? · 1,747,166 input bytes · [Returned calculations](repeats/three-buoys/returns.json) · [Decision rule](repeats/three-buoys/criterion.json)
 - [`xray-field`](repeats/xray-field/task.json) · How does the proposed counterpart rank from each XMM position? · 1,241 input bytes · [Returned calculations](repeats/xray-field/returns.json)
 
 Use a trusted Science Engine checkout and give the worker only the folder produced by `repeat.py fetch`. [Instructions](https://github.com/seankd3/science-engine/blob/main/REPEAT.md)
@@ -24,9 +25,9 @@ Use a trusted Science Engine checkout and give the worker only the folder produc
 
 Find one independently recorded ship position or dated navigational entry for the Alecton on 30 November 1861. Compare its uncertainty with the reported bearing northeast of Tenerife. Cite the archive and page.
 
-**[Can brightness alone locate the eight stills?](questions/kodiak-time.md)**
+**[Can brightness alone locate both photographs in each of two CPHD clips?](questions/kodiak-time.md)**
 
-Use the kodiak-gray packet from kodiak-frame. Sort the 576 unsigned gray levels separately within each frame and still, removing spatial layout. For each still lock the earliest second minimizing the sum of absolute differences across all 300 sorted frames. Do at least seven stills match within two seconds of their filename offsets? Use audits/kodiak/transfer.json only for scoring. Return all offsets, ties and 56 wrong pairings.
+Use both EX2306 dive 01 CPHD clips with exactly two CPHD stills in the next 300 seconds, start included. See audits/kodiak/camera.json. Use the previous 32 by 18 sampling and earliest minimum absolute difference with and without sorting. Save both predictions before scoring. Are all four sorted matches within two seconds of filename offsets? Report all deltas, ties, swapped labels, lighting differences and prior exposure.
 
 **[Can original readings settle four more misses?](questions/wave-peaks.md)**
 

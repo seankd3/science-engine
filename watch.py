@@ -202,9 +202,13 @@ def changes(old, fresh, item):
         )
         added = follow.additions(before["returns"], after["returns"])
         changed = before["proposal_review"] != after["proposal_review"]
-        if not added and not changed:
+        old_rule, new_rule = before.get("criterion"), after.get("criterion")
+        rule_changed = old_rule != new_rule
+        if not added and not changed and not rule_changed:
             return None
         rows = {k: after["returns"][k] for k in added}
+        effects = after.get("effects", {})
+        new_effects = {key: effects[key] for key in added if key in effects}
         summary = dict(
             new_returns=len(rows),
             disputes=sum(not row["agreement"] for row in rows.values()),
@@ -212,12 +216,22 @@ def changes(old, fresh, item):
                 row["handle"].lower() == item["handle"] for row in rows.values()
             ),
             proposal_review_changed=changed,
+            criterion_changed=rule_changed,
+            new_threshold_reversals=sum(
+                v["changed"] is True for v in new_effects.values()
+            ),
+            new_invalid_measurements=sum(
+                v["changed"] is None for v in new_effects.values()
+            ),
         )
         return summary, dict(
             check=after["check"],
             proposal=after["proposal"],
             question=question,
             new_returns=rows,
+            previous_criterion=old_rule,
+            criterion=new_rule,
+            effects=effects if rule_changed else new_effects,
             previous_review=before["proposal_review"],
             proposal_review=after["proposal_review"],
             scope=after["scope"],

@@ -25,13 +25,13 @@ def read(folder, name):
     return data
 
 
-def kodiak(raw):
+def kodiak_errors(raw, *, brightness=False):
     # Read only the packet. No archive timestamps, labels or reference results.
     reader = csv.reader(raw.decode("ascii").splitlines())
     if next(reader, None) != ["sample", "gray_hex"]:
         raise ValueError("invalid pixel header")
     frames = []
-    predictions = {}
+    errors = {}
     for i, (key, pixels) in enumerate(reader):
         expected = str(i) if i < 300 else f"still-{i - 299}"
         if i >= 308 or key != expected or len(pixels) != 1152:
@@ -39,16 +39,21 @@ def kodiak(raw):
         sample = bytes.fromhex(pixels)
         if len(sample) != 576:
             raise ValueError("invalid frame")
+        if brightness:
+            sample = bytes(sorted(sample))
         if i < 300:
             frames.append(sample)
         else:
-            errors = [
+            errors[key] = [
                 sum(abs(x - y) for x, y in zip(sample, frame)) for frame in frames
             ]
-            predictions[key] = errors.index(min(errors))
-    if len(predictions) != 8:
+    if len(errors) != 8:
         raise ValueError("incomplete samples")
-    return predictions
+    return errors
+
+
+def kodiak(raw):
+    return {key: row.index(min(row)) for key, row in kodiak_errors(raw).items()}
 
 
 def xray(raw):
@@ -186,6 +191,13 @@ def solve(folder):
         if key == "cmp-field":
             results = xray(raw)
             method = "Sort unit-vector chord lengths, compare against the 11.3 arcsec chord and divide decimal fluxes."
+        elif key == "kodiak-gray" and "gray-1" in packet["task"]["measures"]:
+            rows = kodiak_errors(raw, brightness=True)
+            results = {
+                f"gray-{i}": row.index(min(row))
+                for i, row in enumerate(rows.values(), 1)
+            }
+            method = "Sort each sample independently by unsigned brightness. Minimize summed absolute differences, taking the earliest second on ties."
         elif key == "kodiak-gray":
             results = kodiak(raw)
             method = "Decode unsigned bytes. Take the first minimum of summed absolute differences against all 300 frames for each still."

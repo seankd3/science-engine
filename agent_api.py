@@ -459,6 +459,7 @@ def create_app(root=ROOT, *, mirror=None):
                 input_bytes=item["input_bytes"],
                 packet=f"/v1/repeats/{name}/packet",
                 submissions=f"/v1/repeats/{name}/returns",
+                criterion_sha256=item.get("criterion", {}).get("sha256"),
             )
             for name, item in api.index.get("repeats", {}).items()
         }
@@ -520,6 +521,13 @@ def create_app(root=ROOT, *, mirror=None):
         if not isinstance(entry, dict) or entry.get("handle") != handle:
             raise HTTPException(403, "Use your registered handle")
         return returns.deliver(root, mirror, name, entry)
+
+    @api.get("/v1/repeats/{name}/returns/{token}")
+    def compare_return(name: str, token: str, handle=Depends(owner)):
+        result = returns.recheck(root, mirror, name, handle, token)
+        if result is None:
+            raise HTTPException(404, "Unknown return")
+        return result
 
     @api.get("/v1/questions")
     def questions():

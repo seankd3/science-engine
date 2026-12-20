@@ -89,6 +89,8 @@ def render_board(standings, boards, index, sources):
                 if "returns" in item
                 else ""
             )
+            if "criterion" in item:
+                return_link += f" · [Decision rule]({item['criterion']['path']})"
             lines.append(
                 f"- [`{name}`]({item['task']['path']}) · {research.prose(item['title'])} · {item['input_bytes']:,} input bytes{return_link}"
             )

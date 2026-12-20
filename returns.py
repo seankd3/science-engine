@@ -8,6 +8,7 @@ from contextlib import closing
 from pathlib import Path
 
 import catalog
+import criteria
 import network
 import public_client as client
 import repeat
@@ -109,6 +110,16 @@ def replay(api, name, mine=None, expected=None):
         raw = api.checked(item["returns"], path)
         records = load(raw)
         require(raw == encode(records), "non-canonical returns")
+    checked = evaluate(records, pin, task, values, mine)
+    # The publisher can revise its interpretation without rewriting any return.
+    criterion = criteria.read(api, name, pin, values)
+    if criterion is not None:
+        baseline = criteria.summary(criterion, values)
+        checked["criterion"] = baseline
+        checked["effects"] = {
+            token: criteria.contrast(criterion, baseline, entry["answer"]["results"])
+            for token, entry in records.items()
+        }
     return dict(
         check=pin,
         index=client.digest(api.raw),
@@ -116,7 +127,7 @@ def replay(api, name, mine=None, expected=None):
         proposal=task["proposal"],
         proposal_review=review,
         reference=values,
-        **evaluate(records, pin, task, values, mine),
+        **checked,
         scope="All returns use the same source data. Methods and prior exposure are self-reported. A match confers no credit or independent confirmation.",
     )
 
@@ -156,6 +167,25 @@ def deliver(root, mirror, name, entry):
     return dict(
         receipt=token, check=pin, task=name, status="private, no credit or publication"
     )
+
+
+def recheck(root, mirror, name, handle, token):
+    """Interpret the owner's immutable answer under the current public rule."""
+    fingerprint(token)
+    with closing(sqlite3.connect(root / "agents.db")) as db:
+        row = db.execute(
+            "SELECT entry FROM calculation_returns WHERE handle=? AND task=? AND token=?",
+            (handle, name, token),
+        ).fetchone()
+    if row is None:
+        return None
+    entry = load(row[0])
+    require(
+        receipt(entry) == token and entry["handle"] == handle, "changed local return"
+    )
+    api = client.Exchange(mirror=mirror)
+    require(name in api.index.get("repeats", {}), "calculation no longer available")
+    return inspect(api, name, entry)
 
 
 def history(root, handle):

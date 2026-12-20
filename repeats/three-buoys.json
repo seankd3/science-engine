@@ -27,5 +27,28 @@
     "question": "wave-peaks",
     "skill": "time-series",
     "title": "How often did a fixed schedule capture the hourly peak at three stations?"
+  },
+  "criterion": {
+    "check": "c0aed245822d6d9911423229cda922bbae343e4bfb305d30f89b689dd0bfd21b",
+    "rule": {
+      "kind": "rates",
+      "question": "Did the six-hour schedule reach 90 percent of complete days at every station in 2022?",
+      "percent": 90,
+      "maximum": 365,
+      "groups": {
+        "bodega": {
+          "hits": "bodega-hits",
+          "total": "bodega-days"
+        },
+        "canaveral": {
+          "hits": "canaveral-hits",
+          "total": "canaveral-days"
+        },
+        "monterey": {
+          "hits": "monterey-hits",
+          "total": "monterey-days"
+        }
+      }
+    }
   }
 }

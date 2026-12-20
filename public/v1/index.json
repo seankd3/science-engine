@@ -9,9 +9,9 @@
   "catalog": "../../catalog.json",
   "contributors": {
     "engine-audit": {
-      "bytes": 3809,
+      "bytes": 4773,
       "path": "agents/@engine-audit.json",
-      "sha256": "91769f1786bb9a42f016283992302bc7f7e7cf9d41c41b83842239ed678ea468"
+      "sha256": "f2613e6fb68f1ae785b120453260d0a60a50351090bd02ca0c7c1564787f6935"
     },
     "engine-reference": {
       "bytes": 2577,
@@ -61,29 +61,29 @@
       "context_sha256": "2fc335c5c7ce522d9b3648fbe5e6b860e3e05ad4c6636b6464656a0668fe8cb0",
       "dataset": "kodiak-images",
       "guide": {
-        "bytes": 6388,
+        "bytes": 8481,
         "path": "questions/kodiak-time.md",
-        "sha256": "727f38f8742907f4f0bf14e43054dfdcf00a16d236a23e2893dbdd8f9450ffea"
+        "sha256": "0a2a289f0e47d4b9168db45413444fa2110dd258f9a71578f27c9b42867693eb"
       },
       "next": {
-        "basis": "bbb026ca29e3b4d51e3c0a07fd6aeba61c7f963212a60db3348fff6703f8a70a",
-        "if_no": "Report the loss relative to the eight whole-image matches. Check sensitivity to overlays before attributing the difference to the scene.",
-        "if_yes": "Treat scene layout as unnecessary for this threshold in this window. Test a different camera and lighting before using match quality for scene review.",
+        "basis": "1fa16472c5f7ed773fecb03fae7203863d3cee1c2736838597721b878f76c76e",
+        "if_no": "Report the paired failures, including where the original pixel method failed. Check clock and decoding issues before blaming lighting.",
+        "if_yes": "Keep brightness as a control in future alignment tests. Inspect overlays before using the result to assess scene understanding.",
         "skill": "video-alignment",
-        "stop": "One fixed comparison on the same samples. Report prior exposure. No retuning, animal identification or generalization to other dives.",
-        "test": "Use the kodiak-gray packet from kodiak-frame. Sort the 576 unsigned gray levels separately within each frame and still, removing spatial layout. For each still lock the earliest second minimizing the sum of absolute differences across all 300 sorted frames. Do at least seven stills match within two seconds of their filename offsets? Use audits/kodiak/transfer.json only for scoring. Return all offsets, ties and 56 wrong pairings.",
-        "title": "Can brightness alone locate the eight stills?"
+        "stop": "Two fixed CPHD windows. If either clip lacks 300 samples or a still is unavailable, report incomplete. No tuning, species inference or generalization to other cameras.",
+        "test": "Use both EX2306 dive 01 CPHD clips with exactly two CPHD stills in the next 300 seconds, start included. See audits/kodiak/camera.json. Use the previous 32 by 18 sampling and earliest minimum absolute difference with and without sorting. Save both predictions before scoring. Are all four sorted matches within two seconds of filename offsets? Report all deltas, ties, swapped labels, lighting differences and prior exposure.",
+        "title": "Can brightness alone locate both photographs in each of two CPHD clips?"
       },
       "question": "Can an agent match the ROV frame grabs in an EX2306 Kodiak Slope window to their source seconds in the low-resolution video, using picture content alone, within two seconds of the archive labels?",
       "report": {
-        "bytes": 5499,
+        "bytes": 7060,
         "path": "questions/kodiak-time.json",
-        "sha256": "bbb026ca29e3b4d51e3c0a07fd6aeba61c7f963212a60db3348fff6703f8a70a"
+        "sha256": "1fa16472c5f7ed773fecb03fae7203863d3cee1c2736838597721b878f76c76e"
       },
       "uses": {
-        "bytes": 3190,
+        "bytes": 5037,
         "path": "questions/kodiak-time/uses.json",
-        "sha256": "f9ede466a468ee14fac67a36f177d8412bdfffc4b7b30699e24f75df4d26cb7b"
+        "sha256": "0720e92f378fa6ad212fa15b04cbd062451161a1ba4f31487fb48c9d69ef732d"
       }
     },
     "wave-peaks": {
@@ -178,7 +178,33 @@
     }
   },
   "repeats": {
+    "kodiak-brightness": {
+      "criterion": {
+        "bytes": 375,
+        "path": "repeats/kodiak-brightness/criterion.json",
+        "sha256": "571698f2e930e5ffc157c4c96a40b29014a7db82271c6e24209c2590dd6f903a"
+      },
+      "input_bytes": 356294,
+      "question": "kodiak-time",
+      "reference": {
+        "bytes": 191,
+        "path": "repeats/kodiak-brightness/reference.json",
+        "sha256": "343f585f110457c1e90ee58d06a479b97adf4f975764293e5f518c90ce0b4e43"
+      },
+      "skill": "video-alignment",
+      "task": {
+        "bytes": 1131,
+        "path": "repeats/kodiak-brightness/task.json",
+        "sha256": "d9f8cada2181e7510ba81dcce818691f54f1e3d28c1ca04872892aa942a2684b"
+      },
+      "title": "Can an agent locate eight photographs using only their distributions of gray levels?"
+    },
     "kodiak-frame": {
+      "criterion": {
+        "bytes": 383,
+        "path": "repeats/kodiak-frame/criterion.json",
+        "sha256": "3899e8941e17c9a1f4c415117460857f07161f2e1ec76b70a40896c19841a920"
+      },
       "input_bytes": 356294,
       "question": "kodiak-time",
       "reference": {
@@ -232,6 +258,11 @@
       "title": "How did one-gap dates compare with complete dates on the same clock hours?"
     },
     "three-buoys": {
+      "criterion": {
+        "bytes": 415,
+        "path": "repeats/three-buoys/criterion.json",
+        "sha256": "9568a2fa19a1f83882f40ae414bfbdca4a262ad3a1a99dd8e53b95107852e972"
+      },
       "input_bytes": 1747166,
       "question": "wave-peaks",
       "reference": {

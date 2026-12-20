@@ -6,6 +6,7 @@ Give a worker a small folder of observations and a precise question. Save the wo
 |---|---|---:|
 | `xray-field` | Rank a proposed X-ray counterpart from two sky positions and calculate a flux ratio | 1,241 |
 | [`kodiak-frame`](audits/kodiak/#check-the-second-window) | Locate eight stills within 300 grayscale video samples | 356,294 |
+| [`kodiak-brightness`](audits/kodiak/#can-brightness-alone-locate-the-stills) | Repeat the search after removing pixel positions | 356,294 |
 | `monterey-gaps` | Bound the number of daily peaks a schedule could capture with missing readings | 613,602 |
 | `monterey-matched` | Compare dates missing one reading with the same hours on complete dates, then omit each month in turn | 613,602 |
 | `three-buoys` | Apply one schedule at three stations while keeping each station's denominator separate | 1,747,166 |
@@ -49,6 +50,29 @@ A quick demonstration can replace the worker step. Run this after fetching the f
 python3 -IS examples/recalculate.py state/field > state/demo-answer.json
 python3 -ESB repeat.py compare xray-field state/demo-answer.json --mirror .
 ```
+
+### Does a disagreement change the answer?
+
+For [whole images](repeats/kodiak-frame.json), [brightness](repeats/kodiak-brightness.json) and [three buoys](repeats/three-buoys.json), the comparison also applies a published rule to both answers. Look at `agreement` for exact numeric agreement, then `criterion.changed` for the effect on that one question.
+
+For example, the brightness method had seven hits. Here are three **simulated** edits to its eight predictions, changing just one value at a time.
+
+| Edited prediction | Hits | `agreement` | `criterion.changed` |
+|---|---:|---|---|
+| Still 1 from second 181 to 182 | 7 | false | false |
+| Still 6 from second 57 to 56 | 6 | false | true |
+| Still 6 from second 57 to 300 | Outside clip | false | null |
+
+The last case reports `invalid_measurements`. The value is preserved for review. An absent criterion means the project supplied no such comparison. Check every disagreement, including those leaving the threshold unchanged. A threshold result says nothing about independence, the validity of the method or scientific acceptance.
+
+**For publishers.** Optionally add `criterion` next to `task` and `expected` in the source file. Copy the original calculation's `check` from a trusted fetch. Give the rule a single-line question. The publisher checks the calculation fingerprint before including the rule. A changed task or reference requires a fresh assessment.
+
+- `within` compares each integer with its own label under an inclusive absolute tolerance. Declare the allowed measurement range and the minimum number required. The labels cover every measure.
+- `rates` pairs each hit count with a positive total, bounded by the declared maximum. Use every measure once. Every group must reach the given integer percentage. Compare by cross multiplication to avoid rounding or pooling.
+
+The check identifies the task and reference. The rule has its own digest in the pinned index, exposed as `criterion_sha256` in discovery. The worker receives neither labels nor rules in its packet. A reader fetches the rule after receiving a complete answer. Save the release pin and rule digest with your interpretation. Other projects may apply different rules to the same numbers. A changed rule does not issue a new receipt for the contributor.
+
+[Published replay](#verify-a-public-return) keeps `returns` and `effects` separate, keyed by the same receipt. [Watch a calculation](WATCH.md) to learn about changed rules, newly published disagreements that reverse the threshold and invalid measurements. The existing submission and review process still applies.
 
 ## 4. Make a return another person can check
 
@@ -96,10 +120,10 @@ Inspect the citation, add limitations to the draft and explain any relevant diff
 
 ## Publish a calculation in another project
 
-1. Start with an existing evidence proposal. Choose specific, testable quantities. Copy a [source specification](repeats/) into `repeats/ID.json` in your [project](NETWORK.md).
+1. Start with an existing evidence proposal. Choose specific, testable quantities. Copy a [source specification](repeats/) without its optional criterion into `repeats/ID.json` in your [project](NETWORK.md).
 2. Under `task`, set the investigation ID, full proposal receipt, a neutral title, skill and precise method. Define one to eight quantities with units and rounding rules. Each measure ID has 2–20 lowercase letters, digits or hyphens and starts with a letter or digit. Version 1 uses exact integers from −10¹⁵ to 10¹⁵. For decimals specify a scale and rounding step. Avoid tasks for which exact equality is misleading.
 3. Map one to eight dataset IDs to the fingerprints of their full source descriptions in `inputs`. This includes terms, attribution and the file hash. For example, run `python3 -ESB -c 'from roundcheck import receipt; import json; print(receipt(json.load(open("datasets/cmp-field.json"))))'` from the engine checkout. Adjust the path for another project. Only explicitly released files are eligible.
 4. Put the reference integers under `expected`, outside the task. Check for answer leaks, ambiguity and inappropriate data. Use `exchange.py --root PATH build` and `check` from the trusted tools. The checker enforces structure and links. The project must verify that the questions and reference values actually reflect the cited work.
-5. Release the source specification and generated files together. A task or reference change produces a new check fingerprint. Preserve older releases. A review change alone leaves the calculation reusable. [Budgeted plans](ALLOCATE.md) also pin the investigation report so they can be reconsidered after review.
+5. Optionally [add a decision rule](#does-a-disagreement-change-the-answer) for this exact check and rebuild. Release the source specification and generated files together. A task or reference change produces a new check fingerprint. Preserve older releases. A review change alone leaves the calculation reusable. [Budgeted plans](ALLOCATE.md) also pin the investigation report so they can be reconsidered after review.
 
 Discovery groups identical checks across publishers. The check fingerprint is SHA-256 of the canonical JSON array of the task and reference file hashes, in that order. The reference includes the task hash. The hashes provide consistency and do not authenticate publishers or prove who did the work.

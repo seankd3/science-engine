@@ -1,0 +1,54 @@
+{
+  "images": "50d92c2707492b2522b252fd0fd672e39135d6bd1cf3a408601cc5853ce8c29f",
+  "images_searched": 100,
+  "output_bytes": 152677967,
+  "read_bytes": 145127554,
+  "videos": "81143f842ed00fb6335e6ece5431fa8b8609f0e88ceda3faa6dd3608d6ac2bd8",
+  "videos_searched": 98,
+  "windows": [
+    {
+      "stills": [
+        {
+          "id": "be7712e8ac0131deeb83436280d2b5423774ce11ca45c953d03e4c5fca74acd7",
+          "output_bytes": 122069,
+          "path": "EX2306_DIVE01_20230824/EX2306_IMG_20230824T171030Z_CPHD.jpg",
+          "read_bytes": 121339
+        },
+        {
+          "id": "c3cb40664df896f49360e9b7d87ecca32212560c9500e41af60abfc1c56a21a1",
+          "output_bytes": 114912,
+          "path": "EX2306_DIVE01_20230824/EX2306_IMG_20230824T171056Z_CPHD.jpg",
+          "read_bytes": 114221
+        }
+      ],
+      "video": {
+        "id": "7677502d03bf9759a24345b657066586f42c9bb4376bce41fa8657b0727645c0",
+        "output_bytes": 76083190,
+        "path": "EX2306_DIVE01_20230824/Compressed/EX2306_VID_20230824T171000Z_CPHD_Low.mp4",
+        "read_bytes": 72343896
+      }
+    },
+    {
+      "stills": [
+        {
+          "id": "5086905ef412edb02adb47f49a13c60b752d81ff396a30dd56292327ab80d7ca",
+          "output_bytes": 144143,
+          "path": "EX2306_DIVE01_20230824/EX2306_IMG_20230824T234345Z_CPHD.jpg",
+          "read_bytes": 142558
+        },
+        {
+          "id": "9a5ef052578e89bc46820b49b5f9031a59eff9cfb5cf7cd368518758694522aa",
+          "output_bytes": 127827,
+          "path": "EX2306_DIVE01_20230824/EX2306_IMG_20230824T234354Z_CPHD.jpg",
+          "read_bytes": 126436
+        }
+      ],
+      "video": {
+        "id": "ae7c5777cadcc7b8a362b02513ef91d2ec9f7c3ff8c32399a1575a9d84643fa5",
+        "output_bytes": 76085826,
+        "path": "EX2306_DIVE01_20230824/Compressed/EX2306_VID_20230824T234000Z_CPHD_Low.mp4",
+        "read_bytes": 72279104
+      }
+    }
+  ]
+}

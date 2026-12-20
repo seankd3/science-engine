@@ -1,0 +1,13 @@
+{
+  "context_sha256": "2fc335c5c7ce522d9b3648fbe5e6b860e3e05ad4c6636b6464656a0668fe8cb0",
+  "proposal": {
+    "claim": "After removing pixel layout, 7 of 8 stills were within two seconds of their archive offsets. Only 2 were exact. With layout preserved, 8 were within two seconds and 7 were exact. Every minimum was unique. Neither method matched any of the 56 other pairings within two seconds.",
+    "handle": "engine-audit",
+    "locator": "NOAA Ocean Exploration, EX2306 dive 01, ROVHD 2023-08-24 21:04:59 UTC. Same clip and eight stills as the pixel check. See audits/kodiak/trial-files.json, brightness-lock.json and brightness.json for source fingerprints, all minima and signed errors.",
+    "method": "Follow the fixed brightness test in uses/kodiak-time/5745004b751ce4d27391e94bcbbe40f4348435b96b065a53d28b7dc65e76fbe4.json. Sort all 576 unsigned levels in each sample. Minimize summed absolute differences across 300 seconds. Save earliest minima before scoring.",
+    "question_sha256": "badb1513a1dab606af05317ebd271e2af7e1f103cb04bde3b38820e63cbb03cf",
+    "source": "https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ex2306/",
+    "uncertainty": "First-party check with prior access to labels and pixel predictions. Same window, camera, overlays and filename clocks. All eight stills included. Wrong pairings share predictions. No independent sample, species identification or inference about other dives."
+  },
+  "relation": null
+}

@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 import public_client as client
 import watch
-from roundcheck import encode
+from roundcheck import encode, receipt
 from verify import sha
 
 BASE = Path(__file__).resolve().parent
@@ -54,6 +54,68 @@ class Watch(unittest.TestCase):
         return watch.poll(
             self.db, items, watch.Budget(max_bytes, max_reads), config or self.config
         )
+
+    def test_reviewer_inbox_distinguishes_numeric_and_threshold_disputes(self):
+        items = [dict(kind="repeat", repo=REPO, id="three-buoys")]
+        self.assertEqual(self.poll(items)["started"], 1)
+
+        def add_tests(records):
+            template = next(iter(records.values()))
+            for i, n in enumerate([109, 115, 128]):
+                answer = template["answer"]
+                values = dict(answer["results"], **{"monterey-hits": n})
+                entry = dict(
+                    template, handle=f"Example{i}", answer=dict(answer, results=values)
+                )
+                records[receipt(entry)] = entry
+
+        edit_file(
+            self.root, lambda i: i["repeats"]["three-buoys"]["returns"], add_tests
+        )
+        event = self.poll(items)["notices"][0]["change"]
+        self.assertEqual(event["new_returns"], 3)
+        self.assertEqual(event["disputes"], 3)
+        self.assertEqual(event["new_threshold_reversals"], 1)
+        self.assertEqual(event["new_invalid_measurements"], 1)
+        self.assertFalse(event["criterion_changed"])
+
+    def test_rule_change_preserves_the_return_and_checks_for_withdrawal(self):
+        name = "three-buoys"
+        items = [dict(kind="repeat", repo=REPO, id=name, handle="Reader")]
+
+        def spec(idx):
+            return idx["repeats"][name]
+
+        def remove(index):
+            self.saved = spec(index).pop("criterion")
+
+        change(self.root, remove)
+        self.assertEqual(self.poll(items)["started"], 1)
+        change(self.root, lambda index: spec(index).update(criterion=self.saved))
+        addition = self.poll(items)
+        self.assertEqual(addition["changed"], 1)
+        event = addition["notices"][0]["change"]
+        self.assertTrue(event["criterion_changed"])
+        self.assertEqual(event["new_returns"], 0)
+        edit_file(
+            self.root,
+            lambda i: spec(i)["criterion"],
+            lambda d: d["rule"].update(percent=80),
+        )
+        self.assertEqual(self.poll(items)["changed"], 1)
+        detail = json.loads(
+            self.db.execute(
+                "SELECT detail FROM notices ORDER BY seq DESC LIMIT 1"
+            ).fetchone()[0]
+        )
+        self.assertFalse(detail["previous_criterion"]["reference"]["meets_target"])
+        self.assertTrue(detail["criterion"]["reference"]["meets_target"])
+        self.assertEqual(len(detail["effects"]), 1)
+        self.assertEqual(self.poll(items)["quiet"], 1)
+        change(self.root, remove)
+        self.assertEqual(self.poll(items)["changed"], 1)
+        change(self.root, lambda i: spec(i).pop("returns"))
+        self.assertTrue(self.poll(items)["errors"])
 
     def run_cli(self, *args, exit_code=0):
         ret = subprocess.run(

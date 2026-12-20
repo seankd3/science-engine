@@ -25,7 +25,7 @@ do
 done
 ```
 
-With the pinned request and a fresh 800,000-byte allowance per session, we measured the following reader charges. Subtract the returned `bytes_left` from the allowance. These are bytes of content counted locally. Wall time, tokens, human review and network overhead are separate costs.
+At [release 76131cb](https://github.com/seankd3/science-engine/tree/76131cb8c0de6118b201d464718fc264d3527cfc) with the pinned request and a fresh 800,000-byte allowance per session, we measured the following reader charges. Subtract the returned `bytes_left` from the allowance. These are bytes of content counted locally. Wall time, tokens, human review and network overhead are separate costs.
 
 | Aim | Charged bytes | Jobs started | Observed result |
 |---|---:|---:|---|
@@ -52,7 +52,7 @@ Let each domain define what its observations can settle. The common question for
 | Case | Tempting shortcut | Smallest useful next step |
 |---|---|---|
 | [X-ray source](../public/v1/questions/xray-audit.md) | More precise arithmetic on two catalog fluxes | Check whether the telescope could separate the proposed source and neighboring emission. If unresolved, report a limit. |
-| [Deep-sea footage](../public/v1/questions/kodiak-time.md) | Count eight stills matched to a clip as eight animal encounters | Test whether brightness alone explains the alignment. A successful match links records of the same scene. Counting encounters requires a separate test. |
+| [Deep-sea footage](../public/v1/questions/kodiak-time.md) | Count eight stills matched to a clip as eight animal encounters | [Seven still matched](../audits/kodiak/#can-brightness-alone-locate-the-stills) with the brightness values sorted. Test a different camera. A successful match links records of the same scene. Counting encounters requires a separate test. |
 
 Keep the domain code small. An archive owner can publish a link first. A later question identifies the exact slice, terms, check, alternative outcomes and reason to stop. An agent compares the request to locally authorized records. A reviewer inspects a proposed change. A downstream team records whether it used the result. Give contributors separate credit for observations, computation, corrections and review. Keep the underlying history available when a judgment changes.
 

@@ -1,0 +1,54 @@
+{
+  "task": {
+    "question": "kodiak-time",
+    "proposal": "d4c147d1c66acf7a453de5b57be7bf5fda16a180961c1dd389488d8fdd193041",
+    "protocol": "science-engine/repeat-1",
+    "skill": "video-alignment",
+    "title": "Can an agent locate eight photographs using only their distributions of gray levels?",
+    "inputs": {
+      "kodiak-gray": "3ec9e2a3b77156ca62280010736b3690f1c710fb73d21e68fbadb1272bf14137"
+    },
+    "method": "CSV sample,gray_hex. Decode 576 unsigned bytes per row. Sort the values independently within each sample. For still-1 through still-8 compare to seconds 0 through 299 by summing absolute differences of corresponding sorted values. Return the earliest minimizing second for each. Ignore metadata.",
+    "measures": {
+      "gray-1": "Earliest minimizing second for sorted still-1",
+      "gray-2": "Earliest minimizing second for sorted still-2",
+      "gray-3": "Earliest minimizing second for sorted still-3",
+      "gray-4": "Earliest minimizing second for sorted still-4",
+      "gray-5": "Earliest minimizing second for sorted still-5",
+      "gray-6": "Earliest minimizing second for sorted still-6",
+      "gray-7": "Earliest minimizing second for sorted still-7",
+      "gray-8": "Earliest minimizing second for sorted still-8"
+    }
+  },
+  "expected": {
+    "gray-1": 181,
+    "gray-2": 290,
+    "gray-3": 254,
+    "gray-4": 158,
+    "gray-5": 208,
+    "gray-6": 57,
+    "gray-7": 127,
+    "gray-8": 18
+  },
+  "criterion": {
+    "check": "9650d34d2c0b5ccd7d7c334ca1e68e900ae596776c95907e826d6d93a82ebffb",
+    "rule": {
+      "kind": "within",
+      "question": "Do at least seven of eight predictions land within two seconds of their own filename offsets?",
+      "labels": {
+        "gray-1": 178,
+        "gray-2": 290,
+        "gray-3": 253,
+        "gray-4": 157,
+        "gray-5": 207,
+        "gray-6": 59,
+        "gray-7": 126,
+        "gray-8": 18
+      },
+      "minimum": 0,
+      "maximum": 299,
+      "tolerance": 2,
+      "required": 7
+    }
+  }
+}

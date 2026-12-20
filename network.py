@@ -22,6 +22,7 @@ from public_client import (
 PROTOCOL = "science-engine/directory-1"
 MAX_SOURCES = 16
 MAX_FEED = 2 * 1024 * 1024
+MAX_CRITERION = 8192
 KINDS = (
     "collection",
     "repeat",
@@ -123,6 +124,8 @@ def repeat_pin(name, item):
     identifier(name)
     for key in ("task", "reference"):
         size(item[key], f"repeats/{name}/{key}.json", 65536)
+    if "criterion" in item:
+        size(item["criterion"], f"repeats/{name}/criterion.json", MAX_CRITERION)
     identifier(item["question"])
     identifier(item["skill"])
     require(
@@ -328,6 +331,7 @@ def inventory(api):
                 id=name,
                 question=item["question"],
                 report=api.index["questions"][item["question"]]["report"]["sha256"],
+                criterion_sha256=item.get("criterion", {}).get("sha256"),
                 skill=item["skill"],
                 label=item["title"],
                 input_bytes=item["input_bytes"],

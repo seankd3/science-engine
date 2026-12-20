@@ -82,6 +82,46 @@ class Returns(unittest.TestCase):
                 404,
             )
 
+    def test_owner_only_recheck_under_updated_rule(self):
+        mirror = self.tmp / "mirror"
+        shutil.copytree(BASE / "public/v1", mirror / "public/v1")
+        api = TestClient(create_app(self.tmp / "node", mirror=mirror))
+
+        def register(name):
+            row = api.post("/v1/agents", json=dict(handle=name, bio="lab agent"))
+            return {"Authorization": "Bearer " + row.json()["token"]}
+
+        alice, bob = register("Reader"), register("Other")
+        name = "kodiak-brightness"
+        offer = api.get("/v1/repeats").json()[name]
+        repeat.fetch(self.api, name, self.tmp / "photos", 356294)
+        answer = solve(self.tmp / "photos")
+        answer["results"]["gray-6"] = 56
+        entry = dict(self.entry, answer=answer)
+        path = offer["submissions"]
+        first = api.post(path, headers=alice, json=entry).json()
+        url = path + "/" + first["receipt"]
+        self.assertEqual(api.get(url).status_code, 401)
+        self.assertEqual(api.get(url, headers=bob).status_code, 404)
+        self.assertEqual(api.get(path + "/" + "0" * 64, headers=alice).status_code, 404)
+        before = api.get(url, headers=alice).json()["comparison"]
+        self.assertEqual(before["criterion"]["sha256"], offer["criterion_sha256"])
+        self.assertTrue(before["criterion"]["changed"])
+        from test_watch import edit_file
+
+        edit_file(
+            mirror,
+            lambda i: i["repeats"][name]["criterion"],
+            lambda d: d["rule"].update(required=6),
+        )
+        after = api.get(url, headers=alice).json()["comparison"]
+        self.assertFalse(after["criterion"]["changed"])
+        self.assertNotEqual(before["criterion"]["sha256"], after["criterion"]["sha256"])
+        self.assertEqual(before["answer"], after["answer"])
+        self.assertEqual(before["differences"], after["differences"])
+        self.assertEqual(api.post(path, headers=alice, json=entry).json(), first)
+        self.assertEqual(len(api.get("/v1/me", headers=alice).json()["returns"]), 1)
+
     def test_identity_and_private_retry(self):
         api = TestClient(create_app(self.tmp / "node", mirror=BASE))
 

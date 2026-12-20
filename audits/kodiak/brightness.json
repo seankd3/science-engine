@@ -1,0 +1,123 @@
+{
+  "exact": 2,
+  "hits": 7,
+  "meets_target": true,
+  "predictions": "5d960e1108df2c6678484d947ef51480bb3ea37e01e6cff7604f756bdc7f5dcf",
+  "rows": {
+    "still-1": {
+      "delta": 3,
+      "guess": 181,
+      "label": 178,
+      "wrong_deltas": {
+        "still-2": -109,
+        "still-3": -72,
+        "still-4": 24,
+        "still-5": -26,
+        "still-6": 122,
+        "still-7": 55,
+        "still-8": 163
+      }
+    },
+    "still-2": {
+      "delta": 0,
+      "guess": 290,
+      "label": 290,
+      "wrong_deltas": {
+        "still-1": 112,
+        "still-3": 37,
+        "still-4": 133,
+        "still-5": 83,
+        "still-6": 231,
+        "still-7": 164,
+        "still-8": 272
+      }
+    },
+    "still-3": {
+      "delta": 1,
+      "guess": 254,
+      "label": 253,
+      "wrong_deltas": {
+        "still-1": 76,
+        "still-2": -36,
+        "still-4": 97,
+        "still-5": 47,
+        "still-6": 195,
+        "still-7": 128,
+        "still-8": 236
+      }
+    },
+    "still-4": {
+      "delta": 1,
+      "guess": 158,
+      "label": 157,
+      "wrong_deltas": {
+        "still-1": -20,
+        "still-2": -132,
+        "still-3": -95,
+        "still-5": -49,
+        "still-6": 99,
+        "still-7": 32,
+        "still-8": 140
+      }
+    },
+    "still-5": {
+      "delta": 1,
+      "guess": 208,
+      "label": 207,
+      "wrong_deltas": {
+        "still-1": 30,
+        "still-2": -82,
+        "still-3": -45,
+        "still-4": 51,
+        "still-6": 149,
+        "still-7": 82,
+        "still-8": 190
+      }
+    },
+    "still-6": {
+      "delta": -2,
+      "guess": 57,
+      "label": 59,
+      "wrong_deltas": {
+        "still-1": -121,
+        "still-2": -233,
+        "still-3": -196,
+        "still-4": -100,
+        "still-5": -150,
+        "still-7": -69,
+        "still-8": 39
+      }
+    },
+    "still-7": {
+      "delta": 1,
+      "guess": 127,
+      "label": 126,
+      "wrong_deltas": {
+        "still-1": -51,
+        "still-2": -163,
+        "still-3": -126,
+        "still-4": -30,
+        "still-5": -80,
+        "still-6": 68,
+        "still-8": 109
+      }
+    },
+    "still-8": {
+      "delta": 0,
+      "guess": 18,
+      "label": 18,
+      "wrong_deltas": {
+        "still-1": -160,
+        "still-2": -272,
+        "still-3": -235,
+        "still-4": -139,
+        "still-5": -189,
+        "still-6": -41,
+        "still-7": -108
+      }
+    }
+  },
+  "transfer_sha256": "843b1e81cab12dcbba954f1468e98122140a5eb868b9d0e9344f2bfa77f5e2ae",
+  "wrong_comparisons": 56,
+  "wrong_hits": 0
+}

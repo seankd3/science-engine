@@ -165,6 +165,7 @@ class Desk:
             brief = dict(
                 method=task["method"],
                 measures=task["measures"],
+                criterion_sha256=item["criterion_sha256"],
                 action="Stage the original inputs. Calculate independently and return exact integers.",
             )
         else:
@@ -299,7 +300,10 @@ class Desk:
                     # Use descriptors only. The worker must finish before comparison.
                     check = api.index["repeats"][item["id"]]
                     report = api.index["questions"][item["question"]]["report"]
-                    for obj in (check["reference"], report):
+                    needed = [check["reference"], report]
+                    if "criterion" in check:
+                        needed.append(check["criterion"])
+                    for obj in needed:
                         price(downloads, obj["sha256"], obj["bytes"])
             blocked = [t for t in tasks if t["local"] in ("returned", "incomplete")]
             if blocked:

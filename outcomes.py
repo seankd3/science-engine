@@ -189,7 +189,8 @@ def lookup(api, target, token):
             responses=entry["responses"],
         )
     if kind == "repeat":
-        result = returns.replay(api, name, expected=pin)["returns"].get(token)
+        report = returns.replay(api, name, expected=pin)
+        result = report["returns"].get(token)
         if result is None:
             return dict(status="not_in_snapshot")
         return dict(
@@ -197,6 +198,11 @@ def lookup(api, target, token):
             agreement=result["agreement"],
             exposure=result["exposure"],
             differences=result["differences"],
+            **(
+                dict(criterion={**report["criterion"], **report["effects"][token]})
+                if "criterion" in report
+                else {}
+            ),
         )
     if kind == "work":
         report = load(api.work(name))

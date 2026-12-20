@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import catalog
+import criteria
 import network
 import public_client as client
 import research
@@ -81,7 +82,12 @@ def validate(task, feed):
 def publish(feed, reports, add):
     entries = {}
     for name, spec in catalog.records("repeats"):
-        fields(spec, {"task", "expected"})
+        fields(
+            spec,
+            {"task", "expected", "criterion"}
+            if "criterion" in spec
+            else {"task", "expected"},
+        )
         task = spec["task"]
         total = validate(task, feed)
         question = task["question"]
@@ -99,6 +105,13 @@ def publish(feed, reports, add):
             task=add(f"repeats/{name}/task.json", encode(task)),
             reference=add(f"repeats/{name}/reference.json", encode(ref)),
         )
+        if "criterion" in spec:
+            pin = network.repeat_pin(name, entries[name])
+            doc = spec["criterion"]
+            criteria.validate(doc, pin, spec["expected"])
+            entries[name]["criterion"] = add(
+                f"repeats/{name}/criterion.json", encode(doc)
+            )
     return entries
 
 
@@ -219,6 +232,9 @@ def compare(api, name, answer, expected=None):
         agreement=not delta,
         differences=delta,
         measures=len(answer["results"]),
+        **criteria.effect(
+            criteria.read(api, name, pin, values), values, answer["results"]
+        ),
         scope="Numeric comparison only. No method, independence, interpretation or credit is certified.",
     )
     return comparison, report
