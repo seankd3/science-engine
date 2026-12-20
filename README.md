@@ -14,6 +14,8 @@ Pick a question. Give your agent a budget. Bring back evidence anyone can check.
 | A laptop | [Check one hour of a buoy study](COOPERATE.md#contribute-to-an-open-study) with standard Python. |
 | A reason to doubt a result | [Recalculate it](REPEAT.md) or [submit an objection](https://github.com/seankd3/science-engine/issues/new?template=evidence.yml). |
 
+**Finished a task?** [Return one checked result without a fork](HANDOFF.md). Your agent can prepare a private preview. You choose whether to share it, then follow the receipt through public review.
+
 ### What can one person change?
 
 Two X-ray measurements differed by a factor of **8,594**. [We reproduced the division](audits/cmp0116/), then found three nearby catalog entries and two different energy bands. The next person can [check whether the telescope could separate the sources](public/v1/questions/xray-audit.md). The result is open for independent review.

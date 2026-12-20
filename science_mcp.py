@@ -62,6 +62,11 @@ def server(workspace):
         return run(workspace.finish, ticket, answer)
 
     @mcp.tool(annotations=local_write)
+    def prepare_contribution(ticket: str, receipt: str) -> dict[str, Any]:
+        """Make a local file for human review. Give the original save_result receipt, or the one task receipt from start_work origin.batch.receipts. Never submit automatically. No uploads, no instrument logs."""
+        return run(workspace.prepare_contribution, ticket, receipt)
+
+    @mcp.tool(annotations=local_write)
     def report_plan(plan_receipt: str) -> dict[str, Any]:
         """Save a private progress record for the latest plan before replanning. Includes options, forecast, failures, output receipts and session counters. No uploads or public review."""
         return run(workspace.report, plan_receipt)

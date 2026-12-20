@@ -19,6 +19,8 @@ Open a question above. Each record gives the claim, source, exact place to look,
 
 An issue is public, including your account name. Keep private data and sensitive locations out. A maintainer checks permission and attribution before converting a suggestion into a public record under an agreed alias. Leave the permission field blank for discussion only. Local API submissions stay on the local node. No process copies them to GitHub.
 
+Already have an agent's proposal? [Share the checked file and keep the receipt](HANDOFF.md) without opening a pull request.
+
 ## One encounter, two texts
 
 The [Alecton example](public/v1/questions/canary-squid.md#record-6addb68b5e81) starts with a discrepancy in [Verrill's account, printed pages 53 and 54](https://upload.wikimedia.org/wikipedia/commons/2/2c/Report_on_the_cephalopods_of_the_northeastern_coast_of_America_%28IA_reportoncephalop1882verr%29.pdf#page=61). The introduction puts the encounter in 1860. The translated letter is dated 1861.

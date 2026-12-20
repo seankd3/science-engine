@@ -144,6 +144,21 @@ def select(spec, results, handle, station, limit, budget):
     return sorted([k for k in candidates if assignments[k][0] == station][:limit])
 
 
+def station_values(api, spec, station, budget):
+    """Read one approved station and verify the measurement grid."""
+    src = catalog.dataset(spec["archives"][station])
+    match = buoy.SOURCE.fullmatch(src["url"])
+    require(src["format"] == buoy.FORMAT and match, "unexpected station format")
+    require(
+        type(src["bytes"]) is int and src["bytes"] <= budget, "archive exceeds budget"
+    )
+    raw = api.data(station, expected=src)
+    values = waveclock.series(raw, int(match[2]))
+    waveclock.validate(values)
+    require(receipt(values) == spec["cases"][station], "station measurements changed")
+    return raw, values
+
+
 def run(
     api,
     name,
@@ -185,16 +200,7 @@ def run(
             type(batch) is list and 1 <= len(batch) <= 24, "expected 1 to 24 entries"
         )
         station = job(batch[0]["task"], spec, assignments)["case"]
-    src = catalog.dataset(spec["archives"][station])
-    match = buoy.SOURCE.fullmatch(src["url"])
-    require(src["format"] == buoy.FORMAT and match, "unexpected station format")
-    require(
-        type(src["bytes"]) is int and src["bytes"] <= budget, "archive exceeds budget"
-    )
-    raw = api.data(station, expected=src)
-    values = waveclock.series(raw, int(match[2]))
-    waveclock.validate(values)
-    require(receipt(values) == spec["cases"][station], "station measurements changed")
+    raw, values = station_values(api, spec, station, budget)
     if batch is None:
         from worker import wave_answer
 

@@ -12,6 +12,7 @@ from unittest.mock import patch
 import catalog
 import exchange
 import follow
+import handoff
 import network
 import public_client
 import publisher
@@ -69,6 +70,21 @@ class Volunteer(unittest.TestCase):
         path.parent.mkdir(exist_ok=True)
         path.write_bytes(encode(batch))
         return path
+
+    def test_handoff_competing_batch_and_already_received(self):
+        batch, info = volunteer.run(self.api, self.name, self.pin, "Reader", "first", 2)
+        packet = handoff.prepare(self.api, "work", self.name, batch)
+        alt = copy.deepcopy(packet)
+        alt["record"][0]["handle"] = "Different"
+        alt["receipt"] = receipt(alt["record"])
+        self.assertEqual(handoff.check(self.api, packet)["receipts"], info["receipts"])
+        self.install(batch)
+        self.refresh()
+        with self.assertRaisesRegex(ValueError, "already covered"):
+            handoff.check(self.api, alt)
+        self.assertEqual(handoff.check(self.api, packet)["status"], "already_published")
+        with self.assertRaisesRegex(ValueError, "already published"):
+            handoff.prepare(self.api, "work", self.name, batch)
 
     def test_follow_distinguishes_receipts_from_conclusions(self):
         base = self.root.parent / "base"

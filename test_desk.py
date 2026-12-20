@@ -123,6 +123,10 @@ class DeskTest(unittest.TestCase):
         body["relation"]["receipt"] = next(iter(report["proposals"]))
         result = d.finish(ticket, body)
         draft = json.loads(Path(result["file"]).read_bytes())
+        preview = d.prepare_contribution(ticket, result["receipt"])
+        self.assertEqual(
+            json.loads(Path(preview["file"]).read_bytes())["record"], draft
+        )
         info = research.inspect(BASE, spec, draft)
         self.assertEqual(info["receipt"], result["receipt"])
         self.assertFalse((BASE / info["path"]).exists())
@@ -205,6 +209,12 @@ class DeskTest(unittest.TestCase):
             batch=batch,
         )
         self.assertEqual(detail, verified)
+        preview = d.prepare_contribution(
+            meta["ticket"], detail["receipts"][meta["task"]]
+        )
+        self.assertEqual(
+            json.loads(Path(preview["file"]).read_bytes())["record"], batch
+        )
         second = self.session()
         t = self.ticket(second, "work", meta["id"])
         with patch.object(volunteer, "run", side_effect=AssertionError):
@@ -243,6 +253,7 @@ class AgentClient(unittest.IsolatedAsyncioTestCase):
                         "describe_work",
                         "plan_work",
                         "report_plan",
+                        "prepare_contribution",
                         "start_work",
                         "save_result",
                     },
@@ -268,6 +279,19 @@ class AgentClient(unittest.IsolatedAsyncioTestCase):
                 )
                 answer["results"]["hard-rank"] += 1
                 result = await call("save_result", ticket=ticket, answer=answer)
+                preview = await call(
+                    "prepare_contribution", ticket=ticket, receipt=result["receipt"]
+                )
+                packet = json.loads(Path(preview["file"]).read_bytes())
+                self.assertEqual(
+                    packet["record"], json.loads(Path(result["file"]).read_bytes())
+                )
+                self.assertEqual(packet["receipt"], result["receipt"])
+                self.assertEqual(preview["reads_left"], result["reads_left"])
+                self.assertEqual(
+                    preview["issue_form"],
+                    "https://github.com/seankd3/science-engine/issues/new?template=contribution.yml",
+                )
                 self.assertEqual(
                     set(result["comparison"]["differences"]), {"hard-rank"}
                 )

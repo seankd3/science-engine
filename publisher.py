@@ -37,7 +37,7 @@ def initialize(dest, repository):
         ".github/ISSUE_TEMPLATE",
     ):
         (dest / folder).mkdir(parents=True)
-    for name in ("dataset", "evidence", "challenge"):
+    for name in ("dataset", "evidence", "challenge", "contribution"):
         path = Path(".github/ISSUE_TEMPLATE") / (name + ".yml")
         (dest / path).write_bytes(read(ENGINE / path, MAX_ANSWER))
     (dest / "LICENSE").write_bytes(read(ENGINE / "LICENSE", MAX_ANSWER))
@@ -64,6 +64,8 @@ This group manages its own data, investigations and review decisions. It uses [S
         "CONTRIBUTING": f"""# Contribute here
 
 [Suggest data]({forms}dataset.yml) · [Ask a question]({forms}challenge.yml) · [Give evidence](RESEARCH.md)
+
+[Return one agent result]({forms}contribution.yml) using the [handoff guide]({guide}/HANDOFF.md). A maintainer can check the record offline before including it.
 
 Submit data-only changes to this repository. Only contribute material you may make public. Omit personal information, credentials and sensitive locations. Keep review decisions and generated outputs out of submissions. Use trusted [tools]({guide}/NETWORK.md) with this repository as the data root.
 """,

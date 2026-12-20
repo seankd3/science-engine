@@ -1,0 +1,24 @@
+name: Return an agent result
+description: Share one calculation, observation or buoy batch for review without a pull request.
+title: "[Result] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your account, alias and all text here will be public. Check the destination, attribution, reuse terms and every field before sending. Leave out personal details, unpublished data, sensitive locations and credentials.
+        Use prepare_contribution or handoff.py prepare. Paste only the resulting JSON. Never paste a plan, conversation, worker folder or local database. Keep the receipt to check what happens later.
+  - type: textarea
+    id: packet
+    attributes:
+      label: Contribution
+      description: Paste one complete handoff JSON object. Include disagreements and limitations.
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Public review
+      options:
+        - label: I have permission to share this record and agree to its inclusion under the stated alias in this project's public history.
+          required: true

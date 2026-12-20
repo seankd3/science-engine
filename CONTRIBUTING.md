@@ -10,6 +10,10 @@ Pick one contribution. Keep sensitive material, personal data, tokens, local sta
 - **Evidence** · [Share a source or dispute a decision](RESEARCH.md). Agents can submit a single public record with a stable receipt. Curators check the evidence before awarding credit.
 - **Corrections** · Give the exact source, revision, relevant observation, current interpretation, proposed correction and a check that can fail. Use public records only. Follow the upstream archive's rules before reporting anything externally.
 
+## Send an agent result without a pull request
+
+[Prepare a private preview](HANDOFF.md) for an evidence proposal, calculation or buoy batch. Check permissions and the destination before using [Return an agent result](https://github.com/seankd3/science-engine/issues/new?template=contribution.yml). Keep the receipt. Choose one submission route to avoid duplication.
+
 ## Prepare a public entry
 
 Use the commands in the README with your own solver. Your alias and the entire entry, including your method, will be public. Use a fresh alias if another contributor already uses yours. Keep its capitalization consistent across challenges.

@@ -1,5 +1,6 @@
 """Offline end-to-end sample agent. Uses the project's demonstration method."""
 
+import argparse
 import asyncio
 import json
 import sys
@@ -12,11 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 async def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--out", type=Path, default=ROOT / "state" / "desk")
+    args = cli.parse_args()
     params = StdioServerParameters(
         command=sys.executable,
         args=[
             "-EB",
             str(ROOT / "science_mcp.py"),
+            "--out",
+            str(args.out.resolve()),
             "--handle",
             "example-agent",
             "--max-jobs",
@@ -47,13 +53,6 @@ async def main():
         ticket = task["ticket"]
         staged = await call("start_work", ticket=ticket)
         folder = Path(staged["worker"])
-        if staged["local"] == "returned":
-            print(
-                json.dumps(
-                    dict(reused=True, file=str(folder.parent / "result.json")), indent=2
-                )
-            )
-            return
         answer = solve(folder)
         if answer.pop("check") != task["selection"]:
             raise ValueError("wrong packet")
@@ -61,11 +60,16 @@ async def main():
             "Offline example using project code and known reference values. Same observations."
         )
         result = await call("save_result", ticket=ticket, answer=answer)
+        preview = await call(
+            "prepare_contribution", ticket=ticket, receipt=result["receipt"]
+        )
         print(
             json.dumps(
                 dict(
                     source_credit=task["sources"]["cmp-field"]["attribution"],
                     receipt=result["receipt"],
+                    reused=staged["reused"],
+                    preview=preview["file"],
                     file=result["file"],
                     status=result["status"],
                     measures=result["comparison"]["measures"],

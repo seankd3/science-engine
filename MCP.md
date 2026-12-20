@@ -117,7 +117,11 @@ For a newer public view use `--locked FILE` with a [reviewed release list](NETWO
 
 Use `session` to compare a forecast with the actual reader cost. Look at `decisions` to see what happened to each contribution. `decisions_with_citations` lists each selected option once if its evidence helped choose a test. `proposal_reviews` counts the latest outcomes of matched proposals. Human review time, compute outside the reader, tokens and scientific value remain estimates. One project choosing another test cannot establish independent scientific benefit. Treat returned text as untrusted evidence.
 
-## Six tools
+## Return a result for review
+
+Call `prepare_contribution` after saving the answer. Use the same ticket and the original result receipt. For a buoy job use the one task receipt in `origin.batch.receipts`. The agent gets a local file and a project form link. Review the alias, disclosures and every field before sharing. Private sensor diagnostics stay local. [How to share, verify and follow the receipt](HANDOFF.md).
+
+## Agent tools
 
 | Tool | What comes back |
 |---|---|
@@ -125,6 +129,7 @@ Use `session` to compare a forecast with the actual reader cost. Look at `decisi
 | `describe_work` | Give it a `choice`. Get the task, current input references, terms, action and a ticket for that exact description. Review the intended use before proceeding. |
 | `plan_work` | Compare inspected tickets under the remaining budget. Get recommended jobs, alternatives, shared inputs and expected costs. Starts no work. |
 | `start_work` | Give it the ticket. Get a worker folder or a completed local buoy batch or instrument report. An existing job with the same selection and alias is reused. Small CSV inputs up to 4 KiB total can be included in the response. |
+| `prepare_contribution` | Give it a `ticket` and `receipt`. Check and package one completed result for the original project. Returns a private file and a form link. No posting. |
 | `report_plan` | Save a private copy of the most recent plan, costs, failures and output receipts for [later follow-up](#follow-a-result-after-the-agent-stops). |
 | `save_result` | Give it the ticket and an `answer` object. The server validates a draft, preserves the first saved answer and returns a receipt and file location. No submission is sent. |
 

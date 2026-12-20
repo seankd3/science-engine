@@ -7,6 +7,7 @@ from pathlib import Path
 import allocate
 import catalog
 import gaps
+import handoff
 import network
 import outcomes
 import repeat
@@ -509,6 +510,50 @@ class Desk:
                 "changed wave calculation",
             )
         return record, inline
+
+    def prepare_contribution(self, ticket, expected):
+        api, kind, pin, item, size = self.selected(ticket)
+        require(kind != "series", "instrument logs and diagnostics stay private")
+        job = item["job"]
+        require(self.state(job) == "returned", "finish the job first")
+        origin, _ = self.verify_local(api, kind, pin, item, size)
+        require(
+            origin["project"] == api.repo and origin["id"] == item["id"],
+            "different project or task",
+        )
+        folder = self.folder / job
+        entry = load(read(folder / "result.json", MAX_ANSWER))
+        if kind == "work":
+            require(
+                type(entry) is list
+                and len(entry) == 1
+                and entry[0]["task"] == item["task"],
+                "wrong batch",
+            )
+        require(
+            receipt(entry[0] if kind == "work" else entry) == expected,
+            "saved receipt differs",
+        )
+        packet = handoff.prepare(
+            api,
+            kind,
+            item["id"],
+            entry,
+            pin if kind == "next" else None,
+            handle=self.handle,
+        )
+        path = folder / ("contribution-" + receipt(packet) + ".json")
+        save(path, packet)
+        return dict(
+            file=str(path),
+            project=api.repo,
+            id=item["id"],
+            kind=kind,
+            receipt=packet["receipt"],
+            issue_form=f"https://github.com/{api.repo}/issues/new?template=contribution.yml",
+            status="Private preview only. Review every field and obtain permission before sharing. Nothing posted.",
+            **self.status(),
+        )
 
     def finish(self, ticket, answer):
         if self.attempt is not None:
