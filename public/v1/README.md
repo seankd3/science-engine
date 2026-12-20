@@ -8,9 +8,9 @@
 
 Find one independently recorded ship position or dated navigational entry for the Alecton on 30 November 1861. Compare its uncertainty with the reported bearing northeast of Tenerife. Cite the archive and page.
 
-**[Do the two X-ray detections in CMP0116 belong to the same source?](questions/xray-audit.md)**
+**[Could the XMM slew separate the proposed source from its neighbors?](questions/xray-audit.md)**
 
-For CMP0116, locate XMMSL3 J121032.3&#43;392421 and 2CXO J121033.5&#43;392433 in the original survey catalogs. Use measured coordinates, positional uncertainties and nearby alternatives to test the match. Cite the exact rows and justify the comparison rule.
+For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare 2CXO J121033.5&#43;392433 with the nearby extended emission around 2CXO J121032.5&#43;392420. Account for the telescope response during the slew, pointing error, exposure and background. State a decision rule before comparing single-source and blended models. Cite the files and selection used.
 
 ## Investigations
 

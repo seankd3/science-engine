@@ -6,15 +6,15 @@ Does a reported brightness change survive a check of source identity, energy ban
 
 ## Next test
 
-**Do the two X-ray detections in CMP0116 belong to the same source?**
+**Could the XMM slew separate the proposed source from its neighbors?**
 
-For CMP0116, locate XMMSL3 J121032.3&#43;392421 and 2CXO J121033.5&#43;392433 in the original survey catalogs. Use measured coordinates, positional uncertainties and nearby alternatives to test the match. Cite the exact rows and justify the comparison rule.
+For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare 2CXO J121033.5&#43;392433 with the nearby extended emission around 2CXO J121032.5&#43;392420. Account for the telescope response during the slew, pointing error, exposure and background. State a decision rule before comparing single-source and blended models. Cite the files and selection used.
 
-**If supported** · Proceed to compare energy bands, exposure and flux uncertainties. Position alone cannot establish a brightness change.
+**If supported** · If the proposed source can be isolated, report its flux uncertainty and request a comparison of matching energy bands and epochs before inferring variability.
 
-**If contradicted** · If the positions are incompatible, document the mismatch as a reason to withhold the brightness claim for this pair.
+**If contradicted** · If nearby emission explains the detection equally well, report what can be bounded for the proposed source and withhold a single-object amplitude.
 
-**When to stop** · Limit this pass to this pair and nearby alternatives. If either record, error model or association is ambiguous, leave the match unresolved and explain what is missing.
+**When to stop** · Limit this pass to one observation. If event data, calibration or counts cannot distinguish the models, document that limit. Do not infer an identity from the nearest position alone.
 
 ## What we already know
 
@@ -34,4 +34,14 @@ One curator-reviewed contribution per distinct case. No official discovery or pr
 
 No observations have been credited.
 
-No public proposals yet.
+## Record 90ce1d119ba5
+
+**Pending** · `engine-audit` · Receipt [`90ce1d119ba5`](../../../observations/xray-audit/90ce1d119ba5463dba75dc66e7cb044a338b299e099895b527b9252e426d0632.json)
+
+CMP0116 remains ambiguous. The 8,594.1 ratio is reproducible by dividing the first slew's 2–12 keV flux by the proposed Chandra source's 0.5–7 keV flux. Three CSC entries lie within 11.3 arcsec. The proposed source ranks third by XMM catalog position and first by hard-band position. Withhold a single-source variability amplitude.
+
+[Cited source](https://github.com/seankd3/science-engine/blob/90db15e9f72aeb744a5c04c1de7067badbb2b8a8/audits/cmp0116/README.md) · HEASARC XMMSLEWCLN 3.1, XMMSL3 J121032.3&#43;392421, obsIDs 9328500003 &#40;9&#41; and 9338200003 &#40;14&#41;. CSC 2.1 master 2CXO J121033.5&#43;392433. See the linked tables and executable check.
+
+**Method** · Automated exploratory audit. Query both surveys in RA 182.61–182.67 and Dec 39.39–39.43 degrees. Rank all 14 CSC rows by great-circle distance from both positions for each slew. Check flux&#95;b7 / flux&#95;aper&#95;b. Observation 9328500003 gives 8594.094. Its 6.963 arcsec neighbor 2CXO J121032.5&#43;392420 is much brighter in CSC than the proposed match at 9.672 arcsec.
+
+**Uncertainty** · 11.3 arcsec is an older survey screening scale. It cannot assign a match probability. Pointing systematics, extended emission and blending remain unresolved. The hard position favors the proposed source by distance alone. The second observation has a different centroid. Images, epochs and matched-band photometry require independent checks.

@@ -1,9 +1,9 @@
 {
-  "basis": "2daed6136ee48cd940e1bfd6d4fbc97b6d2fef01c0bd30c6c7732ca74ae5c266",
-  "title": "Do the two X-ray detections in CMP0116 belong to the same source?",
-  "skill": "catalog-analysis",
-  "test": "For CMP0116, locate XMMSL3 J121032.3+392421 and 2CXO J121033.5+392433 in the original survey catalogs. Use measured coordinates, positional uncertainties and nearby alternatives to test the match. Cite the exact rows and justify the comparison rule.",
-  "if_yes": "Proceed to compare energy bands, exposure and flux uncertainties. Position alone cannot establish a brightness change.",
-  "if_no": "If the positions are incompatible, document the mismatch as a reason to withhold the brightness claim for this pair.",
-  "stop": "Limit this pass to this pair and nearby alternatives. If either record, error model or association is ambiguous, leave the match unresolved and explain what is missing."
+  "basis": "02dcec36e8c06c9762fa8c2bde86ab65ef80c025a0c9d9840af0ec17383b62db",
+  "title": "Could the XMM slew separate the proposed source from its neighbors?",
+  "skill": "image-analysis",
+  "test": "For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare 2CXO J121033.5+392433 with the nearby extended emission around 2CXO J121032.5+392420. Account for the telescope response during the slew, pointing error, exposure and background. State a decision rule before comparing single-source and blended models. Cite the files and selection used.",
+  "if_yes": "If the proposed source can be isolated, report its flux uncertainty and request a comparison of matching energy bands and epochs before inferring variability.",
+  "if_no": "If nearby emission explains the detection equally well, report what can be bounded for the proposed source and withhold a single-object amplitude.",
+  "stop": "Limit this pass to one observation. If event data, calibration or counts cannot distinguish the models, document that limit. Do not infer an identity from the nearest position alone."
 }

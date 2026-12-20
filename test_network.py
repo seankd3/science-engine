@@ -48,9 +48,24 @@ class Network(unittest.TestCase):
         records = [
             "datasets/xray.json",
             "questions/xray-audit.json",
-            "next/xray-audit.json",
         ]
         a, b = [self.lab(name, *records) for name in ("North", "South")]
+        # Keep this fixture independent of changing public evidence and editorial tests.
+        for root in (a, b):
+            basis = client.Exchange(mirror=root).index["questions"]["xray-audit"][
+                "report"
+            ]["sha256"]
+            test = dict(
+                basis=basis,
+                skill="catalog-analysis",
+                title="Can we locate the record?",
+                test="Look up row seven.",
+                if_yes="Record its position.",
+                if_no="Report a missing record.",
+                stop="Check only this table.",
+            )
+            (root / "next/xray-audit.json").write_text(json.dumps(test))
+            self.run_cli("exchange.py", "--root", root, "build")
         self.run_cli("exchange.py", "init", a, "Unrelated/group", status=1)
         guide = (a / "public/v1/questions/xray-audit.md").read_text()
         self.assertIn("North/sky/issues", guide)

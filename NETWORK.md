@@ -11,14 +11,16 @@ mkdir -p state
 python3 -ESB exchange.py init state/lab example/sky
 cp datasets/xray.json state/lab/datasets/
 cp questions/xray-audit.json state/lab/questions/
+mkdir -p state/lab/observations
+cp -R observations/xray-audit state/lab/observations/
 cp next/xray-audit.json state/lab/next/
 python3 -ESB exchange.py --root state/lab build
 python3 -ESB exchange.py --root state/lab check
-python3 -ESB network.py discover --mirror . --mirror state/lab --skill catalog-analysis
+python3 -ESB network.py discover --mirror . --mirror state/lab --skill image-analysis
 python3 -IS public_client.py --mirror state/lab next xray-audit
 ```
 
-Look for one test with two locations. Those are copies of the same request. Neither counts as independent confirmation. The final command reads the second project's proposed test and current record. A mirror is the repository root and never falls back to the network.
+We copied the evidence with the question because the next test depends on that exact record. Look for one test with two locations. Those are copies of the same request. Neither counts as independent confirmation. The final command reads the second project's proposed test and current record. A mirror is the repository root and never falls back to the network.
 
 ## Start with your own data
 

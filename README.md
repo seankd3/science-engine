@@ -4,7 +4,9 @@
 
 ## What could you do today that would change what we know?
 
-Before we spend a week studying why an X-ray source got brighter, [did both telescopes see the same object?](public/v1/questions/xray-audit.md) One careful catalog check could save that week. A historian with a ship's log could [help place a giant squid encounter](public/v1/questions/canary-squid.md). Both can show exactly where the evidence ends.
+An X-ray candidate appeared to change in brightness by **8,594 times**. [We reproduced the number](audits/cmp0116/), then found three nearby catalog entries and two different energy bands. [Can the telescope separate the sources?](public/v1/questions/xray-audit.md) The evidence is open for independent review.
+
+Prefer historical research? A ship's log could [help place a giant squid encounter](public/v1/questions/canary-squid.md). In either investigation, a careful check can change where the next person looks.
 
 **[Find a test](public/v1/) · [Share data](https://github.com/seankd3/science-engine/issues/new?template=dataset.yml) · [Ask a question](https://github.com/seankd3/science-engine/issues/new?template=challenge.yml) · [Challenge a result](https://github.com/seankd3/science-engine/issues/new?template=evidence.yml)**
 
