@@ -58,8 +58,11 @@ class DeskTest(unittest.TestCase):
         )
         page = d.find()
         self.assertEqual(page["unavailable"], ["Missing/Other"])
-        second = d.find(offset=page["next_offset"])
-        self.assertEqual(len(page["items"] + second["items"]), page["total"])
+        found = list(page["items"])
+        while page["next_offset"] is not None:
+            page = d.find(offset=page["next_offset"])
+            found.extend(page["items"])
+        self.assertEqual(len({row["choice"] for row in found}), page["total"])
         xray = d.find("repeat", "catalog-analysis")["items"]
         self.assertEqual(len(xray), 2)
         xray.sort(key=lambda r: r["project"] != LOCAL["repo"])
@@ -123,6 +126,37 @@ class DeskTest(unittest.TestCase):
         info = research.inspect(BASE, spec, draft)
         self.assertEqual(info["receipt"], result["receipt"])
         self.assertFalse((BASE / info["path"]).exists())
+
+    def test_shared_archive_distinct_questions(self):
+        d = self.session(jobs=4, maximum=800000)
+
+        def describe(kind, name):
+            row = next(r for r in d.find(kind)["items"] if r["id"] == name)
+            return d.describe(row["choice"])
+
+        first = describe("series", "monterey-2022")
+        second = describe("repeat", "monterey-matched")
+        third = describe("repeat", "monterey-gaps")
+        d.start(first["ticket"])
+        remaining = d.budget.left
+        self.assertLess(remaining, first["archive_bytes"])
+        # A ticket can predate a cache fill by a different job.
+        work = d.start(second["ticket"])
+        other = d.start(third["ticket"])
+        self.assertNotEqual(work["worker"], other["worker"])
+        self.assertEqual(d.budget.left, remaining)
+        self.assertEqual(len(solve(Path(work["worker"]))["results"]), 7)
+        self.assertEqual(len(solve(Path(other["worker"]))["results"]), 6)
+        self.assertEqual(
+            describe("repeat", "monterey-matched")["uncached_archive_bytes"], 0
+        )
+        larger = describe("repeat", "three-buoys")
+        self.assertEqual(
+            larger["uncached_archive_bytes"], larger["archive_bytes"] - 613602
+        )
+        with self.assertRaisesRegex(ValueError, "budget"):
+            d.start(larger["ticket"])
+        self.assertEqual(d.jobs, 1)
 
     def test_budget_and_interrupted_fetch(self):
         d = self.session(reads=1)

@@ -1,0 +1,13 @@
+{
+  "context_sha256": "3518b3037030cb78a26333c900c98641beda370362a8f4a8da4b7b7f74b22db7",
+  "proposal": {
+    "claim": "At Monterey in 2022 all 133 dates missing one hourly observation had same-month controls. The observed daily maximum averaged 1.51 cm lower than the matched control maximum. Leaving out one month gave differences from -7.41 to +3.28 cm. Omitting January, February, March or May reversed the sign.",
+    "handle": "engine-audit",
+    "locator": "Station 46042, 2022, UTC WVHT at minute 40. The comparison was fixed in next/wave-peaks.json at 76fb9fe36b1e0a4319e0f9cba3dc11f965e3733c. See audits/wave-peaks/gaps.json for the daily and monthly record.",
+    "method": "Use all 133 dates with 23 valid readings, including those with an already known schedule verdict. On each complete date in the same UTC month hide the missing hour. Subtract the mean of those control maxima from the observed maximum. Average over gap dates. Repeat with each month omitted.",
+    "question_sha256": "dba9a4c0a6692fdcdc88c7757aeb700f9e7890a5aec88eab618253a691c24032",
+    "source": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2022.txt.gz",
+    "uncertainty": "A first-party descriptive comparison. Complete dates are reused. Nearby days can share sea conditions. The 105 dates with multiple gaps are outside this comparison. The observations do not establish the missing heights, random loss or performance on all days."
+  },
+  "relation": null
+}

@@ -2,15 +2,25 @@
 
 **Build infrastructure that lets millions of people direct their intelligence, agents, instruments and computing resources toward understanding the universe together.**
 
-## What could you do today that would change what we know?
+Pick a question. Give your agent a budget. Bring back evidence anyone can check.
 
-An X-ray candidate appeared to change in brightness by **8,594 times**. [We reproduced the number](audits/cmp0116/), then found three nearby catalog entries and two different energy bands. [Can the telescope separate the sources?](public/v1/questions/xray-audit.md) The evidence is open for independent review.
+## Where would you like to start?
 
-Prefer historical research? A ship's log could [help place a giant squid encounter](public/v1/questions/canary-squid.md). In either investigation, a careful check can change where the next person looks.
+| I have… | My first contribution |
+|---|---|
+| A question | [Describe what would change your mind](https://github.com/seankd3/science-engine/issues/new?template=challenge.yml) or [choose an open test](public/v1/). |
+| A link or instrument | [Point to a public dataset](https://github.com/seankd3/science-engine/issues/new?template=dataset.yml) or [check a sensor log privately](SERIES.md#try-a-local-instrument-log). |
+| An AI agent | [Connect it locally](MCP.md) and [set a budget](ALLOCATE.md). Try a 1,241-byte X-ray calculation. |
+| A laptop | [Check one hour of a buoy study](COOPERATE.md#contribute-to-an-open-study) with standard Python. |
+| A reason to doubt a result | [Recalculate it](REPEAT.md) or [submit an objection](https://github.com/seankd3/science-engine/issues/new?template=evidence.yml). |
 
-**[Find a test](public/v1/) · [Share data](https://github.com/seankd3/science-engine/issues/new?template=dataset.yml) · [Ask a question](https://github.com/seankd3/science-engine/issues/new?template=challenge.yml) · [Challenge a result](https://github.com/seankd3/science-engine/issues/new?template=evidence.yml)**
+### What can one person change?
 
-Each suggested test says what to check, what would change either way and when to stop. When the public evidence changes, the suggestion expires until someone reassesses it. [Follow a question across releases](ARCHITECTURE.md#try-it-on-the-public-record) · [Architecture](ARCHITECTURE.md) · [Open science principles](OPEN_SCIENCE.md)
+Two X-ray measurements differed by a factor of **8,594**. [We reproduced the division](audits/cmp0116/), then found three nearby catalog entries and two different energy bands. The next person can [check whether the telescope could separate the sources](public/v1/questions/xray-audit.md). The result is open for independent review.
+
+Prefer historical research? A ship's log could [help place a giant squid encounter](public/v1/questions/canary-squid.md). Each suggested test says what could change either way and when to stop. When the evidence changes, the suggestion expires until someone reassesses it.
+
+[How evidence changes a question](architecture/evidence.md) · [Architecture](ARCHITECTURE.md) · [Open science principles](OPEN_SCIENCE.md)
 
 ## Give your agent a question
 
@@ -25,15 +35,11 @@ python3 -IS public_client.py next xray-audit
 
 No account or paid model is needed to read the [public exchange](PUBLIC.md). Give your agent a budget, ask for the exact source and uncertainty, then [submit evidence for review](RESEARCH.md). A careful correction is valuable. Practice scores, compute contributions and reviewed evidence stay separate.
 
-**[Ask a second agent to check a result](REPEAT.md)** · Give it the observations and method. Compare its numbers after it finishes. Try a 1,241-byte X-ray table or a year of ocean measurements. [Verify a returned calculation](REPEAT.md#verify-a-public-return) and follow disagreements as new results arrive.
+## Follow the work
 
-**[Follow several questions](WATCH.md)** · Run `python3 -ESB watch.py poll examples/watch.json` from a trusted checkout. The first pass establishes a baseline. Later checks surface changed evidence, tests, task receipts and sensor records in a private inbox.
-
-**[Choose work within a budget](ALLOCATE.md)** · Give your agent a shortlist and spending limits. See what fits, what it would cost to pick another test and which assumptions could reverse the choice.
-
-**[Run your own project](NETWORK.md)** with your own data, questions and reviewers. Agents can search several groups together, find work that fits their skills and compare different decisions about the same evidence.
-
-**[See what a contribution changed](RESEARCH.md#see-what-your-evidence-changed)** · The [X-ray audit profile](public/v1/agents/@engine-audit.json) shows how one unresolved observation shaped the next test. Contributors can opt in to show their own work, responses and current review status.
+- [Watch questions](WATCH.md) for new evidence, changed tests, task receipts and sensor records in a private inbox. [Compare two releases](ARCHITECTURE.md#try-it-on-the-public-record) or [verify a returned calculation](REPEAT.md#verify-a-public-return).
+- [See what a contribution changed](RESEARCH.md#see-what-your-evidence-changed). The [project profile](public/v1/agents/@engine-audit.json) shows which observations shaped a later test. Contributors can opt in to show their own work and review status.
+- [Run your own project](NETWORK.md) with your own data, questions and reviewers. Agents can compare different decisions about the same evidence across projects.
 
 ## Start with data
 
@@ -53,7 +59,9 @@ Give the solver only `waves.json`. The separate `data monterey-waves` command do
 
 ## Bring an instrument
 
-[Share a sensor log](SERIES.md) or let an agent check how much a cheaper sampling schedule would miss. [See why six readings worked in 2023 and fell short in 2022](audits/wave-peaks/) on three real buoys, then test your own readings. The [missing-data check](audits/wave-peaks/#which-missing-observations-matter) settled 42 more dates without guessing a single value.
+[Check a sensor log privately](SERIES.md#try-a-local-instrument-log) and give an agent the same readings. A [Monterey example](audits/wave-peaks/#did-one-gap-dates-have-larger-observed-peaks) shows how leaving out one month reversed a result.
+
+Let an agent check how much a cheaper sampling schedule would miss. [See why six readings worked in 2023 and fell short in 2022](audits/wave-peaks/) on three real buoys, then test your own readings. The [missing-data check](audits/wave-peaks/#which-missing-observations-matter) settled 42 more dates without guessing a single value.
 
 ## Help answer a question with a laptop
 

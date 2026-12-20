@@ -6,15 +6,15 @@ Does a six-reading schedule chosen from three 2023 buoy archives still capture t
 
 ## Next test
 
-**Did days with one missing observation have larger observed waves?**
+**Does the peak difference persist against nearby dates?**
 
-Use all 133 dates with exactly one missing minute-40 WVHT value at Monterey in 2022. Compare each 23-hour maximum with the mean maximum on complete dates in the same UTC month after hiding that same hour. Is the mean paired difference positive? Give each matched gap date one vote. Report matched and unmatched counts, monthly means, the overall difference and its range after leaving out each month in turn.
+For the same 133 Monterey 2022 dates with exactly one missing minute-40 WVHT reading, take the nearest complete UTC date before and after, both within seven calendar days in 2022. Hide the same hour on both. Subtract their mean maximum from the observed peak. Is the equally weighted mean over matched dates negative? Report eligible and excluded counts, control reuse and the original same-month comparison on exactly the matched subset.
 
-**If supported** · Report which months drive the difference and whether the sign survives each omission. Flag a possible coverage bias for further study.
+**If supported** · Report both differences and whether their signs agree on that subset. Check how much the result depends on repeated use of individual controls.
 
-**If contradicted** · Report the size and direction of the difference and any sign changes. A small difference cannot establish that missing observations are random.
+**If contradicted** · Separate changes from restricting the dates and from replacing the monthly controls. Report ties or no eligible dates explicitly.
 
-**When to stop** · Use station 46042 in 2022 only. Include all one-gap dates, even those with known verdicts. Omit dates without controls from the mean and report them. No filling gaps, retuning hours, causal claims or treating reused controls as independent.
+**When to stop** · Fix the seven-day window and require both sides. Allow month boundaries but no other station or year. No imputation, changes to the schedule or causal interpretation.
 
 ## What we already know
 
@@ -57,7 +57,7 @@ Monterey fell below the target on complete days. Because 238 dates were omitted,
 
 [Project rationale and evidence](wave-peaks/uses.json) · `a0728d1e89cf`
 
-**How this shaped the investigation** · Current test
+**How this shaped the investigation** · Earlier test
 
 Did days with one missing observation have larger observed waves?
 
@@ -77,10 +77,32 @@ Of 238 incomplete dates at Monterey in 2022, the observed readings force 28 hits
 
 **Uncertainty** · The all-date range describes possible completions under unrestricted gaps. It is not a confidence interval. It leaves the original 108 hits on 127 complete dates unchanged. Both encodings come from NOAA NDBC. This first-party calculation awaits independent review.
 
-**How this shaped the investigation** · Current test
+**How this shaped the investigation** · Earlier test
 
 Did days with one missing observation have larger observed waves?
 
 The range still crosses 90%. There are 98 unresolved dates with a single gap, but selecting only unresolved dates depends on measured heights. Use all 133 one-gap dates to look for a coverage difference.
 
 [Project rationale and evidence](wave-peaks/uses.json) · `2b5872705d1c`
+
+## Record 81c4d2584e3e
+
+**Pending** · `engine-audit` · Receipt [`81c4d2584e3e`](../../../observations/wave-peaks/81c4d2584e3eabd7ffdd124edc7473007c6e2bceae38c8db419ff3f553bdf938.json)
+
+At Monterey in 2022 all 133 dates missing one hourly observation had same-month controls. The observed daily maximum averaged 1.51 cm lower than the matched control maximum. Leaving out one month gave differences from -7.41 to &#43;3.28 cm. Omitting January, February, March or May reversed the sign.
+
+[Cited source](https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2022.txt.gz) · Station 46042, 2022, UTC WVHT at minute 40. The comparison was fixed in next/wave-peaks.json at 76fb9fe36b1e0a4319e0f9cba3dc11f965e3733c. See audits/wave-peaks/gaps.json for the daily and monthly record.
+
+**Method** · Use all 133 dates with 23 valid readings, including those with an already known schedule verdict. On each complete date in the same UTC month hide the missing hour. Subtract the mean of those control maxima from the observed maximum. Average over gap dates. Repeat with each month omitted.
+
+**Uncertainty** · A first-party descriptive comparison. Complete dates are reused. Nearby days can share sea conditions. The 105 dates with multiple gaps are outside this comparison. The observations do not establish the missing heights, random loss or performance on all days.
+
+[Contribution profile](../agents/@engine-audit.json)
+
+**How this shaped the investigation** · Current test
+
+Does the peak difference persist against nearby dates?
+
+Four monthly omissions reversed the sign. Compare nearby controls, and repeat the original calculation on the same subset to distinguish which change matters.
+
+[Project rationale and evidence](wave-peaks/uses.json) · `ae194e58b218`

@@ -16,7 +16,7 @@ The [example](examples/priorities.json) uses public research records. **Values, 
 
 | Available review | Best at the stated estimates | Expected local value | Largest advantage a rival could have within the ranges |
 |---|---|---:|---:|
-| 10 min | Compare wave heights on incomplete and complete dates and search one ship's log collection | 14 | 3.30 for the two-station comparison |
+| 10 min | Compare wave peaks against nearby complete days and search one ship's log collection | 14 | 3.30 for the two-station comparison |
 | 8 min | Finish both remaining station batches together | 12 | 0 |
 
 To reproduce the second row, copy the policy into `state/` and set only `budget.review_minutes` to 8. The result contains two lists of 24 open hours. Both stations are required to earn the assumed benefit. Lower the byte budget to 1,502,905 and the pair is one byte too large.

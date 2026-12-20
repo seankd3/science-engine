@@ -6,10 +6,12 @@ from pathlib import Path
 
 import allocate
 import catalog
+import gaps
 import network
 import repeat
 import research
 import returns
+import series
 import volunteer
 import watch
 from roundcheck import MAX_ANSWER, MAX_PACKET, encode, fields, read, receipt, text
@@ -59,10 +61,14 @@ class Desk:
                 offers = {}
                 feed = load(api.datasets())
                 for kind, pin, item in network.inventory(api):
-                    if kind not in ("next", "work", "repeat"):
+                    if kind not in ("next", "work", "repeat", "series"):
                         continue
                     text(item["label"])
-                    if kind == "work":
+                    if kind == "series":
+                        item["skill"] = "time-series"
+                        item["dataset"] = item["id"]
+                        size = item["input_bytes"]
+                    elif kind == "work":
                         item["skill"] = "wave-clock"
                         pending = api.index["work"][item["id"]]["open"]
                         item["task"] = volunteer.task_order(
@@ -92,16 +98,18 @@ class Desk:
             unavailable=self.unavailable,
         )
 
-    def find(self, kind=None, skill=None, offset=0):
+    def find(self, kind=None, skill=None, offset=0, quantity=None):
         self.discover()
         require(
-            kind in (None, "next", "repeat", "work")
+            kind in (None, "next", "repeat", "work", "series")
             and type(offset) is int
             and offset >= 0,
             "invalid selection",
         )
         rows = []
         for choice, (api, k, pin, item, size) in self.choices.items():
+            if quantity is not None and item.get("quantity") != quantity:
+                continue
             if (kind and k != kind) or (skill and item["skill"] != skill):
                 continue
             rows.append(
@@ -113,6 +121,7 @@ class Desk:
                     skill=item["skill"],
                     title=item["label"],
                     archive_bytes=size,
+                    quantity=item.get("quantity"),
                     station=item.get("dataset") if k == "work" else None,
                     local=self.state(item["job"]),
                 )
@@ -152,7 +161,14 @@ class Desk:
             target, _ = allocate.resolve(api, (kind, name, pin), item)
             key = item["dataset"]
             sources = {key: catalog.dataset(feed[key]["source"])}
-            if kind == "next":
+            if kind == "series":
+                description = feed[key]["series"]
+                brief = dict(
+                    measurement=description["definition"],
+                    coverage=description["coverage"],
+                    action="Verify the instrument grid and compare one-gap daily peaks against complete dates with the same clock position hidden.",
+                )
+            elif kind == "next":
                 project = load(api.question(name))["context"]["project"]
                 brief = dict(
                     test=target["test"],
@@ -181,14 +197,29 @@ class Desk:
             **brief,
         )
         ticket = receipt(preview)
-        self.previews[ticket] = choice
-        return dict(
-            **preview, ticket=ticket, local=self.state(item["job"]), **self.status()
+        archives = (
+            {(src["sha256"], src["bytes"]) for src in sources.values()}
+            if size
+            else set()
         )
+        self.previews[ticket] = choice, archives
+        return dict(
+            **preview,
+            ticket=ticket,
+            local=self.state(item["job"]),
+            uncached_archive_bytes=self.uncached(ticket),
+            **self.status(),
+        )
+
+    def uncached(self, ticket):
+        # The catalog is fixed for this session. Other jobs can change the cache.
+        _, archives = self.previews[ticket]
+        return sum(n for digest, n in archives if watch.cached(self.db, digest) is None)
 
     def selected(self, ticket):
         require(ticket in self.previews, "describe this choice first")
-        return self.choices[self.previews[ticket]]
+        choice, _ = self.previews[ticket]
+        return self.choices[choice]
 
     def stage(self, api, kind, pin, item, size, folder):
         name = item["id"]
@@ -202,6 +233,17 @@ class Desk:
         )
         if kind == "repeat":
             repeat.fetch(api, name, folder / "worker", size, pin)
+        elif kind == "series":
+            info, slots = series.replay(api, name, pin, size)
+            source = load(api.datasets())[name]["source"]
+            worker = folder / "worker"
+            worker.mkdir(mode=0o700)
+            (worker / "grid.json").write_bytes(
+                encode(dict(source=source, info=info, samples=slots))
+            )
+            report = gaps.audit(info, slots)
+            (folder / "result.json").write_bytes(encode(report))
+            origin["audit"] = receipt(report)
         elif kind == "next":
             (folder / "worker").mkdir(mode=0o700)
             (folder / "worker" / "question.json").write_bytes(api.next_tests(name))
@@ -224,7 +266,10 @@ class Desk:
         )
         if state == "new":
             require(self.jobs > 0, "job limit reached")
-            require(size < self.budget.left, "insufficient remaining read budget")
+            require(
+                self.uncached(ticket) < self.budget.left,
+                "insufficient remaining read budget",
+            )
             folder.mkdir(mode=0o700)
             self.jobs -= 1
             try:
@@ -241,7 +286,13 @@ class Desk:
             reused=state != "new",
             **self.status(),
         )
-        if kind == "work":
+        if kind == "series":
+            result.update(
+                worker=str(folder / "worker"),
+                file=str(folder / "result.json"),
+                summary=inline,
+            )
+        elif kind == "work":
             result["file"] = str(folder / "result.json")
         else:
             result["worker"] = str(folder / "worker")
@@ -281,6 +332,24 @@ class Desk:
                 )
                 if small:
                     inline[key] = raw.decode("utf-8", errors="replace")
+        elif kind == "series":
+            packet = load(read(worker / "grid.json", MAX_PACKET))
+            fields(packet, {"source", "info", "samples"})
+            live = load(api.datasets())[item["id"]]
+            require(
+                receipt(packet["info"]) == pin
+                and receipt(packet["source"]) == receipt(live["source"]),
+                "instrument definition changed",
+            )
+            report = gaps.audit(live["series"], packet["samples"])
+            require(
+                read(folder / "result.json", MAX_PACKET) == encode(report)
+                and record["audit"] == receipt(report),
+                "instrument audit changed",
+            )
+            inline = report
+            for key in ("months", "dates"):
+                inline["comparison"].pop(key, None)
         elif kind == "next":
             expected = api.next_tests(item["id"])
             require(
@@ -304,7 +373,9 @@ class Desk:
 
     def finish(self, ticket, answer):
         api, kind, pin, item, size = self.selected(ticket)
-        require(kind != "work", "wave task already produces a checked file")
+        require(
+            kind not in ("work", "series"), "this task already produces a checked file"
+        )
         require(
             self.state(item["job"]) in ("started", "returned"), "start this task first"
         )

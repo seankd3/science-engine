@@ -1,4 +1,4 @@
-"""Reference worker for the three launch packets. Give it only a packet folder."""
+"""Reference worker for the example packets. Give it only a packet folder."""
 
 import csv
 import gzip
@@ -8,6 +8,7 @@ import math
 import sys
 from datetime import date, timedelta
 from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 
 LIMIT = 8 * 1024 * 1024
@@ -44,7 +45,7 @@ def xray(raw):
     return results
 
 
-def ocean(raw):
+def read_ocean(raw):
     import io
 
     with gzip.GzipFile(fileobj=io.BytesIO(raw)) as f:
@@ -61,6 +62,48 @@ def ocean(raw):
             values[date(*map(int, row[:3]))][int(row[3])] = int(
                 Decimal(row[column]) * 100
             )
+    return values
+
+
+def matched(raw):
+    values = read_ocean(raw)
+    controls = [(d, row) for d, row in values.items() if None not in row]
+    pairs = []
+    unmatched = 0
+    for d, row in values.items():
+        if row.count(None) != 1:
+            continue
+        hour = row.index(None)
+        reference = [
+            max(r[:hour] + r[hour + 1 :])
+            for date, r in controls
+            if date.month == d.month
+        ]
+        if not reference:
+            unmatched += 1
+            continue
+        peak = max(v for v in row if v is not None)
+        pairs.append((d.month, peak - Fraction(sum(reference), len(reference))))
+
+    def mean(skip):
+        terms = [v for m, v in pairs if m != skip]
+        return sum(terms, Fraction()) / len(terms)
+
+    avg = mean(None)
+    omitted = [mean(m) for m in range(1, 13)]
+    return {
+        "matched": len(pairs),
+        "unmatched": unmatched,
+        "mean-num": avg.numerator,
+        "mean-den": avg.denominator,
+        "omit-min": round(min(omitted) * 100),
+        "omit-max": round(max(omitted) * 100),
+        "omit-positive": sum(v > 0 for v in omitted),
+    }
+
+
+def ocean(raw):
+    values = read_ocean(raw)
     counts = dict(
         complete=0,
         **{
@@ -116,6 +159,9 @@ def solve(folder):
         if key == "cmp-field":
             results = xray(raw)
             method = "Sort unit-vector chord lengths, compare against the 11.3 arcsec chord and divide decimal fluxes."
+        elif keys == ["monterey-2022"] and "mean-num" in packet["task"]["measures"]:
+            results = matched(raw)
+            method = "Pair each 23-hour peak with the mean of same-month complete dates at those hours. Repeat excluding each month using exact fractions."
         else:
             counts = ocean(raw)
             method = "Read minute 40 in integer cm. Evaluate the daily schedule with gaps set to opposite extremes inside and outside the schedule."
@@ -128,6 +174,8 @@ def solve(folder):
                     counts["lower-hits"] - counts["partial-hits"]
                 )
                 method = "Read minute 40 in integer cm, exclude incomplete UTC dates and compare daily maxima to the six fixed readings."
+    if results.keys() != packet["task"]["measures"].keys():
+        raise ValueError("unsupported measures")
     return dict(check=packet["check"], results=results, method=method, exposure="seen")
 
 

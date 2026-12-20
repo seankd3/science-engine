@@ -1,0 +1,936 @@
+{
+  "comparison": {
+    "complete": 127,
+    "control_days_used": 127,
+    "dates": {
+      "2022-01-02": {
+        "control_sum": 3858,
+        "peak": 189,
+        "slot": 3,
+        "status": "missing"
+      },
+      "2022-01-06": {
+        "control_sum": 3858,
+        "peak": 254,
+        "slot": 13,
+        "status": "missing"
+      },
+      "2022-01-07": {
+        "control_sum": 3858,
+        "peak": 174,
+        "slot": 20,
+        "status": "missing"
+      },
+      "2022-01-08": {
+        "control_sum": 3858,
+        "peak": 253,
+        "slot": 19,
+        "status": "missing"
+      },
+      "2022-01-09": {
+        "control_sum": 3858,
+        "peak": 235,
+        "slot": 8,
+        "status": "missing"
+      },
+      "2022-01-14": {
+        "control_sum": 3822,
+        "peak": 377,
+        "slot": 1,
+        "status": "missing"
+      },
+      "2022-01-15": {
+        "control_sum": 3858,
+        "peak": 325,
+        "slot": 23,
+        "status": "missing"
+      },
+      "2022-01-16": {
+        "control_sum": 3858,
+        "peak": 327,
+        "slot": 20,
+        "status": "missing"
+      },
+      "2022-01-17": {
+        "control_sum": 3846,
+        "peak": 321,
+        "slot": 17,
+        "status": "missing"
+      },
+      "2022-01-20": {
+        "control_sum": 3851,
+        "peak": 204,
+        "slot": 7,
+        "status": "missing"
+      },
+      "2022-01-25": {
+        "control_sum": 3858,
+        "peak": 273,
+        "slot": 15,
+        "status": "missing"
+      },
+      "2022-01-29": {
+        "control_sum": 3858,
+        "peak": 159,
+        "slot": 19,
+        "status": "missing"
+      },
+      "2022-01-30": {
+        "control_sum": 3832,
+        "peak": 207,
+        "slot": 22,
+        "status": "missing"
+      },
+      "2022-02-01": {
+        "control_sum": 2933,
+        "peak": 410,
+        "slot": 8,
+        "status": "missing"
+      },
+      "2022-02-03": {
+        "control_sum": 2924,
+        "peak": 305,
+        "slot": 13,
+        "status": "missing"
+      },
+      "2022-02-10": {
+        "control_sum": 2937,
+        "peak": 269,
+        "slot": 5,
+        "status": "missing"
+      },
+      "2022-02-11": {
+        "control_sum": 2937,
+        "peak": 245,
+        "slot": 2,
+        "status": "missing"
+      },
+      "2022-02-16": {
+        "control_sum": 2925,
+        "peak": 392,
+        "slot": 0,
+        "status": "missing"
+      },
+      "2022-02-18": {
+        "control_sum": 2937,
+        "peak": 254,
+        "slot": 15,
+        "status": "missing"
+      },
+      "2022-02-19": {
+        "control_sum": 2921,
+        "peak": 217,
+        "slot": 3,
+        "status": "missing"
+      },
+      "2022-02-24": {
+        "control_sum": 2921,
+        "peak": 261,
+        "slot": 3,
+        "status": "missing"
+      },
+      "2022-02-25": {
+        "control_sum": 2937,
+        "peak": 135,
+        "slot": 11,
+        "status": "missing"
+      },
+      "2022-02-26": {
+        "control_sum": 2937,
+        "peak": 188,
+        "slot": 4,
+        "status": "missing"
+      },
+      "2022-02-28": {
+        "control_sum": 2937,
+        "peak": 319,
+        "slot": 1,
+        "status": "missing"
+      },
+      "2022-03-06": {
+        "control_sum": 3762,
+        "peak": 375,
+        "slot": 4,
+        "status": "missing"
+      },
+      "2022-03-11": {
+        "control_sum": 3726,
+        "peak": 221,
+        "slot": 10,
+        "status": "missing"
+      },
+      "2022-03-12": {
+        "control_sum": 3747,
+        "peak": 137,
+        "slot": 1,
+        "status": "missing"
+      },
+      "2022-03-17": {
+        "control_sum": 3762,
+        "peak": 345,
+        "slot": 12,
+        "status": "missing"
+      },
+      "2022-03-18": {
+        "control_sum": 3726,
+        "peak": 226,
+        "slot": 10,
+        "status": "missing"
+      },
+      "2022-03-23": {
+        "control_sum": 3762,
+        "peak": 257,
+        "slot": 8,
+        "status": "missing"
+      },
+      "2022-03-25": {
+        "control_sum": 3762,
+        "peak": 232,
+        "slot": 2,
+        "status": "missing"
+      },
+      "2022-03-29": {
+        "control_sum": 3742,
+        "peak": 274,
+        "slot": 19,
+        "status": "missing"
+      },
+      "2022-03-31": {
+        "control_sum": 3762,
+        "peak": 348,
+        "slot": 11,
+        "status": "missing"
+      },
+      "2022-04-01": {
+        "control_sum": 2787,
+        "peak": 359,
+        "slot": 1,
+        "status": "missing"
+      },
+      "2022-04-02": {
+        "control_sum": 2824,
+        "peak": 325,
+        "slot": 12,
+        "status": "missing"
+      },
+      "2022-04-10": {
+        "control_sum": 2824,
+        "peak": 525,
+        "slot": 6,
+        "status": "missing"
+      },
+      "2022-04-12": {
+        "control_sum": 2824,
+        "peak": 395,
+        "slot": 5,
+        "status": "missing"
+      },
+      "2022-04-14": {
+        "control_sum": 2824,
+        "peak": 150,
+        "slot": 13,
+        "status": "missing"
+      },
+      "2022-04-19": {
+        "control_sum": 2816,
+        "peak": 159,
+        "slot": 14,
+        "status": "missing"
+      },
+      "2022-04-20": {
+        "control_sum": 2803,
+        "peak": 226,
+        "slot": 23,
+        "status": "missing"
+      },
+      "2022-04-25": {
+        "control_sum": 2816,
+        "peak": 358,
+        "slot": 14,
+        "status": "missing"
+      },
+      "2022-04-27": {
+        "control_sum": 2814,
+        "peak": 372,
+        "slot": 19,
+        "status": "missing"
+      },
+      "2022-04-28": {
+        "control_sum": 2819,
+        "peak": 282,
+        "slot": 0,
+        "status": "missing"
+      },
+      "2022-04-29": {
+        "control_sum": 2824,
+        "peak": 219,
+        "slot": 8,
+        "status": "missing"
+      },
+      "2022-05-01": {
+        "control_sum": 3291,
+        "peak": 322,
+        "slot": 5,
+        "status": "missing"
+      },
+      "2022-05-05": {
+        "control_sum": 3295,
+        "peak": 296,
+        "slot": 18,
+        "status": "missing"
+      },
+      "2022-05-07": {
+        "control_sum": 3280,
+        "peak": 310,
+        "slot": 11,
+        "status": "missing"
+      },
+      "2022-05-08": {
+        "control_sum": 3295,
+        "peak": 466,
+        "slot": 7,
+        "status": "missing"
+      },
+      "2022-05-09": {
+        "control_sum": 3295,
+        "peak": 406,
+        "slot": 12,
+        "status": "missing"
+      },
+      "2022-05-10": {
+        "control_sum": 3295,
+        "peak": 275,
+        "slot": 21,
+        "status": "missing"
+      },
+      "2022-05-12": {
+        "control_sum": 3279,
+        "peak": 213,
+        "slot": 3,
+        "status": "missing"
+      },
+      "2022-05-14": {
+        "control_sum": 3294,
+        "peak": 206,
+        "slot": 10,
+        "status": "missing"
+      },
+      "2022-05-17": {
+        "control_sum": 3255,
+        "peak": 311,
+        "slot": 6,
+        "status": "missing"
+      },
+      "2022-05-18": {
+        "control_sum": 3255,
+        "peak": 325,
+        "slot": 6,
+        "status": "missing"
+      },
+      "2022-05-19": {
+        "control_sum": 3295,
+        "peak": 342,
+        "slot": 17,
+        "status": "missing"
+      },
+      "2022-05-22": {
+        "control_sum": 3295,
+        "peak": 264,
+        "slot": 13,
+        "status": "missing"
+      },
+      "2022-05-25": {
+        "control_sum": 3279,
+        "peak": 262,
+        "slot": 3,
+        "status": "missing"
+      },
+      "2022-05-26": {
+        "control_sum": 3279,
+        "peak": 156,
+        "slot": 3,
+        "status": "missing"
+      },
+      "2022-05-28": {
+        "control_sum": 3295,
+        "peak": 116,
+        "slot": 18,
+        "status": "missing"
+      },
+      "2022-05-30": {
+        "control_sum": 3295,
+        "peak": 402,
+        "slot": 0,
+        "status": "missing"
+      },
+      "2022-06-08": {
+        "control_sum": 2905,
+        "peak": 170,
+        "slot": 12,
+        "status": "missing"
+      },
+      "2022-06-09": {
+        "control_sum": 2906,
+        "peak": 253,
+        "slot": 1,
+        "status": "missing"
+      },
+      "2022-06-10": {
+        "control_sum": 2916,
+        "peak": 248,
+        "slot": 13,
+        "status": "missing"
+      },
+      "2022-06-15": {
+        "control_sum": 2913,
+        "peak": 242,
+        "slot": 5,
+        "status": "missing"
+      },
+      "2022-06-21": {
+        "control_sum": 2916,
+        "peak": 238,
+        "slot": 8,
+        "status": "missing"
+      },
+      "2022-06-30": {
+        "control_sum": 2902,
+        "peak": 188,
+        "slot": 10,
+        "status": "missing"
+      },
+      "2022-07-01": {
+        "control_sum": 1132,
+        "peak": 211,
+        "slot": 8,
+        "status": "missing"
+      },
+      "2022-07-02": {
+        "control_sum": 1132,
+        "peak": 197,
+        "slot": 16,
+        "status": "missing"
+      },
+      "2022-07-03": {
+        "control_sum": 1132,
+        "peak": 155,
+        "slot": 5,
+        "status": "missing"
+      },
+      "2022-07-04": {
+        "control_sum": 1132,
+        "peak": 93,
+        "slot": 7,
+        "status": "missing"
+      },
+      "2022-07-07": {
+        "control_sum": 1132,
+        "peak": 149,
+        "slot": 8,
+        "status": "missing"
+      },
+      "2022-07-10": {
+        "control_sum": 1132,
+        "peak": 163,
+        "slot": 4,
+        "status": "missing"
+      },
+      "2022-07-11": {
+        "control_sum": 1132,
+        "peak": 164,
+        "slot": 4,
+        "status": "missing"
+      },
+      "2022-07-12": {
+        "control_sum": 1132,
+        "peak": 161,
+        "slot": 15,
+        "status": "missing"
+      },
+      "2022-07-13": {
+        "control_sum": 1132,
+        "peak": 214,
+        "slot": 16,
+        "status": "missing"
+      },
+      "2022-07-14": {
+        "control_sum": 1132,
+        "peak": 281,
+        "slot": 19,
+        "status": "missing"
+      },
+      "2022-07-19": {
+        "control_sum": 1132,
+        "peak": 218,
+        "slot": 22,
+        "status": "missing"
+      },
+      "2022-07-21": {
+        "control_sum": 1131,
+        "peak": 183,
+        "slot": 20,
+        "status": "missing"
+      },
+      "2022-07-22": {
+        "control_sum": 1132,
+        "peak": 214,
+        "slot": 11,
+        "status": "missing"
+      },
+      "2022-07-24": {
+        "control_sum": 1132,
+        "peak": 207,
+        "slot": 22,
+        "status": "missing"
+      },
+      "2022-07-25": {
+        "control_sum": 1130,
+        "peak": 185,
+        "slot": 2,
+        "status": "missing"
+      },
+      "2022-07-30": {
+        "control_sum": 1132,
+        "peak": 135,
+        "slot": 6,
+        "status": "missing"
+      },
+      "2022-08-03": {
+        "control_sum": 964,
+        "peak": 178,
+        "slot": 6,
+        "status": "missing"
+      },
+      "2022-08-04": {
+        "control_sum": 964,
+        "peak": 167,
+        "slot": 11,
+        "status": "missing"
+      },
+      "2022-08-05": {
+        "control_sum": 964,
+        "peak": 166,
+        "slot": 18,
+        "status": "missing"
+      },
+      "2022-08-06": {
+        "control_sum": 964,
+        "peak": 144,
+        "slot": 6,
+        "status": "missing"
+      },
+      "2022-08-20": {
+        "control_sum": 964,
+        "peak": 248,
+        "slot": 17,
+        "status": "missing"
+      },
+      "2022-08-21": {
+        "control_sum": 964,
+        "peak": 198,
+        "slot": 6,
+        "status": "missing"
+      },
+      "2022-08-22": {
+        "control_sum": 964,
+        "peak": 139,
+        "slot": 21,
+        "status": "missing"
+      },
+      "2022-08-24": {
+        "control_sum": 964,
+        "peak": 231,
+        "slot": 20,
+        "status": "missing"
+      },
+      "2022-08-25": {
+        "control_sum": 964,
+        "peak": 205,
+        "slot": 11,
+        "status": "missing"
+      },
+      "2022-08-26": {
+        "control_sum": 964,
+        "peak": 197,
+        "slot": 6,
+        "status": "missing"
+      },
+      "2022-08-27": {
+        "control_sum": 964,
+        "peak": 189,
+        "slot": 7,
+        "status": "missing"
+      },
+      "2022-08-28": {
+        "control_sum": 964,
+        "peak": 202,
+        "slot": 18,
+        "status": "missing"
+      },
+      "2022-08-29": {
+        "control_sum": 964,
+        "peak": 181,
+        "slot": 13,
+        "status": "missing"
+      },
+      "2022-08-30": {
+        "control_sum": 964,
+        "peak": 129,
+        "slot": 18,
+        "status": "missing"
+      },
+      "2022-09-01": {
+        "control_sum": 2515,
+        "peak": 205,
+        "slot": 2,
+        "status": "missing"
+      },
+      "2022-09-07": {
+        "control_sum": 2515,
+        "peak": 213,
+        "slot": 18,
+        "status": "missing"
+      },
+      "2022-09-09": {
+        "control_sum": 2518,
+        "peak": 265,
+        "slot": 19,
+        "status": "missing"
+      },
+      "2022-09-15": {
+        "control_sum": 2518,
+        "peak": 143,
+        "slot": 14,
+        "status": "missing"
+      },
+      "2022-09-23": {
+        "control_sum": 2518,
+        "peak": 181,
+        "slot": 11,
+        "status": "missing"
+      },
+      "2022-09-26": {
+        "control_sum": 2515,
+        "peak": 170,
+        "slot": 18,
+        "status": "missing"
+      },
+      "2022-09-29": {
+        "control_sum": 2518,
+        "peak": 286,
+        "slot": 8,
+        "status": "missing"
+      },
+      "2022-10-01": {
+        "control_sum": 3005,
+        "peak": 202,
+        "slot": 16,
+        "status": "missing"
+      },
+      "2022-10-03": {
+        "control_sum": 2983,
+        "peak": 145,
+        "slot": 23,
+        "status": "missing"
+      },
+      "2022-10-08": {
+        "control_sum": 3005,
+        "peak": 213,
+        "slot": 20,
+        "status": "missing"
+      },
+      "2022-10-09": {
+        "control_sum": 3005,
+        "peak": 203,
+        "slot": 7,
+        "status": "missing"
+      },
+      "2022-10-11": {
+        "control_sum": 3005,
+        "peak": 207,
+        "slot": 15,
+        "status": "missing"
+      },
+      "2022-10-12": {
+        "control_sum": 3005,
+        "peak": 200,
+        "slot": 9,
+        "status": "missing"
+      },
+      "2022-10-14": {
+        "control_sum": 3005,
+        "peak": 157,
+        "slot": 16,
+        "status": "missing"
+      },
+      "2022-10-23": {
+        "control_sum": 3005,
+        "peak": 496,
+        "slot": 18,
+        "status": "missing"
+      },
+      "2022-10-28": {
+        "control_sum": 3005,
+        "peak": 189,
+        "slot": 17,
+        "status": "missing"
+      },
+      "2022-10-31": {
+        "control_sum": 2991,
+        "peak": 394,
+        "slot": 5,
+        "status": "missing"
+      },
+      "2022-11-04": {
+        "control_sum": 1897,
+        "peak": 262,
+        "slot": 12,
+        "status": "missing"
+      },
+      "2022-11-08": {
+        "control_sum": 1897,
+        "peak": 441,
+        "slot": 14,
+        "status": "missing"
+      },
+      "2022-11-12": {
+        "control_sum": 1897,
+        "peak": 141,
+        "slot": 2,
+        "status": "missing"
+      },
+      "2022-11-13": {
+        "control_sum": 1897,
+        "peak": 216,
+        "slot": 13,
+        "status": "missing"
+      },
+      "2022-11-16": {
+        "control_sum": 1897,
+        "peak": 179,
+        "slot": 14,
+        "status": "missing"
+      },
+      "2022-11-18": {
+        "control_sum": 1897,
+        "peak": 238,
+        "slot": 16,
+        "status": "missing"
+      },
+      "2022-11-21": {
+        "control_sum": 1897,
+        "peak": 131,
+        "slot": 9,
+        "status": "missing"
+      },
+      "2022-11-22": {
+        "control_sum": 1897,
+        "peak": 177,
+        "slot": 19,
+        "status": "missing"
+      },
+      "2022-11-25": {
+        "control_sum": 1897,
+        "peak": 431,
+        "slot": 12,
+        "status": "missing"
+      },
+      "2022-11-27": {
+        "control_sum": 1897,
+        "peak": 350,
+        "slot": 21,
+        "status": "missing"
+      },
+      "2022-11-28": {
+        "control_sum": 1897,
+        "peak": 306,
+        "slot": 8,
+        "status": "missing"
+      },
+      "2022-12-01": {
+        "control_sum": 2917,
+        "peak": 310,
+        "slot": 1,
+        "status": "missing"
+      },
+      "2022-12-07": {
+        "control_sum": 2901,
+        "peak": 115,
+        "slot": 2,
+        "status": "missing"
+      },
+      "2022-12-11": {
+        "control_sum": 2923,
+        "peak": 506,
+        "slot": 5,
+        "status": "missing"
+      },
+      "2022-12-14": {
+        "control_sum": 2918,
+        "peak": 237,
+        "slot": 3,
+        "status": "missing"
+      },
+      "2022-12-17": {
+        "control_sum": 2875,
+        "peak": 130,
+        "slot": 22,
+        "status": "missing"
+      },
+      "2022-12-23": {
+        "control_sum": 2923,
+        "peak": 229,
+        "slot": 9,
+        "status": "missing"
+      },
+      "2022-12-24": {
+        "control_sum": 2923,
+        "peak": 244,
+        "slot": 12,
+        "status": "missing"
+      },
+      "2022-12-26": {
+        "control_sum": 2917,
+        "peak": 362,
+        "slot": 1,
+        "status": "missing"
+      },
+      "2022-12-30": {
+        "control_sum": 2923,
+        "peak": 299,
+        "slot": 9,
+        "status": "missing"
+      }
+    },
+    "leading_slots": 0,
+    "matched": 133,
+    "mean_ticks": "-1097183/726180",
+    "months": {
+      "2022-01": {
+        "complete": 14,
+        "matched": 13,
+        "mean_ticks": "-3901/182",
+        "multiple": 4,
+        "one_gap": 13,
+        "without_month_ticks": "60601/93600"
+      },
+      "2022-02": {
+        "complete": 10,
+        "matched": 11,
+        "mean_ticks": "-1148/55",
+        "multiple": 7,
+        "one_gap": 11,
+        "without_month_ticks": "156433/666120"
+      },
+      "2022-03": {
+        "complete": 12,
+        "matched": 9,
+        "mean_ticks": "-4771/108",
+        "multiple": 10,
+        "one_gap": 9,
+        "without_month_ticks": "178937/112840"
+      },
+      "2022-04": {
+        "complete": 9,
+        "matched": 11,
+        "mean_ticks": "-215/33",
+        "multiple": 10,
+        "one_gap": 11,
+        "without_month_ticks": "-705883/666120"
+      },
+      "2022-05": {
+        "complete": 10,
+        "matched": 16,
+        "mean_ticks": "-1463/40",
+        "multiple": 5,
+        "one_gap": 16,
+        "without_month_ticks": "2098009/638820"
+      },
+      "2022-06": {
+        "complete": 14,
+        "matched": 6,
+        "mean_ticks": "46/3",
+        "multiple": 10,
+        "one_gap": 6,
+        "without_month_ticks": "-1599503/693420"
+      },
+      "2022-07": {
+        "complete": 8,
+        "matched": 16,
+        "mean_ticks": "5331/128",
+        "multiple": 7,
+        "one_gap": 16,
+        "without_month_ticks": "-9471181/1277640"
+      },
+      "2022-08": {
+        "complete": 6,
+        "matched": 14,
+        "mean_ticks": "487/21",
+        "multiple": 11,
+        "one_gap": 14,
+        "without_month_ticks": "-956621/216580"
+      },
+      "2022-09": {
+        "complete": 13,
+        "matched": 7,
+        "mean_ticks": "1402/91",
+        "multiple": 10,
+        "one_gap": 7,
+        "without_month_ticks": "-1686023/687960"
+      },
+      "2022-10": {
+        "complete": 13,
+        "matched": 10,
+        "mean_ticks": "632/65",
+        "multiple": 8,
+        "one_gap": 10,
+        "without_month_ticks": "-1628063/671580"
+      },
+      "2022-11": {
+        "complete": 8,
+        "matched": 11,
+        "mean_ticks": "2109/88",
+        "multiple": 11,
+        "one_gap": 11,
+        "without_month_ticks": "-5073151/1332240"
+      },
+      "2022-12": {
+        "complete": 10,
+        "matched": 9,
+        "mean_ticks": "-190/9",
+        "multiple": 12,
+        "one_gap": 9,
+        "without_month_ticks": "-59783/677040"
+      }
+    },
+    "multiple": 105,
+    "omission_range_ticks": [
+      "-9471181/1277640",
+      "2098009/638820"
+    ],
+    "one_gap": 133,
+    "positive": false,
+    "slots_per_day": 24,
+    "status": "compared",
+    "trailing_slots": 0,
+    "unmatched": 0
+  },
+  "coverage": {
+    "absent": 3,
+    "flagged": 0,
+    "missing": 428,
+    "off_grid": 43772,
+    "slots": 8760,
+    "usable": 8329
+  },
+  "longest_gap": {
+    "first_start": "2022-08-12T22:40:00Z",
+    "longest_run": 4
+  },
+  "places": 2,
+  "protocol": "science-engine/gaps-1",
+  "quantity": "significant-wave-height",
+  "scope": "Observed maxima in ticks, one-gap date minus same-month complete dates with that position hidden. Reused controls. No inference about missing values or cause.",
+  "series": "4408c1f69f81a71a3bb466065a6b2d8345035e256a6390b80caf612f841c79fb",
+  "unit": "m"
+}

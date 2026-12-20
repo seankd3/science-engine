@@ -8,6 +8,7 @@ from itertools import combinations
 from math import comb
 from pathlib import Path
 
+import gaps
 import public_client as client
 import series
 from roundcheck import encode, receipt
@@ -225,6 +226,11 @@ def main():
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
+        "--gaps",
+        action="store_true",
+        help="check the fixed Monterey one-gap comparison",
+    )
+    mode.add_argument(
         "--bounds",
         action="store_true",
         help="bound the effect of incomplete Monterey days in 2022",
@@ -237,7 +243,13 @@ def main():
     api = client.Exchange(mirror=args.mirror)
     baseline = BASE / "result.json"
     target = baseline
-    if args.bounds:
+    if args.gaps:
+        prior = json.loads((BASE / "bounds.json").read_bytes())
+        info, slots = series.replay(api, "monterey-2022", expected=prior["series"])
+        result = gaps.audit(info, slots)
+        require(result["comparison"]["one_gap"] == 133, "unexpected selection")
+        target = BASE / "gaps.json"
+    elif args.bounds:
         result = bounds(api, json.loads((BASE / "transfer.json").read_bytes()))
         target = BASE / "bounds.json"
     elif args.transfer:

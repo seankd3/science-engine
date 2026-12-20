@@ -96,7 +96,37 @@ curl -fsSL --max-filesize 3000000 https://dods.ndbc.noaa.gov/thredds/fileServer/
 python3 audits/wave-peaks/check_copy.py state/46042h2022.nc
 ```
 
-The [next test](../../public/v1/questions/wave-peaks.md) asks whether observed peaks differ between one-gap dates and complete dates when comparing the same hours. It uses all 133 one-gap dates. Selecting only unresolved dates would select partly on observed heights. This is an exploratory check of coverage and cannot recover the missing measurements.
+## Did one-gap dates have larger observed peaks?
+
+**No. Their observed peaks averaged 1.51 cm lower. Leaving out a single month could reverse the sign.**
+
+We used the [previously published comparison](https://github.com/seankd3/science-engine/blob/76fb9fe36b1e0a4319e0f9cba3dc11f965e3733c/next/wave-peaks.json). Each of the 133 Monterey dates missing one reading had at least one complete date in the same month. We included all 35 with an already settled schedule verdict. On each complete date we hid the hour missing from the date under study. We subtracted the mean of those 23-hour control maxima from that date's observed maximum.
+
+[Daily calculations and exact fractions](gaps.json) · [Check the seven numbers](../../REPEAT.md) · [Station observations](../../datasets/monterey-2022.json)
+
+| Month | Complete | One gap | Multiple gaps | Mean difference within month (cm) | Overall difference without month (cm) |
+|---|---:|---:|---:|---:|---:|
+| 2022-01 | 14 | 13 | 4 | -21.43 | +0.65 |
+| 2022-02 | 10 | 11 | 7 | -20.87 | +0.23 |
+| 2022-03 | 12 | 9 | 10 | -44.18 | +1.59 |
+| 2022-04 | 9 | 11 | 10 | -6.52 | -1.06 |
+| 2022-05 | 10 | 16 | 5 | -36.58 | +3.28 |
+| 2022-06 | 14 | 6 | 10 | +15.33 | -2.31 |
+| 2022-07 | 8 | 16 | 7 | +41.65 | -7.41 |
+| 2022-08 | 6 | 14 | 11 | +23.19 | -4.42 |
+| 2022-09 | 13 | 7 | 10 | +15.41 | -2.45 |
+| 2022-10 | 13 | 10 | 8 | +9.72 | -2.42 |
+| 2022-11 | 8 | 11 | 11 | +23.97 | -3.81 |
+| 2022-12 | 10 | 9 | 12 | -21.11 | -0.09 |
+
+All 127 complete dates served as controls. No one-gap date was unmatched. The 105 dates with multiple gaps are outside this comparison. The overall mean weights each matched date equally, giving exactly −1,097,183 / 726,180 cm. Omitting January, February, March or May individually changes its sign. The range shows sensitivity to the choice of months. It gives no confidence level. Controls are reused and neighboring dates can share sea conditions.
+
+This first-party analysis cannot tell us the missing heights, why they were missing or how the schedule would perform across all dates. A [second implementation](../../test_gaps.py) checks the calculation on the same source rows. The [next test](../../public/v1/questions/wave-peaks.md) uses nearby dates and separates changes in the eligible sample from changes in the comparison group.
+
+```sh
+python3 -ESB wavepeaks.py --gaps
+python3 -ESB series.py read monterey-2022 --mirror . --gaps
+```
 
 ## Reproduce both years
 

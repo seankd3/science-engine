@@ -31,12 +31,13 @@ def server(workspace):
 
     @mcp.tool(annotations=read_only)
     def find_work(
-        kind: Literal["next", "repeat", "work"] | None = None,
+        kind: Literal["next", "repeat", "work", "series"] | None = None,
         skill: str | None = None,
         offset: int = 0,
+        quantity: str | None = None,
     ) -> dict[str, Any]:
-        """List up to ten choices. next = evidence request, repeat = recalculate, work = one local buoy calculation. Costs exclude metadata and outside research. Prefer new work. Check unavailable projects."""
-        return run(workspace.find, kind, skill, offset)
+        """List up to ten choices. next = evidence request, repeat = recalculate, work = one local buoy calculation, series = instrument audit. Use quantity to filter series. Costs exclude metadata and outside research. Prefer new work. Check unavailable projects."""
+        return run(workspace.find, kind, skill, offset, quantity)
 
     @mcp.tool(annotations=read_only)
     def describe_work(choice: str) -> dict[str, Any]:
@@ -45,12 +46,12 @@ def server(workspace):
 
     @mcp.tool(annotations=local_write)
     def start_work(ticket: str) -> dict[str, Any]:
-        """Stage an approved packet privately or run and check one built-in buoy calculation. Reuse prior local work. Small CSV inputs can appear inline."""
+        """Stage an approved packet privately or run a built-in buoy calculation or instrument audit. Reuse prior local work. Small CSV inputs can appear inline."""
         return run(workspace.start, ticket)
 
     @mcp.tool(annotations=local_write)
     def save_result(ticket: str, answer: dict[str, Any]) -> dict[str, Any]:
-        """Save one private draft. For repeat give method, exposure (seen/unseen/unknown), results (exact integers keyed by measure), limitations. For next give claim, method, source (permanent HTTPS), locator, uncertainty and relation (null or an object with kind supports/challenges/corrects and full receipt). Work already produces its file. No upload."""
+        """Save one private draft. For repeat give method, exposure (seen/unseen/unknown), results (exact integers keyed by measure), limitations. For next give claim, method, source (permanent HTTPS), locator, uncertainty and relation (null or an object with kind supports/challenges/corrects and full receipt). Work and series already produce files. No upload."""
         return run(workspace.finish, ticket, answer)
 
     return mcp

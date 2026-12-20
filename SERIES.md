@@ -43,48 +43,40 @@ In each row, `sampled` and `other` are maxima of known ticks inside and outside 
 
 ## Try a local instrument log
 
-This example uses invented measurements. Replace them, the public source and the attribution before offering a real series. Review the complete CSV including flagged values, timestamps, identifiers and any location information. Only publish data you have authority to share. Keep private measurements outside public repositories. A [link alone](DATA.md) is enough for discovery when redistribution is inappropriate.
+Use the invented [thermometer CSV](examples/thermometer.csv) and [description](examples/thermometer.json). Start with a private check. It reads the files locally and prints a report. It makes no project and contacts no service.
 
-From the trusted checkout create a fresh local project. Nothing is sent to GitHub.
+```sh
+python3 -ESB sensor.py examples/thermometer.json examples/thermometer.csv
+```
+
+Of 20 expected readings, 17 are usable. One row is missing its value, one reading is flagged and one timestamp has no row. The two complete days serve as controls for three incomplete days. The mean peak difference is zero. The unknown calibration remains unknown.
+
+**Review the full CSV before copying.** Creating a project includes all the original values, even flagged measurements, timestamps and identifiers, in files ready for public distribution. Use a private, unsynced directory. Replace the example metadata and use your own receipt for your own data. If others may only access the original archive, [share a link and terms](DATA.md) instead.
+
+For the unchanged example, the following command requires the receipt printed above. Changes to the input bytes, description or analysis require a new inspection. The project directory must be new.
 
 ```sh
 mkdir -p state
-python3 -ESB exchange.py init state/sensor example/temperature
-mkdir -p state/sensor/series
-cat > state/sensor/data/air.csv <<'CSV'
-utc,value,status
-2023-01-01T00:00:00Z,-0.02,ok
-2023-01-01T01:00:00Z,,missing
-2023-01-01T03:00:00Z,123,flagged
-2023-01-01T04:00:00Z,0,ok
-2023-01-01T05:00:00Z,2.2,ok
-CSV
-python3 -ESB catalog.py link --title 'Air temperature' --format csv \
-  --url https://example.org/air.csv --units 'Degrees Celsius' \
-  --rights 'Illustrative only' --attribution 'Example project' \
-  --notes 'One hourly reading requested, UTC' --file state/sensor/data/air.csv \
-  > state/sensor/datasets/air.json
-python3 -ESB series.py prepare air --root state/sensor \
-  --instrument 'Thermometer 1' --quantity air-temperature --unit degC --places 2 \
-  --start 2023-01-01T00:00:00Z --end 2023-01-01T06:00:00Z --step-seconds 3600 \
-  --timing 'UTC, hourly' --calibration 'Unknown' --uncertainty 'Unknown' \
-  > state/sensor/series/air.json
-```
-
-For this new example project, explicitly approve the example file. For an existing project preserve other approvals and add only the new dataset ID and reviewed file hash to `public_datasets.json`.
-
-```sh
-python3 -IS -c 'import json; print(json.dumps({"air":json.load(open("state/sensor/datasets/air.json"))["sha256"]}))' > state/sensor/public_datasets.json
-python3 -ESB exchange.py --root state/sensor build
-python3 -ESB exchange.py --root state/sensor check
+python3 -ESB sensor.py examples/thermometer.json examples/thermometer.csv \
+  --create state/sensor --expect f673eeafceafe58436db6df66aef998f94b77520b01a2116acb4ed585619631e
 python3 -ESB network.py discover --kind series --mirror state/sensor --mirror .
-python3 -ESB series.py read air --mirror state/sensor --samples
+python3 -ESB series.py read air --mirror state/sensor --samples --gaps
 ```
 
-The expected samples are `[-2,"missing","absent","flagged",0,220]`. Only three of the six slots are usable. The local project holds the source, the series definition and a generated exchange. Share only reviewed public project files. Do not include local state or arbitrary code in a contribution.
+To let an [MCP agent](MCP.md) work locally, set `--mirror example/temperature=/absolute/path/to/state/sensor` on the server. Use `find_work(kind="series", quantity="air-temperature")`, then describe and start that choice. Only connect an agent permitted to see this data. A separate agent or model provider can have its own network privileges.
+
+For an existing project, retain its other approvals. Use `catalog.py link` for dataset metadata and `series.py prepare NAME --root PROJECT` with the measurement options in `--help` for the series definition. Add only the approved source digest under its dataset ID to `public_datasets.json`. [Build and check](NETWORK.md) before publishing.
+
+## Check the effect of incomplete days
+
+`--gaps` reports the longest run of unusable readings across the entire grid. The first start time breaks ties. It also compares daily peaks when the step divides a UTC day and provides at least two slots per day. It skips partial days at the boundaries and reports those slot counts.
+
+For a day missing exactly one reading, ignore the same clock position on each complete day in the same year and month. Subtract the mean of these control maxima from the observed peak. Each matched date gets equal weight. Complete dates can contribute repeatedly. Dates with no control, or with several unusable readings, are counted separately.
+
+The [Monterey example](audits/wave-peaks/#did-one-gap-dates-have-larger-observed-peaks) illustrates the monthly sensitivity check. For each date, divide `control_sum` by the month's `complete` count to reconstruct the comparison peak in ticks. `slot` counts from zero. Means and omission limits use exact fraction strings in ticks. Null means the comparison is unavailable. Check whether daily maxima and calendar months make sense for your instrument before interpreting this diagnostic.
 
 ## Accepted files
 
-Use ASCII CSV with exactly the three columns shown above, LF or CRLF, increasing UTC seconds, no duplicate or off-grid times, quotes or additional fields. Give one scalar per instrument series. Use a plain signed decimal with at most twelve integer digits and up to nine places after the decimal point. Use an empty value only for `missing`. Keep the input under 8 MiB and the grid to 1–100,000 slots. Use the real measurement precision, timing method, uncertainty and calibration references when known. Precision alone does not establish accuracy.
+Use ASCII CSV with exactly the header `utc,value,status` and status `ok`, `missing` or `flagged`, LF or CRLF, increasing UTC seconds, no duplicate or off-grid times, quotes or additional fields. Give one scalar per instrument series. Use a plain signed decimal with at most twelve integer digits and up to nine places after the decimal point. Use an empty value only for `missing`. Keep the input under 8 MiB and the grid to 1–100,000 slots. Use the real measurement precision, timing method, uncertainty and calibration references when known. Precision alone does not establish accuracy.
 
 For an approved [NDBC historical station-year](DATA.md#monterey-waves) run `python3 -ESB series.py prepare monterey-waves` to produce the fixed wave definition. This selection uses minute 40 of each UTC hour. It measures coverage on that grid only. Other instruments and irregular times need their own documented selection before entering this format.

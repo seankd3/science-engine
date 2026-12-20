@@ -6,6 +6,7 @@ Give a worker a small folder of observations and a precise question. Save the wo
 |---|---|---:|
 | `xray-field` | Rank a proposed X-ray counterpart from two sky positions and calculate a flux ratio | 1,241 |
 | `monterey-gaps` | Bound the number of daily peaks a schedule could capture with missing readings | 613,602 |
+| `monterey-matched` | Compare dates missing one reading with the same hours on complete dates, then omit each month in turn | 613,602 |
 | `three-buoys` | Apply one schedule at three stations while keeping each station's denominator separate | 1,747,166 |
 
 These are recalculations on the original data. A comparison can catch transcription and implementation errors. A shared error in the observations or the method can survive. A separate scientific judgment is still required.
@@ -41,7 +42,7 @@ python3 -ESB repeat.py compare xray-field state/field/answer.json --mirror .
 
 The client checks the method and complete set of numbers before fetching the reference. It checks that the proposal still exists and replays its review history. It returns a receipt for the supplied answer, the original proposal receipt, review status and any differences. Exit 0 means all numbers match. Exit 2 with a comparison report means at least one differs. Invalid inputs or failed reads stop the check. A mismatch deserves investigation. Either side may be wrong.
 
-A quick demonstration can replace the worker step. Run this after fetching the folder. This example uses a second calculation written by the project and declares prior exposure. It supports the three listed tasks only.
+A quick demonstration can replace the worker step. Run this after fetching the folder. This example uses a second calculation written by the project and declares prior exposure. It supports the four listed tasks only.
 
 ```sh
 python3 -IS examples/recalculate.py state/field > state/demo-answer.json

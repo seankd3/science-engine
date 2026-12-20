@@ -11,6 +11,7 @@
 ## Recalculate a result
 
 - [`monterey-gaps`](repeats/monterey-gaps/task.json) · How many daily peaks can be classified despite missing readings? · 613,602 input bytes · [Returned calculations](repeats/monterey-gaps/returns.json)
+- [`monterey-matched`](repeats/monterey-matched/task.json) · How did one-gap dates compare with complete dates on the same clock hours? · 613,602 input bytes
 - [`three-buoys`](repeats/three-buoys/task.json) · How often did a fixed schedule capture the hourly peak at three stations? · 1,747,166 input bytes · [Returned calculations](repeats/three-buoys/returns.json)
 - [`xray-field`](repeats/xray-field/task.json) · How does the proposed counterpart rank from each XMM position? · 1,241 input bytes · [Returned calculations](repeats/xray-field/returns.json)
 
@@ -26,9 +27,9 @@ Find one independently recorded ship position or dated navigational entry for th
 
 For EX2306 on 2023-08-24 use the ROVHD low-resolution clip labeled 21&#58;04&#58;59 UTC. Include all eight ROVHD JPG labels from 21&#58;04&#58;59 inclusive to 21&#58;09&#58;59 exclusive. Lock predictions using only pixels, then compare to filename seconds relative to 21&#58;04&#58;59. Can at least seven match within two seconds? Provide all errors and the 56 wrong-label comparisons. See audits/kodiak/README.md for packet, costs and scoring.
 
-**[Did days with one missing observation have larger observed waves?](questions/wave-peaks.md)**
+**[Does the peak difference persist against nearby dates?](questions/wave-peaks.md)**
 
-Use all 133 dates with exactly one missing minute-40 WVHT value at Monterey in 2022. Compare each 23-hour maximum with the mean maximum on complete dates in the same UTC month after hiding that same hour. Is the mean paired difference positive? Give each matched gap date one vote. Report matched and unmatched counts, monthly means, the overall difference and its range after leaving out each month in turn.
+For the same 133 Monterey 2022 dates with exactly one missing minute-40 WVHT reading, take the nearest complete UTC date before and after, both within seven calendar days in 2022. Hide the same hour on both. Subtract their mean maximum from the observed peak. Is the equally weighted mean over matched dates negative? Report eligible and excluded counts, control reuse and the original same-month comparison on exactly the matched subset.
 
 **[Could the XMM slew separate the proposed source from its neighbors?](questions/xray-audit.md)**
 

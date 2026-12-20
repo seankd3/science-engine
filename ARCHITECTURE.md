@@ -4,7 +4,7 @@
 
 A good first experience takes one decision. Choose a question you care about and tell your agent what you can spare. The system should come back with the strongest remaining objection to the current answer, an affordable way to test it and someone prepared to use the result. Sometimes the most valuable response is “save your compute, we need a measurement.”
 
-[What exists](#try-it-on-the-public-record) · [Prior art and standards](architecture/precedents.md) · [Cost model and experiments](architecture/operations.md) · [Open work](public/v1/)
+[What exists](#try-it-on-the-public-record) · [What would change our minds?](architecture/evidence.md) · [Prior art and standards](architecture/precedents.md) · [Cost model and experiments](architecture/operations.md) · [Open work](public/v1/)
 
 This is a proposed architecture and a working test of one part of it. Existing capabilities are identified below. It is a decision about where to invest and what to stop building.
 

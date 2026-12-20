@@ -1,0 +1,31 @@
+{
+  "expected": {
+    "matched": 133,
+    "unmatched": 0,
+    "mean-num": -1097183,
+    "mean-den": 726180,
+    "omit-min": -741,
+    "omit-max": 328,
+    "omit-positive": 4
+  },
+  "task": {
+    "question": "wave-peaks",
+    "proposal": "81c4d2584e3eabd7ffdd124edc7473007c6e2bceae38c8db419ff3f553bdf938",
+    "protocol": "science-engine/repeat-1",
+    "skill": "time-series",
+    "title": "How did one-gap dates compare with complete dates on the same clock hours?",
+    "inputs": {
+      "monterey-2022": "4f6d441a27e90a9a5a1c30c38c0f2e604d359cd9725ac95a4b92f3fbbd28332b"
+    },
+    "method": "Use station 46042 UTC 2022 WVHT at minute 40 in integer cm. Missing rows and 99.00 are gaps. For every date missing exactly one hour, hide that hour on all complete dates of the same month. Subtract their mean maximum from the one-gap maximum. Exclude dates without controls. Average by matched date. Repeat omitting each month. Keep exact fractions, rounding only the final extremes to nearest hundredth of a cm, ties to even.",
+    "measures": {
+      "matched": "One-gap dates with controls",
+      "unmatched": "One-gap dates without controls",
+      "mean-num": "Signed numerator of the overall mean in cm, reduced fraction",
+      "mean-den": "Positive denominator of that reduced fraction",
+      "omit-min": "Smallest leave-one-month-out mean times 100, rounded to integer",
+      "omit-max": "Largest leave-one-month-out mean times 100, rounded to integer",
+      "omit-positive": "Number of strictly positive leave-one-month-out means"
+    }
+  }
+}

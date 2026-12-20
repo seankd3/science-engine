@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import buoy
+import gaps
 import public_client as client
 from roundcheck import MAX_PACKET, encode, fields, read, receipt, text
 from verify import load, require, sha
@@ -304,6 +305,11 @@ def main():
     p.add_argument("--max-bytes", type=int, default=MAX_PACKET)
     p.add_argument("--samples", action="store_true")
     mode = p.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--gaps",
+        action="store_true",
+        help="audit missing runs and compare matched daily peaks",
+    )
     mode.add_argument("--bound-peaks", type=int, metavar="BLOCK")
     p.add_argument(
         "--offsets", type=int, nargs="+", help="scheduled positions, starting at zero"
@@ -343,6 +349,8 @@ def main():
     api = client.Exchange(args.ref, args.pin, repo=args.repo, mirror=args.mirror)
     info, slots = replay(api, args.name, args.expect, args.max_bytes)
     out = dict(dataset=args.name, index=sha(api.raw), series=receipt(info), **info)
+    if args.gaps:
+        out["audit"] = gaps.audit(info, slots)
     if args.samples:
         out["samples"] = slots
     if args.bound_peaks is not None:

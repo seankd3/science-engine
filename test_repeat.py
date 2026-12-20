@@ -32,7 +32,12 @@ class Repeat(unittest.TestCase):
 
     @patch("http.client.HTTPSConnection", side_effect=AssertionError)
     def test_real_packets_no_reference_or_claim_reads(self, _):
-        sizes = {"monterey-gaps": 613602, "three-buoys": 1747166, XRAY: 1241}
+        sizes = {
+            "monterey-matched": 613602,
+            "monterey-gaps": 613602,
+            "three-buoys": 1747166,
+            XRAY: 1241,
+        }
         for name, total in sizes.items():
             folder = self.home / name
             with patch.object(self.api, "read", wraps=self.api.read) as calls:

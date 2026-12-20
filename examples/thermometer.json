@@ -1,0 +1,24 @@
+{
+  "repository": "example/temperature",
+  "dataset": "air",
+  "source": {
+    "title": "Illustrative air temperature",
+    "url": "https://example.org/air.csv",
+    "units": "Degrees Celsius",
+    "rights": "Invented data for this example only.",
+    "attribution": "Science Engine example",
+    "notes": "Five UTC dates at six-hour intervals. One flagged reading, one missing value and one absent row."
+  },
+  "measurement": {
+    "instrument": "Example thermometer",
+    "quantity": "air-temperature",
+    "unit": "degC",
+    "places": 1,
+    "start": "2023-01-01T00:00:00Z",
+    "end": "2023-01-06T00:00:00Z",
+    "step_seconds": 21600,
+    "timing": "00, 06, 12, 18 UTC",
+    "calibration": "Unknown",
+    "uncertainty": "Unknown"
+  }
+}
