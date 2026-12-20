@@ -1,0 +1,122 @@
+{
+  "astro_sha256": "3285cd99547988e0a3de22e907c9fbf236750cae6148b3cc6903dde27d96b2a8",
+  "csc_count": 14,
+  "observations": {
+    "9328500003": {
+      "hard_exposure_s": 3.59096,
+      "hard_over_broad": 8594.094,
+      "hard_position": [
+        {
+          "arcsec": 7.0555,
+          "inside": true,
+          "name": "2CXO J121033.5+392433"
+        },
+        {
+          "arcsec": 9.4027,
+          "inside": true,
+          "name": "2CXO J121032.6+392420X"
+        },
+        {
+          "arcsec": 9.8627,
+          "inside": true,
+          "name": "2CXO J121032.5+392420"
+        }
+      ],
+      "hard_position_stat_arcsec": 3.3711,
+      "position": [
+        {
+          "arcsec": 6.518,
+          "inside": true,
+          "name": "2CXO J121032.6+392420X"
+        },
+        {
+          "arcsec": 6.9629,
+          "inside": true,
+          "name": "2CXO J121032.5+392420"
+        },
+        {
+          "arcsec": 9.672,
+          "inside": true,
+          "name": "2CXO J121033.5+392433"
+        }
+      ],
+      "position_stat_arcsec": 3.1937,
+      "source_number": 9
+    },
+    "9338200003": {
+      "hard_exposure_s": 1.94641,
+      "hard_over_broad": 50418.246,
+      "hard_position": [
+        {
+          "arcsec": 3.4175,
+          "inside": true,
+          "name": "2CXO J121032.5+392420"
+        },
+        {
+          "arcsec": 3.7908,
+          "inside": true,
+          "name": "2CXO J121032.6+392420X"
+        },
+        {
+          "arcsec": 6.4097,
+          "inside": true,
+          "name": "2CXO J121031.8+392423"
+        },
+        {
+          "arcsec": 8.1327,
+          "inside": true,
+          "name": "2CXO J121032.1+392416"
+        },
+        {
+          "arcsec": 8.6715,
+          "inside": true,
+          "name": "2CXO J121031.9+392418"
+        },
+        {
+          "arcsec": 15.4247,
+          "inside": false,
+          "name": "2CXO J121033.5+392433"
+        }
+      ],
+      "hard_position_stat_arcsec": 2.4673,
+      "position": [
+        {
+          "arcsec": 2.8761,
+          "inside": true,
+          "name": "2CXO J121032.5+392420"
+        },
+        {
+          "arcsec": 3.5181,
+          "inside": true,
+          "name": "2CXO J121032.6+392420X"
+        },
+        {
+          "arcsec": 4.8328,
+          "inside": true,
+          "name": "2CXO J121032.1+392416"
+        },
+        {
+          "arcsec": 5.2828,
+          "inside": true,
+          "name": "2CXO J121031.8+392423"
+        },
+        {
+          "arcsec": 5.6946,
+          "inside": true,
+          "name": "2CXO J121031.9+392418"
+        },
+        {
+          "arcsec": 18.4068,
+          "inside": false,
+          "name": "2CXO J121033.5+392433"
+        }
+      ],
+      "position_stat_arcsec": 2.0576,
+      "source_number": 14
+    }
+  },
+  "radius_arcsec": 11.3,
+  "reported_ratio": 8594.1,
+  "rows_sha256": "fa65f220aac1ecc29741a9b01b2d6dbdb336a751ebcff1b07cce6cd5c2d6f6d3",
+  "xmm_count": 2
+}
