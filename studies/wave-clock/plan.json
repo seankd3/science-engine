@@ -1,0 +1,17 @@
+{
+  "protocol": "science-engine/wave-clock-1",
+  "id": "wave-clock",
+  "question": "Does repeating the latest significant wave height beat averaging the last three for a six-hour prediction at both additional stations, across all UTC starts?",
+  "reference": "monterey-waves",
+  "sources": {
+    "monterey-waves": "807a66353389c5acf74bdeeff2621d07ae46a190cdaa08f62f5306b8f5be63ab",
+    "bodega-waves": "1ee3fb23d074c210fc34e60633f9e8b8f3324a1c2c049baba64282c1b7fb2391",
+    "canaveral-waves": "55b3b8b3b5129d4b768095e4a49f2b025a995e4b3e27181d89f425e691a68909"
+  },
+  "prior": "Monterey 46042 in 2023 at 00:40 UTC was already scored in wave-height. Use it as a control. Test on Bodega Bay 46013 and Canaveral 41009 in 2023. These archives are public. Station availability, format and observation minutes were checked before scoring.",
+  "sampling": "One task per station and start hour 0 through 23. For every UTC date, start at HH:40. Require WVHT at offsets 0,1,2,3,4,5 and 11 hours. Cross midnight normally. Exclude starts running past year end, then incomplete histories, then missing targets. Treat 99.00 m as missing. No interpolation.",
+  "methods": "Use paired windows. Predict offset 11 from offset 5 alone or the arithmetic mean at offsets 3,4,5 rounded to the nearest whole centimetre. Use integer centimetres throughout.",
+  "primary": "Sum absolute errors and divide by all eligible windows within each station. Require strictly lower mean absolute error for persistence at every station other than the reference to answer yes. Any unobserved station leaves the comparison incomplete.",
+  "secondary": "By station and start hour, report coverage, absolute error sums and the four paired outcomes for hits within 25 cm inclusive. Count starts favouring each method and ties. Do not select a best start time.",
+  "limits": "Descriptive comparison on these station-years only. Overlapping windows and weather systems are correlated. Missing observations may be selective. No significance, independent validation, forecast safety or discovery claim."
+}
