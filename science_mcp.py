@@ -36,9 +36,12 @@ def server(workspace):
         offset: int = 0,
         quantity: str | None = None,
         instrument: str | None = None,
+        with_review: bool = False,
     ) -> dict[str, Any]:
-        """List up to ten choices. next = evidence request, review = check a specific claim, repeat = recalculate, work = one local buoy calculation, series = instrument audit. Use quantity or exact instrument name to filter series or measurement requests. For measurement requests check baseline_bytes and decision_limits. Positive extra_hits or extra_misses beyond the request mean that outcome needs other evidence. Zero promises nothing. Costs exclude metadata and outside research. Prefer new work. Check unavailable projects."""
-        return run(workspace.find, kind, skill, offset, quantity, instrument)
+        """List up to ten choices. with_review selects next tests with an unexpired project review plan. Capacity is declared, never reserved. next = evidence request, review = check a specific claim, repeat = recalculate, work = one local buoy calculation, series = instrument audit. Use quantity or exact instrument name to filter series or measurement requests. For measurement requests check baseline_bytes and decision_limits. Positive extra_hits or extra_misses beyond the request mean that outcome needs other evidence. Zero promises nothing. Costs exclude metadata and outside research. Prefer new work. Check unavailable projects."""
+        return run(
+            workspace.find, kind, skill, offset, quantity, instrument, with_review
+        )
 
     @mcp.tool(annotations=read_only)
     def describe_work(choice: str) -> dict[str, Any]:

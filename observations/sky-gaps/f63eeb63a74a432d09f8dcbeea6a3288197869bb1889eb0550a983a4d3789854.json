@@ -1,0 +1,13 @@
+{
+  "context_sha256": "1e71bc3159afbcf82ca32db9a5ccfc94da623f071b9a6c214b974edef438a323",
+  "proposal": {
+    "claim": "Seven of 123 eligible forecasts (AHT0031 to AHT0037) cross a UTC date boundary in under 26 minutes. The shortest spans 865.516 seconds. A forecast on the next UTC date can be much closer than a day.",
+    "handle": "engine-audit",
+    "locator": "AstroOS time and station columns, especially AHT0031 through AHT0037. See audits/sky-gaps/result.json for all durations.",
+    "method": "Sorted each case by UTC, checked one station and unique times, and excluded AHT0002 with two dates. Compared the final prior time to the first time on the final UTC date. All history and target clocks matched the frozen practice packet. The same seven leads fell under 6, 12 and 18 hours.",
+    "question_sha256": "6d303d85c7ff9c1a354b34eb979b00f62d8f0955eae70b34f5b099475ee08bcb",
+    "source": "https://github.com/seankd3/science-engine/blob/685012e459dcced67829bd8111683a924cd9e76e/data/astroos.csv",
+    "uncertainty": "First-party audit of published times. Six short cases share a target time at one station. No inference about independent observing nights or object identity. Independent verification is open."
+  },
+  "relation": null
+}

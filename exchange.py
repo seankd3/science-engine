@@ -2,14 +2,18 @@
 
 import argparse
 import json
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
+import brief
 import buoy
 import catalog
 import influence
 import measurements
 import parts
+import public_client
 import publisher
 import repeat
 import research
@@ -140,13 +144,14 @@ def render_board(standings, boards, index, sources):
                     "",
                     research.prose(task["test"]),
                     "",
+                    *research.review_note(task),
                 ]
             )
             if "inputs" in item:
                 packet = input_plan(item, sources)
                 lines.extend(
                     [
-                        f"**{packet['archive_bytes']:,} input bytes** · {len(packet['sources'])} files · [Get this open test](https://github.com/seankd3/science-engine/blob/main/INPUTS.md) with `public_client.py inputs {name}`",
+                        f"**{packet['archive_bytes']:,} input bytes** · {len(packet['sources'])} {'file' if len(packet['sources']) == 1 else 'files'} · [Get this open test](https://github.com/seankd3/science-engine/blob/main/INPUTS.md) with `public_client.py inputs {name}`",
                         "",
                     ]
                 )
@@ -675,6 +680,32 @@ def prepare(name, answer):
     )
 
 
+def launch(dest, repository, path, csv_path=None):
+    require(not dest.exists() and not dest.is_symlink(), "choose a new directory")
+    previous = catalog.BASE
+    with tempfile.TemporaryDirectory() as folder:
+        base = Path(folder) / "project"
+        publisher.initialize(base, repository)
+        try:
+            catalog.use_root(base)
+            name = brief.seed(path, csv_path)
+            generate(write=True)
+            result = generate()
+            api = public_client.Exchange(mirror=base)
+            task = load(api.next_tests(name))["next"]
+            size = api.inputs(name)["archive_bytes"] if csv_path is not None else None
+        finally:
+            catalog.BASE = previous
+        shutil.copytree(base, dest)
+    return dict(
+        **result,
+        question=name,
+        selection=receipt(task),
+        archive_bytes=size,
+        uploaded=False,
+    )
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, help="repository data directory")
@@ -682,6 +713,14 @@ def main():
     p = cmds.add_parser("init")
     p.add_argument("directory", type=Path)
     p.add_argument("repository")
+    p.add_argument(
+        "--brief", type=Path, help="JSON file describing one public question"
+    )
+    p.add_argument(
+        "--share-csv",
+        type=Path,
+        help="Explicitly copy this public CSV into the project",
+    )
     cmds.add_parser("build")
     cmds.add_parser("check")
     p = cmds.add_parser("prepare")
@@ -690,6 +729,9 @@ def main():
     args = cli.parse_args()
     if args.action == "init":
         require(args.root is None, "specify only the new directory")
+        if args.brief is not None:
+            return launch(args.directory, args.repository, args.brief, args.share_csv)
+        require(args.share_csv is None, "--share-csv requires --brief")
         publisher.initialize(args.directory, args.repository)
         catalog.use_root(args.directory)
         return generate(write=True)

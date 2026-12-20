@@ -25,6 +25,8 @@ python3 -ESB handoff.py prepare repeat xray-field state/return.json > state/shar
 python3 -ESB handoff.py inspect state/share.json
 ```
 
+For a new test, [answer with six fields](START.md#send-back-a-checkable-answer) using `handoff.py respond QUESTION ANSWER.json --kind next --handle ALIAS --selection ORIGINAL_TEST_SHA256`. Check any review dates before sharing.
+
 For an invited review use [handoff.py respond](REVIEW.md#return-evidence) with your original selection. A response must cite the requested proposal and use a different alias. If the invitation expired, inspect the new evidence and use the general research route if still appropriate.
 
 For a [research proposal](RESEARCH.md#use-an-agent), supply the original test fingerprint from `describe_work.selection` or the `next` entry in [discovery](NETWORK.md). For [buoy work](COOPERATE.md), use the checked batch. Examples with placeholders follow.

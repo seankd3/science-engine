@@ -20,9 +20,9 @@
     }
   },
   "datasets": {
-    "bytes": 28908,
+    "bytes": 28926,
     "path": "datasets.json",
-    "sha256": "84ef1b0ae6f4f08f0df588a4ded46e576b3f065c4b54d8f7eec7a97d07fcbdab"
+    "sha256": "816560726efc0c4ef13cea081f941008ab62a473eb36941d077a3d9c23927204"
   },
   "guide": "../../CONTRIBUTING.md",
   "leaderboard": {
@@ -104,6 +104,43 @@
         "bytes": 5037,
         "path": "questions/kodiak-time/uses.json",
         "sha256": "0720e92f378fa6ad212fa15b04cbd062451161a1ba4f31487fb48c9d69ef732d"
+      }
+    },
+    "sky-gaps": {
+      "context_sha256": "1e71bc3159afbcf82ca32db9a5ccfc94da623f071b9a6c214b974edef438a323",
+      "dataset": "astroos",
+      "guide": {
+        "bytes": 3876,
+        "path": "questions/sky-gaps.md",
+        "sha256": "ee383c987c005666b554f0e076ac0ad9673c2fcf47243ae8e5c185dc0704583a"
+      },
+      "inputs": {
+        "inputs": {
+          "astroos": "cdd9edcbed2321c24fc77c5f7ed4544e20341cdace0ed0d338c071262d44f849"
+        },
+        "instructions": "Group by case. Require one station and unique UTC times per case. Sort by time. Exclude cases with fewer than three UTC dates. For each remaining case subtract the last time before the final UTC date from the first time on that date. Give counts, exclusions, min, median, max, and counts and IDs strictly under 6, 12 (primary) and 18 hours. Ignore coordinates. For the cases under 12 hours also count distinct (station, target timestamp) pairs.",
+        "protocol": "science-engine/inputs-1",
+        "test": "a01d9557b98fc54f33fe4dfde3dd118e37d5fd0e07b75cf8e12349f287835672"
+      },
+      "next": {
+        "basis": "2319ccd972b5cc806fb2434094b01d8a6e908eefaa2f2fa5a5178ffeae51c419",
+        "if_no": "Reopen the first-party analysis and identify which time, grouping or exclusion caused the discrepancy before revising any benchmark.",
+        "if_yes": "Retain a warning about short forecasts and publish results by elapsed time in future comparisons. Check for repeated observation times before counting independent examples.",
+        "skill": "time-gaps",
+        "stop": "Stop on invalid or duplicate clocks, mixed stations within a case or disagreement with the frozen packet.",
+        "test": "Rebuild the elapsed times from the CSV without copying the published table. Check the full split against the practice packet. Does any forecast span less than 12 hours? Identify shared target times at the same station and report how many distinct station and target time pairs occur among the short cases. Cite any disagreement by case.",
+        "title": "Independently check the forecast times"
+      },
+      "question": "Does the next-night practice test ever give a forecast lead shorter than twelve hours?",
+      "report": {
+        "bytes": 3211,
+        "path": "questions/sky-gaps.json",
+        "sha256": "2319ccd972b5cc806fb2434094b01d8a6e908eefaa2f2fa5a5178ffeae51c419"
+      },
+      "uses": {
+        "bytes": 1579,
+        "path": "questions/sky-gaps/uses.json",
+        "sha256": "204294cb852a3523f4e2b9e3c3332c57fadad1de65a1a2f9ef841804a317b727"
       }
     },
     "wave-peaks": {

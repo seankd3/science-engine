@@ -223,6 +223,10 @@ def candidates(db, policy, budget, targets=None):
             ):
                 skipped[name] = dict(reason="retired_or_changed", target=row)
                 break
+            window = items[key].get("review_window")
+            if window and not client.accepting(window):
+                skipped[name] = dict(reason="review_window_closed", target=row)
+                break
             if (repo, key) not in checked:
                 checked[repo, key] = resolve(api, key, items[key])
             task, archive = checked[repo, key]

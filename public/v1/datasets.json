@@ -1,7 +1,8 @@
 {
   "astroos": {
     "challenges": [
-      "next-night"
+      "next-night",
+      "sky-gaps"
     ],
     "coverage": null,
     "download": {

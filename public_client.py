@@ -6,6 +6,7 @@ import http.client
 import json
 import re
 import sys
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 LIMIT = 26 * 1024 * 1024
@@ -87,19 +88,65 @@ def canonical(value):
     ).encode()
 
 
+def calendar_day(value):
+    require(
+        type(value) is str and re.fullmatch("[0-9]{4}-[0-9]{2}-[0-9]{2}", value),
+        "expected a UTC date YYYY-MM-DD",
+    )
+    return date.fromisoformat(value)
+
+
+def today():
+    return datetime.now(timezone.utc).date()
+
+
+def check_window(window):
+    require(
+        type(window) is dict
+        and set(window) == {"team", "decision", "capacity", "submit_by", "respond_by"},
+        "invalid review window",
+    )
+    for key in ("team", "decision"):
+        value = window[key]
+        require(
+            type(value) is str
+            and value.isprintable()
+            and 2 <= len(value.strip())
+            and len(value) <= 500,
+            "invalid team or decision",
+        )
+    require(
+        type(window["capacity"]) is int and 1 <= window["capacity"] <= 1000000,
+        "expected a positive response capacity up to one million",
+    )
+    require(
+        calendar_day(window["submit_by"]) <= calendar_day(window["respond_by"]),
+        "response date precedes submission date",
+    )
+    return window
+
+
+def accepting(window):
+    return today() <= calendar_day(window["submit_by"])
+
+
 def check_test(task, basis=None):
     require(
         type(task) is dict
-        and set(task) == {"basis", "title", "test", "if_yes", "if_no", "stop", "skill"},
+        and set(task) - {"review_window"}
+        == {"basis", "title", "test", "if_yes", "if_no", "stop", "skill"},
         "invalid next test",
     )
     require(
         all(
             type(v) is str and v.isprintable() and v.strip() and len(v) <= 500
-            for v in task.values()
+            for k, v in task.items()
+            if k != "review_window"
         ),
         "invalid test text",
     )
+    if "review_window" in task:
+        check_window(task["review_window"])
     require(
         re.fullmatch(SLUG, task["skill"])
         and re.fullmatch("[0-9a-f]{64}", task["basis"])

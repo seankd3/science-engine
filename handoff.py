@@ -198,10 +198,11 @@ def main():
     create.add_argument("record", type=Path)
     create.add_argument("--selection", help="Original test or review request SHA-256")
     respond = subs.add_parser(
-        "respond", help="Prepare linked evidence for an open review"
+        "respond", help="Prepare evidence for an open test or review"
     )
     respond.add_argument("name")
     respond.add_argument("answer", type=Path)
+    respond.add_argument("--kind", choices=("next", "review"), default="review")
     respond.add_argument("--handle", required=True)
     respond.add_argument("--selection", required=True)
     for action in ("inspect", "stage"):
@@ -216,7 +217,7 @@ def main():
         spec = load(api.question(a.name))["context"]
         entry = proposal(spec, a.handle, load(read(a.answer, MAX_ANSWER)))
         sys.stdout.buffer.write(
-            encode(prepare(api, "review", a.name, entry, a.selection))
+            encode(prepare(api, a.kind, a.name, entry, a.selection))
         )
         return
     if a.action == "prepare":

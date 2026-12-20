@@ -11,6 +11,7 @@ import handoff
 import measurements
 import network
 import outcomes
+import public_client
 import repeat
 import research
 import returns
@@ -126,7 +127,15 @@ class Desk:
             unavailable=self.unavailable,
         )
 
-    def find(self, kind=None, skill=None, offset=0, quantity=None, instrument=None):
+    def find(
+        self,
+        kind=None,
+        skill=None,
+        offset=0,
+        quantity=None,
+        instrument=None,
+        with_review=False,
+    ):
         self.discover()
         require(
             kind in (None, "next", "repeat", "work", "series", "review")
@@ -136,6 +145,9 @@ class Desk:
         )
         rows = []
         for choice, (api, k, pin, item, size) in self.choices.items():
+            window = item.get("review_window")
+            if with_review and (not window or not public_client.accepting(window)):
+                continue
             if instrument is not None and item.get("instrument") != instrument:
                 continue
             if quantity is not None and item.get("quantity") != quantity:
@@ -151,6 +163,7 @@ class Desk:
                     skill=item["skill"],
                     title=item["label"],
                     archive_bytes=size,
+                    review_window=window,
                     quantity=item.get("quantity"),
                     instrument=item.get("instrument"),
                     target_count=item.get("target_count"),
@@ -342,6 +355,8 @@ class Desk:
                     skill=item["skill"],
                     local=state,
                 )
+                if "review_window" in item:
+                    task["review_window"] = item["review_window"]
                 if kind == "review":
                     task["proposal"] = item["proposal"]
                 if kind == "work":
@@ -361,6 +376,16 @@ class Desk:
                         needed.append(check["criterion"])
                     for obj in needed:
                         price(downloads, obj["sha256"], obj["bytes"])
+            closed = [
+                t
+                for t in tasks
+                if t["local"] == "new"
+                and "review_window" in t
+                and not public_client.accepting(t["review_window"])
+            ]
+            if closed:
+                skipped[name] = dict(reason="review_window_closed", targets=closed)
+                continue
             blocked = [t for t in tasks if t["local"] in ("returned", "incomplete")]
             if blocked:
                 skipped[name] = dict(reason="inspect_local_work", targets=blocked)
@@ -484,6 +509,11 @@ class Desk:
             "unfinished local job, inspect the workspace before retrying",
         )
         if state == "new":
+            if "review_window" in item:
+                require(
+                    public_client.accepting(item["review_window"]),
+                    "review window closed",
+                )
             require(self.jobs > 0, "job limit reached")
             require(
                 self.uncached(ticket) <= max(0, self.budget.left - 1),

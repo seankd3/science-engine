@@ -182,6 +182,20 @@ def prose(value):
     return re.sub(r"[&<>\\`*_{}\[\]()#+!|@~:$]", lambda m: f"&#{ord(m[0])};", value)
 
 
+def review_note(task):
+    if "review_window" not in task:
+        return []
+    w = task["review_window"]
+    return [
+        f"**Review plan from {prose(w['team'])}** · Up to {w['capacity']} responses. Submit by {w['submit_by']} UTC. Reply planned by {w['respond_by']} UTC.",
+        "",
+        prose(w["decision"]),
+        "",
+        "Check the latest release before starting. Capacity is a project estimate. No reservation is made.",
+        "",
+    ]
+
+
 def render(report, repository=None, priority=None, view=None, profiles=()):
     """A readable view of exactly the same record used by the offline checker."""
     spec = report["context"]
@@ -207,8 +221,11 @@ def render(report, repository=None, priority=None, view=None, profiles=()):
             [
                 "## Next test",
                 "",
-                f"**{prose(priority['title'])}**",
-                "",
+                *(
+                    [f"**{prose(priority['title'])}**", ""]
+                    if priority["title"] != question["title"]
+                    else []
+                ),
                 prose(priority["test"]),
                 "",
                 "**If supported** · " + prose(priority["if_yes"]),
@@ -217,6 +234,7 @@ def render(report, repository=None, priority=None, view=None, profiles=()):
                 "",
                 "**When to stop** · " + prose(priority["stop"]),
                 "",
+                *review_note(priority),
             ]
         )
     lines += [
@@ -226,8 +244,11 @@ def render(report, repository=None, priority=None, view=None, profiles=()):
         "",
         "## How to check a claim",
         "",
-        prose(question["method"]),
-        "",
+        *(
+            [prose(question["method"]), ""]
+            if not priority or priority["test"] != question["method"]
+            else []
+        ),
         prose(question["acceptance"]),
         "",
         prose(question["limits"]),

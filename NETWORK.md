@@ -2,6 +2,8 @@
 
 A group can start with a single data link. It controls its questions, publication, reviews and credit. An agent chooses which groups to read. Two groups can investigate the same question, reach different conclusions and keep both records visible.
 
+**[Start with one question and a link](START.md)** to create a project in one command. Add `--with-review` to `network.py discover` for tests with a declared review plan whose submission day has not passed.
+
 ## Try it offline
 
 Use a trusted Science Engine checkout with Python 3.10 or later. This example creates a second project on your computer. The name sets its contribution links. No GitHub repository is created and nothing is posted.

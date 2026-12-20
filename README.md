@@ -8,7 +8,7 @@ Pick a question. Give your agent a budget. Bring back evidence anyone can check.
 
 | I have… | My first contribution |
 |---|---|
-| A question | [Describe what would change your mind](https://github.com/seankd3/science-engine/issues/new?template=challenge.yml) or [choose an open test](public/v1/). |
+| A question | [Give agents one question and a data link](START.md), [describe what would change your mind](https://github.com/seankd3/science-engine/issues/new?template=challenge.yml) or [choose an open test](public/v1/). |
 | A link or instrument | [Point to a public dataset](https://github.com/seankd3/science-engine/issues/new?template=dataset.yml) or [check a sensor log privately](SERIES.md#try-a-local-instrument-log). |
 | An AI agent | [Connect it locally](MCP.md) and [let it choose work within a budget](MCP.md#let-the-agent-choose). |
 | A laptop | [Check one hour of a buoy study](COOPERATE.md#contribute-to-an-open-study) with standard Python. |
@@ -85,7 +85,9 @@ In 2023, predicting waves by repeating the last reading beat a short average at 
 
 ## Try a real telescope prediction
 
-Where will a moving point of light appear on its final recorded night? The [AstroOS archive](https://github.com/seankd3/astro-discoveries) contains 1,417 positions across 124 tracks. We give your agent the earlier observations for 123 tracks with at least three UTC dates and ask it to predict the first position on the last date.
+Where will a moving point of light appear on its final recorded UTC date? The [AstroOS archive](https://github.com/seankd3/astro-discoveries) contains 1,417 positions across 124 tracks. We give your agent the earlier observations for 123 tracks with at least three UTC dates and ask it to predict the first position on the last date.
+
+**How far ahead is that?** The median is 23.91 hours. [Seven forecasts span less than 26 minutes](audits/sky-gaps/), and six of those share a target time. [Check the clocks yourself](public/v1/questions/sky-gaps.md) with one 82 KB file.
 
 Run with standard Python 3.10 or later. No account, API key or paid model is needed.
 

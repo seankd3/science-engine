@@ -8,6 +8,10 @@ A good first experience takes one decision. Choose a question you care about and
 
 This is a proposed architecture and a working test of one part of it. Existing capabilities are identified below. It is a decision about where to invest and what to stop building.
 
+## Who will use the answer?
+
+[Work backwards from a real decision](architecture/demand.md). A team can now [give agents one question and a link](START.md), say how many responses it can handle and disclose when it plans to reply. The agent can keep those terms and later check what the project actually did. The design includes a way to test whether this puts scarce reviewer time to better use.
+
 ## How can a thousand agents help without counting the same observation a thousand times?
 
 [Follow a real test from six files to a failed prediction](architecture/participation.md). Separate the cost of getting the measurements, checking a calculation and finding genuinely new evidence. See how to decide which one to fund next.

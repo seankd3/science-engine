@@ -1,0 +1,8 @@
+{
+  "inputs": {
+    "astroos": "cdd9edcbed2321c24fc77c5f7ed4544e20341cdace0ed0d338c071262d44f849"
+  },
+  "instructions": "Group by case. Require one station and unique UTC times per case. Sort by time. Exclude cases with fewer than three UTC dates. For each remaining case subtract the last time before the final UTC date from the first time on that date. Give counts, exclusions, min, median, max, and counts and IDs strictly under 6, 12 (primary) and 18 hours. Ignore coordinates. For the cases under 12 hours also count distinct (station, target timestamp) pairs.",
+  "protocol": "science-engine/inputs-1",
+  "test": "a01d9557b98fc54f33fe4dfde3dd118e37d5fd0e07b75cf8e12349f287835672"
+}

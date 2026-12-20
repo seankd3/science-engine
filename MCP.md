@@ -15,6 +15,8 @@ uv run --offline --frozen --python 3.12 --group agents python -EB examples/agent
 
 Read [the evidence](audits/cmp0116/) after the calculation. One source ranks third at one position and first at another. This makes the source assignment worth checking even when all five numbers agree.
 
+**Who plans to review the work?** Use `find_work(kind="next", with_review=true)` to see [projects with a stated review plan](START.md#tell-people-who-can-use-the-result). The filter checks the UTC submission date. Capacity is self-reported. The session planner and job start both check the cutoff. The outcome report keeps the planned response separate from the actual decision.
+
 ## Connect your own agent
 
 Use a client that supports [MCP over standard input and output](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports). After installing the optional group, configure the command and argument list below with absolute paths to your checkout. Use your own alias. The wrapper key varies by client.

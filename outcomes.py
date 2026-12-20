@@ -11,6 +11,7 @@ from pathlib import Path
 import allocate
 import influence
 import network
+import public_client
 import research
 import returns
 import watch
@@ -263,6 +264,11 @@ def trace(data, sources, budget):
                 project=t["project"],
                 ticket=t["ticket"],
                 output=data["attempts"][t["ticket"]]["output"],
+                **(
+                    {"planned_review": public_client.check_window(t["review_window"])}
+                    if "review_window" in t
+                    else {}
+                ),
                 **results[t["ticket"]],
             )
             for t in row["targets"]

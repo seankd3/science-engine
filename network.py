@@ -11,6 +11,7 @@ from public_client import (
     LIMIT,
     SLUG,
     Exchange,
+    accepting,
     canonical,
     check_test,
     decode,
@@ -321,6 +322,11 @@ def inventory(api):
                 digest(canonical(task)),
                 dict(
                     **request_details(item, task, feed),
+                    **(
+                        {"review_window": task["review_window"]}
+                        if "review_window" in task
+                        else {}
+                    ),
                     id=name,
                     label=task["title"],
                     skill=task["skill"],
@@ -431,6 +437,7 @@ def discover(
     skill=None,
     quantity=None,
     instrument=None,
+    with_review=False,
 ):
     check_sources(sources)
     require(1 <= len(sources) + len(mirrors) <= MAX_SOURCES, "choose 1 to 16 sources")
@@ -467,6 +474,10 @@ def discover(
             origin.update(status="unavailable", error=type(exc).__name__)
             continue
         for category, key, item in items:
+            if with_review and (
+                "review_window" not in item or not accepting(item["review_window"])
+            ):
+                continue
             if kind is not None and category != kind:
                 continue
             if skill is not None and item.get("skill") != skill:
@@ -495,6 +506,11 @@ def main():
     p.add_argument("directory", nargs="?", type=Path)
     p.add_argument("--mirror", type=Path, action="append", default=[])
     p.add_argument("--kind", choices=KINDS)
+    p.add_argument(
+        "--with-review",
+        action="store_true",
+        help="Only tests with a stated review window still accepting contributions",
+    )
     p.add_argument("--max-bytes", type=int)
     p.add_argument(
         "--skill",
@@ -516,6 +532,7 @@ def main():
         a.skill,
         a.quantity,
         a.instrument,
+        a.with_review,
     )
 
 

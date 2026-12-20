@@ -53,6 +53,12 @@ Use both EX2306 dive 01 CPHD clips with exactly two CPHD stills in the next 300 
 
 **698,656 input bytes** · 2 files · [Get this open test](https://github.com/seankd3/science-engine/blob/main/INPUTS.md) with `public_client.py inputs kodiak-time`
 
+**[Independently check the forecast times](questions/sky-gaps.md)**
+
+Rebuild the elapsed times from the CSV without copying the published table. Check the full split against the practice packet. Does any forecast span less than 12 hours? Identify shared target times at the same station and report how many distinct station and target time pairs occur among the short cases. Cite any disagreement by case.
+
+**82,452 input bytes** · 1 file · [Get this open test](https://github.com/seankd3/science-engine/blob/main/INPUTS.md) with `public_client.py inputs sky-gaps`
+
 **[Can original readings settle four more misses?](questions/wave-peaks.md)**
 
 If a new archive is available, check the 98 unresolved one-gap dates in audits/wave-peaks/bounds.json against original 2022 WVHT observations at station 46042, UTC minute 40. Can at least four distinct dates be proved misses for the six-hour selection? Report the source, quality flags, exact timestamps, units, and counts searched, usable, conflicting and decisive. Compare each valid reading with its inclusive hit threshold.
@@ -67,6 +73,7 @@ For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare
 
 - [`canary-squid`](questions/canary-squid.md) · Which pre-2000 Canary Islands giant squid encounters can be documented beyond this two-event starting list?
 - [`kodiak-time`](questions/kodiak-time.md) · Can an agent match the ROV frame grabs in an EX2306 Kodiak Slope window to their source seconds in the low-resolution video, using picture content alone, within two seconds of the archive labels?
+- [`sky-gaps`](questions/sky-gaps.md) · Does the next-night practice test ever give a forecast lead shorter than twelve hours?
 - [`wave-peaks`](questions/wave-peaks.md) · Does a six-reading schedule chosen from three 2023 buoy archives still capture the largest hourly significant wave height within 25 cm on at least 90% of complete days per station in a different year?
 - [`xray-audit`](questions/xray-audit.md) · Does a reported brightness change survive a check of source identity, energy band and observation coverage?
 
