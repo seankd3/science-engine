@@ -22,6 +22,34 @@
     },
     "studies": []
   },
+  "bodega-2024": {
+    "challenges": [],
+    "coverage": {
+      "bytes": 473,
+      "path": "coverage/bodega-2024.json",
+      "sha256": "5587864fa63d54370f312e46e069f43cf4ff19068943b1dfb0b315e5aad3079a"
+    },
+    "download": {
+      "bytes": 722793,
+      "path": "../../data/bodega-2024.txt.gz",
+      "sha256": "b909cfa4a501866c3bae9a739a745fe2e024c28fe6e08f4f3f2c1a0dc33d44ce"
+    },
+    "source": {
+      "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46013.",
+      "bytes": 722793,
+      "format": "ndbc-stdmet-gzip-v1",
+      "notes": "Original NOAA gzip. Historical WVHT 99.00 is missing. The wave-2024 study uses all 24 start hours. The separate coverage report describes only 00:40 starts.",
+      "rights": "Public domain US government observations. Derived practice data are unofficial. No endorsement implied.",
+      "sha256": "b909cfa4a501866c3bae9a739a745fe2e024c28fe6e08f4f3f2c1a0dc33d44ce",
+      "title": "Bodega Bay buoy 46013 \u00b7 2024 standard meteorology",
+      "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
+      "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46013h2024.txt.gz"
+    },
+    "studies": [],
+    "work": [
+      "wave-2024"
+    ]
+  },
   "bodega-waves": {
     "challenges": [],
     "coverage": {
@@ -49,6 +77,34 @@
       "wave-clock"
     ]
   },
+  "canaveral-2024": {
+    "challenges": [],
+    "coverage": {
+      "bytes": 1369,
+      "path": "coverage/canaveral-2024.json",
+      "sha256": "fabb9dc0905558b77138123761c8567ca9c7d5fccfb0d5307d979e087720d251"
+    },
+    "download": {
+      "bytes": 780113,
+      "path": "../../data/canaveral-2024.txt.gz",
+      "sha256": "89d5b3b2343fa0e0419f0ff4b493fdb01096df3dc8127e790970fa43afebeaf1"
+    },
+    "source": {
+      "attribution": "NOAA National Weather Service, National Data Buoy Center, station 41009.",
+      "bytes": 780113,
+      "format": "ndbc-stdmet-gzip-v1",
+      "notes": "Original NOAA gzip. Historical WVHT 99.00 is missing. The wave-2024 study uses all 24 start hours. The separate coverage report describes only 00:40 starts.",
+      "rights": "Public domain US government observations. Derived practice data are unofficial. No endorsement implied.",
+      "sha256": "89d5b3b2343fa0e0419f0ff4b493fdb01096df3dc8127e790970fa43afebeaf1",
+      "title": "Canaveral buoy 41009 \u00b7 2024 standard meteorology",
+      "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
+      "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/41009h2024.txt.gz"
+    },
+    "studies": [],
+    "work": [
+      "wave-2024"
+    ]
+  },
   "canaveral-waves": {
     "challenges": [],
     "coverage": {
@@ -74,6 +130,34 @@
     },
     "studies": [
       "wave-clock"
+    ]
+  },
+  "francisco-2024": {
+    "challenges": [],
+    "coverage": {
+      "bytes": 2942,
+      "path": "coverage/francisco-2024.json",
+      "sha256": "fdf0e160f5cfe8487b9a0b188ce2d084866f48ab64ad0608fc6420198c0fba03"
+    },
+    "download": {
+      "bytes": 349937,
+      "path": "../../data/francisco-2024.txt.gz",
+      "sha256": "d6aecacdfafa7211d3aa2a95f3e8cb2ee496eb5087284e3b40946302cdb94e93"
+    },
+    "source": {
+      "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46026.",
+      "bytes": 349937,
+      "format": "ndbc-stdmet-gzip-v1",
+      "notes": "Original NOAA gzip. Historical WVHT 99.00 is missing. The wave-2024 study uses all 24 start hours. The separate coverage report describes only 00:40 starts.",
+      "rights": "Public domain US government observations. Derived practice data are unofficial. No endorsement implied.",
+      "sha256": "d6aecacdfafa7211d3aa2a95f3e8cb2ee496eb5087284e3b40946302cdb94e93",
+      "title": "San Francisco buoy 46026 \u00b7 2024 standard meteorology",
+      "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
+      "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46026h2024.txt.gz"
+    },
+    "studies": [],
+    "work": [
+      "wave-2024"
     ]
   },
   "monterey-waves": {

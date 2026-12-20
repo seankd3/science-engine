@@ -108,6 +108,17 @@
             "units": "UTC, right ascension and declination in degrees",
             "url": "https://github.com/seankd3/astro-discoveries/tree/da002a64f4a1500fb0938cb5a4ded500db21e4db/mpc/ades_xml"
         },
+        "bodega-2024": {
+            "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46013.",
+            "bytes": 722793,
+            "format": "ndbc-stdmet-gzip-v1",
+            "notes": "Original NOAA gzip. Historical WVHT 99.00 is missing. The wave-2024 study uses all 24 start hours. The separate coverage report describes only 00:40 starts.",
+            "rights": "Public domain US government observations. Derived practice data are unofficial. No endorsement implied.",
+            "sha256": "b909cfa4a501866c3bae9a739a745fe2e024c28fe6e08f4f3f2c1a0dc33d44ce",
+            "title": "Bodega Bay buoy 46013 \u00b7 2024 standard meteorology",
+            "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
+            "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46013h2024.txt.gz"
+        },
         "bodega-waves": {
             "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46013.",
             "bytes": 707171,
@@ -119,6 +130,17 @@
             "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
             "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46013h2023.txt.gz"
         },
+        "canaveral-2024": {
+            "attribution": "NOAA National Weather Service, National Data Buoy Center, station 41009.",
+            "bytes": 780113,
+            "format": "ndbc-stdmet-gzip-v1",
+            "notes": "Original NOAA gzip. Historical WVHT 99.00 is missing. The wave-2024 study uses all 24 start hours. The separate coverage report describes only 00:40 starts.",
+            "rights": "Public domain US government observations. Derived practice data are unofficial. No endorsement implied.",
+            "sha256": "89d5b3b2343fa0e0419f0ff4b493fdb01096df3dc8127e790970fa43afebeaf1",
+            "title": "Canaveral buoy 41009 \u00b7 2024 standard meteorology",
+            "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
+            "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/41009h2024.txt.gz"
+        },
         "canaveral-waves": {
             "attribution": "NOAA National Weather Service, National Data Buoy Center, station 41009.",
             "bytes": 710800,
@@ -129,6 +151,17 @@
             "title": "Canaveral buoy 41009 \u00b7 2023 standard meteorology",
             "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
             "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/41009h2023.txt.gz"
+        },
+        "francisco-2024": {
+            "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46026.",
+            "bytes": 349937,
+            "format": "ndbc-stdmet-gzip-v1",
+            "notes": "Original NOAA gzip. Historical WVHT 99.00 is missing. The wave-2024 study uses all 24 start hours. The separate coverage report describes only 00:40 starts.",
+            "rights": "Public domain US government observations. Derived practice data are unofficial. No endorsement implied.",
+            "sha256": "d6aecacdfafa7211d3aa2a95f3e8cb2ee496eb5087284e3b40946302cdb94e93",
+            "title": "San Francisco buoy 46026 \u00b7 2024 standard meteorology",
+            "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
+            "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46026h2024.txt.gz"
         },
         "monterey-waves": {
             "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46042.",

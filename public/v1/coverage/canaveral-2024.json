@@ -1,0 +1,59 @@
+{
+  "dataset": "canaveral-2024",
+  "days": 366,
+  "excluded": {
+    "2024-03-12": {
+      "00:40": "missing WVHT",
+      "01:40": "missing WVHT",
+      "02:40": "missing WVHT",
+      "03:40": "missing WVHT",
+      "04:40": "missing WVHT",
+      "05:40": "missing WVHT",
+      "11:40": "missing WVHT"
+    },
+    "2024-03-28": {
+      "11:40": "missing WVHT"
+    },
+    "2024-05-01": {
+      "11:40": "missing WVHT"
+    },
+    "2024-06-07": {
+      "01:40": "no row",
+      "02:40": "missing WVHT"
+    },
+    "2024-08-18": {
+      "02:40": "missing WVHT"
+    },
+    "2024-10-25": {
+      "11:40": "missing WVHT"
+    },
+    "2024-11-15": {
+      "00:40": "no row",
+      "01:40": "missing WVHT",
+      "02:40": "missing WVHT",
+      "03:40": "missing WVHT",
+      "04:40": "missing WVHT",
+      "05:40": "missing WVHT",
+      "11:40": "missing WVHT"
+    },
+    "2024-11-16": {
+      "00:40": "missing WVHT",
+      "01:40": "missing WVHT",
+      "02:40": "missing WVHT",
+      "03:40": "missing WVHT",
+      "04:40": "missing WVHT",
+      "05:40": "missing WVHT"
+    },
+    "2024-11-17": {
+      "00:40": "missing WVHT",
+      "01:40": "missing WVHT",
+      "02:40": "missing WVHT"
+    }
+  },
+  "included": 357,
+  "missing_wvht": 35235,
+  "rows": 52692,
+  "sha256": "89d5b3b2343fa0e0419f0ff4b493fdb01096df3dc8127e790970fa43afebeaf1",
+  "station": "41009",
+  "year": 2024
+}

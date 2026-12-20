@@ -1,0 +1,11 @@
+{
+  "title": "San Francisco buoy 46026 · 2024 standard meteorology",
+  "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46026h2024.txt.gz",
+  "format": "ndbc-stdmet-gzip-v1",
+  "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
+  "rights": "Public domain US government observations. Derived practice data are unofficial. No endorsement implied.",
+  "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46026.",
+  "notes": "Original NOAA gzip. Historical WVHT 99.00 is missing. The wave-2024 study uses all 24 start hours. The separate coverage report describes only 00:40 starts.",
+  "sha256": "d6aecacdfafa7211d3aa2a95f3e8cb2ee496eb5087284e3b40946302cdb94e93",
+  "bytes": 349937
+}

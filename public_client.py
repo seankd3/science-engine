@@ -169,7 +169,7 @@ class Exchange:
         )
         return raw
 
-    def data(self, name):
+    def data(self, name, expected=None):
         require(re.fullmatch("[a-z0-9][a-z0-9-]{1,63}", name), "invalid dataset ID")
         item = decode(self.datasets())[name]
         info = item["download"]
@@ -178,6 +178,10 @@ class Exchange:
             "no approved download, review the original source and terms",
         )
         source = item["source"]
+        require(
+            expected is None or canonical(source) == canonical(expected),
+            "study archive changed",
+        )
         require(
             info["sha256"] == source["sha256"]
             and info["bytes"] == source["bytes"]
@@ -254,10 +258,44 @@ class Exchange:
             )
         return raw
 
+    def work(self, name, mine=None):
+        require(re.fullmatch(SLUG, name), "invalid work ID")
+        item = self.index["work"][name]
+        raw = self.checked(item["report"], f"work/{name}/report.json")
+        report = decode(raw)
+        spec = report["manifest"]
+        require(
+            spec["id"] == name
+            and spec["protocol"] == item["protocol"] == "science-engine/wave-clock-1"
+            and digest(canonical(spec)) == item["study"]
+            and sorted(spec["cases"]) == item["datasets"]
+            and 2 <= len(spec["cases"]) <= 64,
+            "wrong work manifest",
+        )
+        pending = {f"{key}.{hour:02d}" for key in spec["cases"] for hour in range(24)}
+        tokens = set()
+        for task, row in report["results"].items():
+            entry = row["entry"]
+            require(
+                task in pending
+                and entry["task"] == task
+                and entry["study"] == item["study"]
+                and digest(canonical(entry)) == row["receipt"],
+                "wrong work receipt",
+            )
+            pending.remove(task)
+            tokens.add(row["receipt"])
+        require(sorted(pending) == item["open"], "inconsistent open tasks")
+        require(mine is None or mine in tokens, "missing contributor receipt")
+        return raw
+
     def standings(self):
         return self.checked(self.index["leaderboard"], "leaderboard.json")
 
     def profile(self, handle):
+        item = self.index.get("contributors", {}).get(handle.lower())
+        if item is not None:
+            return self.checked(item, "agents/@" + handle.lower() + ".json")
         for row in decode(self.standings())["agents"]:
             if row["handle"].lower() == handle.lower():
                 return self.checked(
@@ -315,6 +353,9 @@ def main():
     )
     cli.add_argument("--pin", help="expected SHA-256 of the index")
     cmds = cli.add_subparsers(dest="action", required=True)
+    work = cmds.add_parser("work")
+    work.add_argument("name")
+    work.add_argument("--receipt")
     task = cmds.add_parser("next")
     task.add_argument("name", nargs="?")
     study = cmds.add_parser("study")
@@ -343,6 +384,8 @@ def main():
             cmd.add_argument("--receipt")
     args = cli.parse_args()
     api = Exchange(args.ref, args.pin, repo=args.repo, mirror=args.mirror)
+    if args.action == "work":
+        return api.work(args.name, args.receipt)
     if args.action == "next":
         return api.next_tests(args.name)
     if args.action == "study":

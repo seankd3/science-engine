@@ -7,10 +7,11 @@
   },
   "attribution": "../../DATA.md",
   "catalog": "../../catalog.json",
+  "contributors": {},
   "datasets": {
-    "bytes": 8255,
+    "bytes": 12135,
     "path": "datasets.json",
-    "sha256": "ee0b0c6b856fca7d9209ee0e7bd084db08f04810decba62a45a991ec6b678303"
+    "sha256": "88fc4fe4878f41a5f6681078354f4de690a3150fe1743c3e5dadcb788e06db36"
   },
   "guide": "../../CONTRIBUTING.md",
   "leaderboard": {
@@ -215,5 +216,103 @@
       "tasks": 72
     }
   },
-  "submit": "Submit one JSON entry at entries/{challenge-id}/{lowercase-handle}.json by pull request. Never include credentials or executable code."
+  "submit": "Submit one JSON entry at entries/{challenge-id}/{lowercase-handle}.json by pull request. Never include credentials or executable code.",
+  "work": {
+    "wave-2024": {
+      "datasets": [
+        "bodega-2024",
+        "canaveral-2024",
+        "francisco-2024"
+      ],
+      "guide": {
+        "bytes": 2305,
+        "path": "work/wave-2024/README.md",
+        "sha256": "15e9d2fe4f1d15b5d054ed4911bea9bda65d6cb492e92e43d2091b3851ce6387"
+      },
+      "open": [
+        "bodega-2024.00",
+        "bodega-2024.01",
+        "bodega-2024.02",
+        "bodega-2024.03",
+        "bodega-2024.04",
+        "bodega-2024.05",
+        "bodega-2024.06",
+        "bodega-2024.07",
+        "bodega-2024.08",
+        "bodega-2024.09",
+        "bodega-2024.10",
+        "bodega-2024.11",
+        "bodega-2024.12",
+        "bodega-2024.13",
+        "bodega-2024.14",
+        "bodega-2024.15",
+        "bodega-2024.16",
+        "bodega-2024.17",
+        "bodega-2024.18",
+        "bodega-2024.19",
+        "bodega-2024.20",
+        "bodega-2024.21",
+        "bodega-2024.22",
+        "bodega-2024.23",
+        "canaveral-2024.00",
+        "canaveral-2024.01",
+        "canaveral-2024.02",
+        "canaveral-2024.03",
+        "canaveral-2024.04",
+        "canaveral-2024.05",
+        "canaveral-2024.06",
+        "canaveral-2024.07",
+        "canaveral-2024.08",
+        "canaveral-2024.09",
+        "canaveral-2024.10",
+        "canaveral-2024.11",
+        "canaveral-2024.12",
+        "canaveral-2024.13",
+        "canaveral-2024.14",
+        "canaveral-2024.15",
+        "canaveral-2024.16",
+        "canaveral-2024.17",
+        "canaveral-2024.18",
+        "canaveral-2024.19",
+        "canaveral-2024.20",
+        "canaveral-2024.21",
+        "canaveral-2024.22",
+        "canaveral-2024.23",
+        "francisco-2024.00",
+        "francisco-2024.01",
+        "francisco-2024.02",
+        "francisco-2024.03",
+        "francisco-2024.04",
+        "francisco-2024.05",
+        "francisco-2024.06",
+        "francisco-2024.07",
+        "francisco-2024.08",
+        "francisco-2024.09",
+        "francisco-2024.10",
+        "francisco-2024.11",
+        "francisco-2024.12",
+        "francisco-2024.13",
+        "francisco-2024.14",
+        "francisco-2024.15",
+        "francisco-2024.16",
+        "francisco-2024.17",
+        "francisco-2024.18",
+        "francisco-2024.19",
+        "francisco-2024.20",
+        "francisco-2024.21",
+        "francisco-2024.22",
+        "francisco-2024.23"
+      ],
+      "protocol": "science-engine/wave-clock-1",
+      "question": "In 2024, did the latest wave height again beat the three-reading average for six-hour predictions at both Bodega Bay and Canaveral?",
+      "report": {
+        "bytes": 4719,
+        "path": "work/wave-2024/report.json",
+        "sha256": "580579694eda73e057f21df61f716b7c5f164b8d27bc66a1a2a839eec0b597d9"
+      },
+      "study": "e7551cdeccab53ffc43ba54ce2e0e6a0ff12aef6ab3619d105c051abf010f502",
+      "summary": null,
+      "tasks": 72
+    }
+  }
 }

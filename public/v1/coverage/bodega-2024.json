@@ -1,0 +1,24 @@
+{
+  "dataset": "bodega-2024",
+  "days": 366,
+  "excluded": {
+    "2024-03-19": {
+      "00:40": "missing WVHT"
+    },
+    "2024-08-30": {
+      "02:40": "missing WVHT"
+    },
+    "2024-09-21": {
+      "03:40": "missing WVHT"
+    },
+    "2024-10-19": {
+      "03:40": "missing WVHT"
+    }
+  },
+  "included": 362,
+  "missing_wvht": 35173,
+  "rows": 52700,
+  "sha256": "b909cfa4a501866c3bae9a739a745fe2e024c28fe6e08f4f3f2c1a0dc33d44ce",
+  "station": "46013",
+  "year": 2024
+}

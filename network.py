@@ -22,7 +22,7 @@ from public_client import (
 PROTOCOL = "science-engine/directory-1"
 MAX_SOURCES = 16
 MAX_FEED = 2 * 1024 * 1024
-KINDS = ("next", "round", "question", "study", "dataset")
+KINDS = ("work", "next", "round", "question", "study", "dataset")
 ERRORS = (
     ValueError,
     KeyError,
@@ -186,6 +186,41 @@ def inventory(api):
                 report=doc["sha256"],
             ),
         )
+    for name, item in api.index.get("work", {}).items():
+        identifier(name)
+        study = fingerprint(item["study"])
+        report = item["report"]
+        count = size(report, f"work/{name}/report.json")
+        ids = item["datasets"]
+        require(
+            type(ids) is list and 2 <= len(ids) <= 64 and len(set(ids)) == len(ids),
+            "invalid work inputs",
+        )
+        require(all(downloads[key] is not None for key in ids), "missing work archive")
+        remaining = item["open"]
+        require(
+            type(remaining) is list
+            and remaining == sorted(set(remaining))
+            and set(remaining)
+            <= {f"{key}.{hour:02d}" for key in ids for hour in range(24)},
+            "invalid open work",
+        )
+        for key in ids:
+            available = sum(task.startswith(key + ".") for task in remaining)
+            if available:
+                yield (
+                    "work",
+                    digest(canonical([study, key])),
+                    dict(
+                        id=name,
+                        study=study,
+                        label=item["question"],
+                        dataset=key,
+                        open=available,
+                        report=report["sha256"],
+                        input_bytes=count + downloads[key],
+                    ),
+                )
     for name, item in api.index.get("studies", {}).items():
         identifier(name)
         doc = item["manifest"]

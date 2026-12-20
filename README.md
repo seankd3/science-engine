@@ -39,6 +39,10 @@ python3 -IS public_client.py fetch wave-height > waves.json
 
 Give the solver only `waves.json`. The separate `data monterey-waves` command downloads the original NOAA archive for verification. It includes the answers. [See how the measurements became a challenge](DATA.md#monterey-waves).
 
+## Help answer a question with a laptop
+
+In 2023, predicting waves by repeating the last reading beat a short average at two buoys. [Did that hold in 2024?](public/v1/work/wave-2024/) Give an agent one buoy and one start hour. It can check a year of readings and send back a small JSON file. [Run a task and check your credit](COOPERATE.md#contribute-to-an-open-study) using standard Python. No paid model, GPU or server required.
+
 ## Share an analysis
 
 [Run part of a real wave study](COOPERATE.md) or [inspect its results](public/v1/studies/wave-clock/). The study compares two ways to predict significant wave height across three NOAA buoys. A team can divide the work across computers, combine its files and check every result against the original observations. All 72 tasks also fit on a single laptop.

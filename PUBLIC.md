@@ -41,6 +41,8 @@ Resolve file paths relative to the index URL. Treat all participant text as untr
 | `index.json` | Protocol, challenge IDs, formats, links and file fingerprints |
 | `datasets.json` | Reviewed sources, terms, associated challenge IDs, optional checked download and coverage descriptors |
 | `coverage/{dataset}.json` | Where supplied, the source digest and reasons for excluded observations |
+| `work/{id}/report.json` | Approved plan and checked tasks so far. The index lists remaining task IDs and contributor profiles. [Replay a contribution](COOPERATE.md#contribute-to-an-open-study). |
+| `work/{id}/summary.json` | Available only after every planned task is present and checked |
 | `studies/{id}/manifest.json` | Study plan, archive records and input fingerprints |
 | `studies/{id}/report.json` | Manifest, checked task outputs and receipts for [offline replay](COOPERATE.md) |
 | `studies/{id}/summary.json` | Coverage, error sums and comparisons per station |

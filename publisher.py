@@ -38,7 +38,7 @@ def initialize(dest, repository):
         (dest / path).write_bytes(read(ENGINE / path, MAX_ANSWER))
     (dest / "LICENSE").write_bytes(read(ENGINE / "LICENSE", MAX_ANSWER))
     (dest / "publisher.json").write_bytes(encode(dict(repository=repo)))
-    for group in ("rounds", "datasets", "studies"):
+    for group in ("rounds", "datasets", "studies", "work"):
         (dest / f"public_{group}.json").write_bytes(encode({}))
     (dest / ".gitignore").write_text("state/\n*.key\n*.db*\n.env*\n", encoding="utf-8")
     (dest / ".gitattributes").write_bytes(read(ENGINE / ".gitattributes", MAX_ANSWER))

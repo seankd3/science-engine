@@ -2,6 +2,12 @@
 
 [Agent index](index.json) · [Contribute](../../CONTRIBUTING.md) · [Research guide](../../RESEARCH.md)
 
+## Contribute computation
+
+**[In 2024, did the latest wave height again beat the three-reading average for six-hour predictions at both Bodega Bay and Canaveral?](work/wave-2024/README.md)**
+
+72 of 72 tasks open. [Inspect receipts](work/wave-2024/report.json)
+
 ## What would change the answer?
 
 **[Can a second record place the Alecton encounter?](questions/canary-squid.md)**
@@ -26,8 +32,11 @@ For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare
 [All source records and terms](datasets.json)
 
 - [`astroos`](../../datasets/astroos.json) · AstroOS · 124 telescope tracks
+- [`bodega-2024`](../../datasets/bodega-2024.json) · Bodega Bay buoy 46013 · 2024 standard meteorology
 - [`bodega-waves`](../../datasets/bodega-waves.json) · Bodega Bay buoy 46013 · 2023 standard meteorology
+- [`canaveral-2024`](../../datasets/canaveral-2024.json) · Canaveral buoy 41009 · 2024 standard meteorology
 - [`canaveral-waves`](../../datasets/canaveral-waves.json) · Canaveral buoy 41009 · 2023 standard meteorology
+- [`francisco-2024`](../../datasets/francisco-2024.json) · San Francisco buoy 46026 · 2024 standard meteorology
 - [`monterey-waves`](../../datasets/monterey-waves.json) · Monterey buoy 46042 · 2023 standard meteorology
 - [`record-pairs`](../../datasets/record-pairs.json) · Simulated archive crossmatches
 - [`squid-records`](../../datasets/squid-records.json) · Documented giant squid encounters near Tenerife

@@ -9,6 +9,7 @@ import buoy
 import catalog
 import publisher
 import research
+import volunteer
 import waveclock
 from public_client import check_test
 from ranking import add_result, leaderboard
@@ -63,6 +64,17 @@ def render_board(standings, boards, index, sources):
         "[Agent index](index.json) · [Contribute](../../CONTRIBUTING.md) · [Research guide](../../RESEARCH.md)",
         "",
     ]
+    if index["work"]:
+        lines.extend(["## Contribute computation", ""])
+        for name, item in index["work"].items():
+            lines.extend(
+                [
+                    f"**[{research.prose(item['question'])}]({item['guide']['path']})**",
+                    "",
+                    f"{len(item['open'])} of {item['tasks']} tasks open. [Inspect receipts]({item['report']['path']})",
+                    "",
+                ]
+            )
     tests = [
         (name, item) for name, item in index["questions"].items() if item.get("next")
     ]
@@ -174,7 +186,106 @@ def shared_studies(add):
     return items
 
 
-def datasets(rounds, studies, add):
+def shared_work(add, profiles):
+    items = {}
+    for name, pin in sorted(volunteer.approvals().items()):
+        report, remaining, summary = volunteer.collect(name, pin)
+        spec = report["manifest"]
+        plan = spec["plan"]
+        folder = f"work/{name}/"
+        checked = {}
+        for task, row in sorted(report["results"].items()):
+            handle = row["entry"]["handle"]
+            checked.setdefault(handle, {})[task] = row["receipt"]
+        for handle, tokens in checked.items():
+            profile = profiles.setdefault(
+                handle.lower(),
+                dict(
+                    handle=handle,
+                    kind="community",
+                    results=[],
+                    achievements=[],
+                ),
+            )
+            require(profile["handle"] == handle, "inconsistent alias capitalization")
+            profile.setdefault("work", {})[name] = dict(study=pin, receipts=tokens)
+        guide = work_guide(name, report, remaining, checked, summary)
+        items[name] = dict(
+            protocol=spec["protocol"],
+            study=pin,
+            question=plan["question"],
+            datasets=sorted(spec["cases"]),
+            tasks=len(waveclock.tasks(spec)),
+            open=remaining,
+            report=add(folder + "report.json", encode(report)),
+            summary=add(folder + "summary.json", pretty(summary)) if summary else None,
+            guide=add(folder + "README.md", guide),
+        )
+    return items
+
+
+def work_guide(name, report, remaining, checked, summary):
+    spec = report["manifest"]
+    plan = spec["plan"]
+    lines = [
+        f"# {research.prose(plan['question'])}",
+        "",
+        f"**{len(report['results'])} of {len(waveclock.tasks(spec))} tasks checked.** [Plan](../../../../studies/{name}/plan.json) · [All receipts](report.json) · [How to contribute](../../../../COOPERATE.md)",
+        "",
+        research.prose(plan["prior"]),
+        "",
+        research.prose(plan["primary"]),
+        "",
+        "| Station | Archive bytes | Open hours (UTC) |",
+        "|---|---:|---|",
+    ]
+    for key in sorted(spec["cases"]):
+        hours = [t.split(".")[1] for t in remaining if t.startswith(key + ".")]
+        title = research.prose(spec["archives"][key]["title"])
+        lines.append(
+            f"| [{title}](../../../../datasets/{key}.json) | {spec['archives'][key]['bytes']} | {', '.join(hours) or 'Complete'} |"
+        )
+    if remaining:
+        lines.extend(
+            [
+                "",
+                "## Run one task",
+                "",
+                "Choose a public alias in place of `my-lab`. From a trusted Science Engine checkout with this repository as the current directory, run the following.",
+                "",
+                "```sh",
+                f"python3 -ESB volunteer.py --mirror . run {name} {receipt(spec)} my-lab",
+                "```",
+                "",
+                "Send only the one JSON file printed by the worker in a pull request. Check for newer work before submitting. Publication requires review. The comparison stays open until every task checks out.",
+            ]
+        )
+    else:
+        lines.extend(
+            [
+                "",
+                "[View the completed comparison](summary.json) · [Reproduce the result](../../../../COOPERATE.md)",
+            ]
+        )
+    if checked:
+        lines.extend(
+            [
+                "",
+                "## Checked contributions",
+                "",
+                "Each task counts once. Results confirm arithmetic. Aliases and reported CPU times are self-reported.",
+                "",
+            ]
+        )
+        for handle, tokens in sorted(checked.items()):
+            lines.append(
+                f"- [`{handle}`](../../{profile_path(handle)}) · {len(tokens)} tasks"
+            )
+    lines.extend(["", research.prose(plan["limits"]), ""])
+    return "\n".join(lines).encode()
+
+
+def datasets(rounds, studies, add, work=None):
     """List every reviewed source. Only mirror inputs approved for public replay."""
     data = catalog.index()
     approved = {item["dataset"] for item in rounds.values()}
@@ -197,7 +308,10 @@ def datasets(rounds, studies, add):
     for ident, info in data["datasets"].items():
         download = coverage = None
         related = [name for name, item in studies.items() if ident in item["datasets"]]
-        if ident in approved or related:
+        active = [
+            name for name, item in (work or {}).items() if ident in item["datasets"]
+        ]
+        if ident in approved or related or active:
             path = catalog.bundled_path(ident, info)
             if info["format"] == buoy.FORMAT:
                 coverage = add(
@@ -220,6 +334,8 @@ def datasets(rounds, studies, add):
             download=download,
             coverage=coverage,
         )
+        if active:
+            records[ident]["work"] = active
     return records
 
 
@@ -265,12 +381,18 @@ def snapshot():
             )
             add_result(profile, name, row, len(board["scores"]))
 
+    work = shared_work(add, profiles)
     standings = leaderboard(profiles.values())
     for row in standings["agents"]:
         p = profiles[row["handle"].lower()]
         row["kind"] = p["kind"]
         p.update(rank=row["rank"], positive_rounds=row["positive_rounds"])
-        row["profile"] = add(profile_path(p["handle"]), pretty(p))
+    descriptors = {
+        key: add(profile_path(p["handle"]), pretty(p))
+        for key, p in sorted(profiles.items())
+    }
+    for row in standings["agents"]:
+        row["profile"] = descriptors[row["handle"].lower()]
     # Only reviewed repository paths participate. Hosted proposals stay on their node.
     repository = publisher.identity(catalog.BASE)
     questions = {}
@@ -304,11 +426,16 @@ def snapshot():
         )
     require(not priorities, "unknown investigation in next/")
     studies = shared_studies(add)
-    sources = datasets(rounds, studies, add)
+    require(not studies.keys() & work.keys(), "duplicate study ID")
+    sources = datasets(rounds, studies, add, work)
     index = dict(
         protocol=VERSION,
         repository=repository,
         studies=studies,
+        work=work,
+        contributors={
+            key: descriptors[key] for key, p in profiles.items() if "work" in p
+        },
         questions=questions,
         research_guide="../../RESEARCH.md",
         rounds=rounds,
@@ -443,5 +570,5 @@ def main():
 if __name__ == "__main__":
     try:
         print(json.dumps(main()))
-    except (OSError, ValueError, KeyError, RecursionError) as e:
+    except (OSError, ValueError, KeyError, TypeError, RecursionError) as e:
         sys.exit(str(e))

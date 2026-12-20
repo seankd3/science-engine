@@ -1,0 +1,17 @@
+{
+  "protocol": "science-engine/wave-clock-1",
+  "id": "wave-2024",
+  "question": "In 2024, did the latest wave height again beat the three-reading average for six-hour predictions at both Bodega Bay and Canaveral?",
+  "reference": "francisco-2024",
+  "sources": {
+    "bodega-2024": "b909cfa4a501866c3bae9a739a745fe2e024c28fe6e08f4f3f2c1a0dc33d44ce",
+    "canaveral-2024": "89d5b3b2343fa0e0419f0ff4b493fdb01096df3dc8127e790970fa43afebeaf1",
+    "francisco-2024": "d6aecacdfafa7211d3aa2a95f3e8cb2ee496eb5087284e3b40946302cdb94e93"
+  },
+  "prior": "Both comparison stations favored the latest reading in wave-clock in 2023. Repeat with their public 2024 archives and all UTC starts. The planned Monterey 46042 archive URL for 2024 returned HTTP 404. Use San Francisco 46026 as a descriptive reference only. Checked file format and availability at minute 40 before scoring. The observations are public and unblinded.",
+  "sampling": "One task per station and start hour 0 through 23. For every UTC date, start at HH:40. Require WVHT at offsets 0,1,2,3,4,5 and 11 hours. Cross midnight normally. Exclude starts running past year end, then incomplete histories, then missing targets. Treat 99.00 m as missing. No interpolation.",
+  "methods": "Use paired windows. Predict offset 11 from offset 5 alone or the arithmetic mean at offsets 3,4,5 rounded to the nearest whole centimetre. Use integer centimetres throughout.",
+  "primary": "Sum absolute errors and divide by all eligible windows within each station. Require strictly lower mean absolute error for persistence at every station other than the reference to answer yes. Any unobserved station leaves the comparison incomplete.",
+  "secondary": "By station and start hour, report coverage, absolute error sums and the four paired outcomes for hits within 25 cm inclusive. Count starts favouring each method and ties. Do not select a best start time.",
+  "limits": "Descriptive comparison on these station-years only. Overlapping windows and weather systems are correlated. Missing observations may be selective. No significance, independent validation, forecast safety or discovery claim."
+}

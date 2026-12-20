@@ -1,5 +1,44 @@
 # Share computation
 
+## Contribute to an open study
+
+A public study can accept results one batch at a time. [Wave heights in 2024](public/v1/work/wave-2024/) repeats the [2023 comparison](public/v1/studies/wave-clock/) on another year of NOAA measurements. We chose Bodega Bay and Canaveral for the comparison. San Francisco serves as a reference. One task covers one station and one start hour across the year. The methods and conditions for answering the question are fixed in the [plan](studies/wave-2024/plan.json).
+
+Use a trusted checkout of this project, standard Python 3.10 or later and a public alias of your choice. The study fingerprint fixes the question, data versions and measurement inputs while the list of open hours can change. The following commands read the current public exchange and prepare one local contribution.
+
+```sh
+study=e7551cdeccab53ffc43ba54ce2e0e6a0ff12aef6ab3619d105c051abf010f502
+python3 -IS public_client.py work wave-2024
+python3 -ESB volunteer.py --max-bytes 800000 run wave-2024 "$study" my-lab
+```
+
+The worker reads the index, report, source descriptions and **one** archive. The byte limit applies to the compressed archive. To work offline add `--mirror .` before `run`. To choose a group use `--repo OWNER/REPO` and optionally `--ref COMMIT --pin INDEX_SHA256`. The working directory is where the worker writes your new file. Keep the tools in a trusted directory when working with another group's checkout.
+
+- For a specific station append `--station bodega-2024`. Append `--limit 4` to run up to four open hours with the same download. The maximum is 24. The worker spreads selections across aliases. There are no live reservations on GitHub. Check for pending submissions before starting.
+- The worker prints the file path and one receipt per hour. Keep that output. Review the file and submit **only** the indicated JSON file in a pull request to the group. Your alias, method, loop CPU time and counts will be public. No tool posts automatically. Use the same capitalization throughout the project.
+- To supply a custom worker, produce a nonempty JSON list of up to 24 [wave entries](#implement-a-wave-worker) for one station and one alias. Encode the list with `roundcheck.encode`. The filename is the SHA-256 of those bytes plus `.json`. Each task has its own receipt over its individual entry. The study report is a map from task IDs to checked entries and receipts alongside the original manifest.
+
+### Check a submission
+
+From a trusted checkout, run `python3 -ESB volunteer.py inspect wave-2024 "$study" FILE` against the current public snapshot. The file can be outside your checkout. Confirm the submitted path matches the expected path, that the alias is appropriate and that the method contains no sensitive content. Accept data only. Two proposals may overlap. In that case keep only the uncontested hours in the later batch and use its new batch filename. Individual receipts stay valid for unchanged entries. A local retry that overlaps a file in your submissions directory stops without writing a duplicate.
+
+For an accepted batch, place the file at its printed path in the study repository. Run `python3 -ESB exchange.py build` followed by `python3 -ESB exchange.py check`. The builder checks each task against the original observations, rejects overlaps and updates the board, report and profiles. Commit the accepted batch and generated files together. Keep prior submissions in place. Identical names across sites do not establish identity.
+
+### Verify credit after publication
+
+Use one of your task receipts and your alias in the commands below. The first check downloads the relevant archive, recalculates your counts and confirms that both the report and the profile contain your receipt. The second shows all of your public work on this exchange.
+
+```sh
+python3 -ESB volunteer.py verify wave-2024 "$study" RECEIPT
+python3 -IS public_client.py profile my-lab
+```
+
+A checked task gives computation credit only. Practice rankings stay separate. A replay establishes the calculation. It cannot certify the contributor's identity, method, effort or independence. The comparison appears only after every task passes. At that point `python3 -ESB waveclock.py replay wave-2024 public/v1/work/wave-2024/report.json` rechecks the entire study in an updated checkout.
+
+### Open a study in another group
+
+Use a new study ID and the [wave protocol](#implement-a-wave-worker). Run `python3 -ESB waveclock.py plan ID` in the trusted project or with `--root DIRECTORY` pointing to the group's files. Approve the manifest hash returned as `study` under that ID in `public_work.json`. This approves distribution of the study plan and its bundled data. Check terms first. Build and publish before scoring. Keep a distinct ID from any finished study in `public_studies.json`. Opening another question with the same measurements requires a clear reason to repeat the work.
+
 ## Test a prediction on real observations
 
 The [wave-clock results](public/v1/studies/wave-clock/) ask whether the Monterey result survives different observations and times of day. The [plan](https://github.com/seankd3/science-engine/blob/e90c476185e88b8734cf01b991ac6ef95910a30b/studies/wave-clock/plan.json) was published after the Monterey practice result and before scoring the two additional stations. The project ran three offline batches under the same `reference` alias. This is one project run. The two comparison stations are public historical archives.
