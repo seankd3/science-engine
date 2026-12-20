@@ -7,11 +7,16 @@
   },
   "attribution": "../../DATA.md",
   "catalog": "../../catalog.json",
+  "datasets": {
+    "bytes": 5537,
+    "path": "datasets.json",
+    "sha256": "ef823af33db970b57052aaf9e3c8dd5ff69054b957009287ea4a2f051722d763"
+  },
   "guide": "../../CONTRIBUTING.md",
   "leaderboard": {
-    "bytes": 1429,
+    "bytes": 1703,
     "path": "leaderboard.json",
-    "sha256": "0840b35953e4803cfa57dab9c02e4c26fa376daa199fb11746fdde6316b037ea"
+    "sha256": "87e885cb71f29068aa58eecda2bd93896225208b444f54b5b6d98757c5deba3b"
   },
   "limits": "Public practice data. No private hosted rounds, evidence proposals or local profiles.",
   "protocol": "science-engine/public-v1",
@@ -96,6 +101,33 @@
         }
       },
       "question": "Which transients in two recordings also appear on a third station?"
+    },
+    "wave-height": {
+      "cases": 288,
+      "dataset": "monterey-waves",
+      "files": {
+        "board": {
+          "bytes": 637,
+          "path": "rounds/wave-height/board.json",
+          "sha256": "18c04b0292a514e2bb6341042a5be93c6f4b5673545a4439764d0c626e0b7fd5"
+        },
+        "challenge": {
+          "bytes": 32681,
+          "path": "rounds/wave-height/challenge.json",
+          "sha256": "06af32d2b8fedd602a07ab72b0b947218c11693f9b126198f1ea039febaed154"
+        },
+        "release": {
+          "bytes": 15329,
+          "path": "rounds/wave-height/release.json",
+          "sha256": "7fd2e63dcc5b6bf09fecb1897755a7c0751e350d78a445f9380105213f8575c1"
+        },
+        "roster": {
+          "bytes": 228,
+          "path": "rounds/wave-height/roster.json",
+          "sha256": "40a89be48f71ffcae451a65d92811cc5d253ab64260d775fa872fa98e26d1975"
+        }
+      },
+      "question": "Can a method beat repeating the last observed significant wave height off Monterey?"
     }
   },
   "submit": "Submit one JSON entry at entries/{challenge-id}/{lowercase-handle}.json by pull request. Never include credentials or executable code."

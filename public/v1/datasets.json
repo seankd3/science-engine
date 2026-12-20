@@ -1,0 +1,130 @@
+{
+  "astroos": {
+    "challenges": [
+      "next-night"
+    ],
+    "coverage": null,
+    "download": {
+      "bytes": 82452,
+      "path": "../../data/astroos.csv",
+      "sha256": "9e584ad73880518dada2554db68fdd48f5fae539524b113c82e2ee293c358376"
+    },
+    "source": {
+      "attribution": "Sean Kenneth Doherty, NOIRLab DECam, CADC CFHT and ESA Gaia. See DATA.md.",
+      "bytes": 82452,
+      "format": "astrometry-csv-v1",
+      "notes": "Link points to the source directory. Checksum covers the bundled data/astroos.csv with only track, station, time and position. Rebuild using astroos.py.",
+      "rights": "CC BY 4.0. Adapted from the AstroOS archival data release.",
+      "sha256": "9e584ad73880518dada2554db68fdd48f5fae539524b113c82e2ee293c358376",
+      "title": "AstroOS \u00b7 124 telescope tracks",
+      "units": "UTC, right ascension and declination in degrees",
+      "url": "https://github.com/seankd3/astro-discoveries/tree/da002a64f4a1500fb0938cb5a4ded500db21e4db/mpc/ades_xml"
+    }
+  },
+  "monterey-waves": {
+    "challenges": [
+      "wave-height"
+    ],
+    "coverage": {
+      "bytes": 9990,
+      "path": "coverage/monterey-waves.json",
+      "sha256": "eb35c910f45e970ded62691c6874873a11b40e94d0ff2e9ccce42f0845ff8e2b"
+    },
+    "download": {
+      "bytes": 611494,
+      "path": "../../data/monterey-waves.txt.gz",
+      "sha256": "807a66353389c5acf74bdeeff2621d07ae46a190cdaa08f62f5306b8f5be63ab"
+    },
+    "source": {
+      "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46042.",
+      "bytes": 611494,
+      "format": "ndbc-stdmet-gzip-v1",
+      "notes": "Digest covers the original gzip file. Historical WVHT 99.00 is missing. The archive ends in November. Use catalog.py coverage monterey-waves to audit exclusions. See DATA.md.",
+      "rights": "Public domain US government observations. Derived practice data are unofficial. No endorsement implied.",
+      "sha256": "807a66353389c5acf74bdeeff2621d07ae46a190cdaa08f62f5306b8f5be63ab",
+      "title": "Monterey buoy 46042 \u00b7 2023 standard meteorology",
+      "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
+      "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2023.txt.gz"
+    }
+  },
+  "record-pairs": {
+    "challenges": [
+      "marine-links"
+    ],
+    "coverage": null,
+    "download": {
+      "bytes": 5033,
+      "path": "../../data/record-pairs.csv",
+      "sha256": "f8fca78fb6c6ed56329a15cc04ea16f2c668d950ec02bd99fb27fb141b1b6923"
+    },
+    "source": {
+      "attribution": "Science Engine contributors.",
+      "bytes": 5033,
+      "format": "pairs-csv-v1",
+      "notes": "Simulated catalog overlaps, rounding ties and records without a matching ID. No animal locations.",
+      "rights": "MIT.",
+      "sha256": "f8fca78fb6c6ed56329a15cc04ea16f2c668d950ec02bd99fb27fb141b1b6923",
+      "title": "Simulated archive crossmatches",
+      "units": "Kilometres and absolute year differences",
+      "url": "https://github.com/seankd3/science-engine/blob/main/data/record-pairs.csv"
+    }
+  },
+  "squid-records": {
+    "challenges": [
+      "canary-squid"
+    ],
+    "coverage": null,
+    "download": null,
+    "source": {
+      "attribution": "Perales-Raya and coauthors, Table 1.",
+      "bytes": null,
+      "format": "literature",
+      "notes": "Start with the two documented observations in the question. Search for a different event with a traceable primary record.",
+      "rights": "Reference only. Consult the source for terms. No redistribution.",
+      "sha256": null,
+      "title": "Documented giant squid encounters near Tenerife",
+      "units": "Dates and locations as reported by the authors",
+      "url": "https://fileserver-az.core.ac.uk/download/pdf/481437722.pdf"
+    }
+  },
+  "station-pulses": {
+    "challenges": [
+      "third-station"
+    ],
+    "coverage": null,
+    "download": {
+      "bytes": 138966,
+      "path": "../../data/station-pulses.csv",
+      "sha256": "402af5190500f506fd00a56d15862c2bfe59fe62d2360e7e311e2c9237626263"
+    },
+    "source": {
+      "attribution": "Science Engine contributors.",
+      "bytes": 138966,
+      "format": "stations-csv-v1",
+      "notes": "Synthetic synchronized traces with injected peaks, decoys, timing jitter and missing confirmations.",
+      "rights": "MIT.",
+      "sha256": "402af5190500f506fd00a56d15862c2bfe59fe62d2360e7e311e2c9237626263",
+      "title": "Simulated three-station recordings",
+      "units": "Quarter-second amplitude bins divided by each station median",
+      "url": "https://github.com/seankd3/science-engine/blob/main/data/station-pulses.csv"
+    }
+  },
+  "xray": {
+    "challenges": [
+      "xray-audit"
+    ],
+    "coverage": null,
+    "download": null,
+    "source": {
+      "attribution": "Sean Kenneth Doherty and the original survey archives listed in DATA.md.",
+      "bytes": 8571,
+      "format": "csv",
+      "notes": "Candidate list for evidence review. Check each source association and instrument response before comparing fluxes.",
+      "rights": "CC BY 4.0. See upstream license.",
+      "sha256": "3285cd99547988e0a3de22e907c9fbf236750cae6148b3cc6903dde27d96b2a8",
+      "title": "AstroOS \u00b7 reported X-ray changes",
+      "units": "Coordinates in degrees and catalog-specific flux in CGS. Check bands in the original surveys.",
+      "url": "https://raw.githubusercontent.com/seankd3/astro-discoveries/da002a64f4a1500fb0938cb5a4ded500db21e4db/gold_samples/xray_swings_gold_verified.csv"
+    }
+  }
+}

@@ -11,11 +11,19 @@
     {
       "problem": "next-night",
       "title": "Top score"
+    },
+    {
+      "problem": "wave-height",
+      "title": "Verified match"
+    },
+    {
+      "problem": "wave-height",
+      "title": "Top score"
     }
   ],
   "handle": "strict",
   "kind": "reference",
-  "positive_rounds": 2,
+  "positive_rounds": 3,
   "rank": 1,
   "results": [
     {
@@ -47,6 +55,18 @@
       "problem": "third-station",
       "rank": 1,
       "receipt": "5cb2873169639de20e0bb26e96cfdb22d38665c868dfe68b081573d2da635339"
+    },
+    {
+      "absolute_error_cm": 7276,
+      "abstained": 0,
+      "handle": "strict",
+      "matches": 185,
+      "misses": 103,
+      "points": 82,
+      "predictions": 288,
+      "problem": "wave-height",
+      "rank": 1,
+      "receipt": "08d9ff2ab9262718e2a4100b5b810979ae62ba47791d4fdec21cc989a54d00fb"
     }
   ]
 }

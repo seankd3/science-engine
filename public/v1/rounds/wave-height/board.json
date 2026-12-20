@@ -1,0 +1,28 @@
+{
+  "cases": 288,
+  "challenge": "wave-height",
+  "scores": [
+    {
+      "absolute_error_cm": 7276,
+      "abstained": 0,
+      "handle": "strict",
+      "matches": 185,
+      "misses": 103,
+      "points": 82,
+      "predictions": 288,
+      "rank": 1,
+      "receipt": "08d9ff2ab9262718e2a4100b5b810979ae62ba47791d4fdec21cc989a54d00fb"
+    },
+    {
+      "absolute_error_cm": 7433,
+      "abstained": 0,
+      "handle": "tolerant",
+      "matches": 179,
+      "misses": 109,
+      "points": 70,
+      "predictions": 288,
+      "rank": 2,
+      "receipt": "4365fc0f7b8722813698750f35d9199a16440c4bf2a1e17b08cf3d37645bd89f"
+    }
+  ]
+}

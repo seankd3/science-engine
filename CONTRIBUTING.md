@@ -25,6 +25,7 @@ python3 -ESB catalog.py list | python3 -m json.tool > catalog.json
 python3 -ESB catalog.py board next-night
 python3 -ESB catalog.py board marine-links
 python3 -ESB catalog.py board third-station
+python3 -ESB catalog.py board wave-height
 uv sync --frozen
 .venv/bin/python -m unittest
 ```

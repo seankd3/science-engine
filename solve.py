@@ -35,6 +35,15 @@ def predict(case, strategy):
 def solve(packet, strategy):
     cases = packet["cases"]
     picks = dict.fromkeys(cases)
+    if packet["project"]["mission"] == "waves":
+        if strategy == "strict":
+            return "Persistence. Repeat the last observed wave height.", {
+                k: v["history_cm"][-1] for k, v in cases.items()
+            }
+        return (
+            "Average the last three hourly wave heights, rounded to the nearest cm.",
+            {k: (sum(v["history_cm"][-3:]) + 1) // 3 for k, v in cases.items()},
+        )
     if packet["project"]["mission"] == "astronomy":
         return (
             "Linear extrapolation using first and last observations."

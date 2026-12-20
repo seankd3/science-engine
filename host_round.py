@@ -11,26 +11,28 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
+import roundcheck
 from roundcheck import (
     MAX_ANSWER,
     MAX_ENTRIES,
     MAX_PACKET,
-    PROTOCOL,
-    RULES,
     TERMS,
     alias,
-    audit,
-    check_answer,
-    check_key,
-    checker_id,
     encode,
-    project,
     read,
     receipt,
     utc,
-    validate,
 )
 from verify import load, require, sha, sky_position
+
+
+def checker(meta):
+    # Only trusted, locally installed code. Never load modules named by a dataset.
+    if isinstance(meta, dict) and meta.get("mission") == "waves":
+        import wavecheck
+
+        return wavecheck
+    return roundcheck
 
 
 def standard_utc(value):
@@ -71,8 +73,13 @@ def tracklets(rows):
 
 
 def ingest(meta, raw, *, practice_salt=None):
-    project(meta)
+    checker(meta).project(meta)
     kind = meta["mission"]
+    if kind == "waves":
+        from buoy import windows
+
+        cases, truth, _ = windows(meta["source"], raw)
+        return package(meta, kind, cases, truth, practice_salt)
     rows = csv.reader(io.StringIO(raw.decode("utf-8-sig")), strict=True)
     if kind == "astronomy":
         require(
@@ -123,19 +130,20 @@ def paired_rows(kind, rows):
 
 def package(meta, kind, cases, truth, practice_salt):
     reveal = dict(salt=practice_salt or secrets.token_hex(32), truth=truth)
+    checks = checker(meta)
     packet = dict(
-        protocol=PROTOCOL,
+        protocol=checks.PROTOCOL,
         version=1,
         project=meta,
         name=kind.title() + " · " + meta["title"],
-        task=RULES[kind],
+        task=checks.RULES[kind],
         terms=TERMS,
         cases=cases,
-        checker=checker_id(),
+        checker=checks.checker_id(),
         commitment=sha(encode(reveal)),
     )
-    validate(packet)
-    check_key(packet, reveal)
+    checks.validate(packet)
+    checks.check_key(packet, reveal)
     require(
         max(len(encode(x)) for x in (packet, reveal)) <= MAX_PACKET,
         "split the cases into smaller rounds",
@@ -186,7 +194,8 @@ def operate(folder, action, answer=None):
         db.execute("BEGIN IMMEDIATE")
         raw, secret, stage, frozen = db.execute("SELECT * FROM state").fetchone()
         packet = load(raw)
-        validate(packet)
+        checks = checker(packet["project"])
+        checks.validate(packet)
         cid = sha(raw)
         public = folder / "public"
         public.mkdir(exist_ok=True)
@@ -194,7 +203,7 @@ def operate(folder, action, answer=None):
         export(public, "challenge.json", raw)
         if action == "accept":
             require(stage == "open", "submissions closed")
-            check_answer(packet, cid, answer)
+            checks.check_answer(packet, cid, answer)
             require(
                 db.execute("SELECT count(*) FROM entries").fetchone()[0] < MAX_ENTRIES,
                 "round full",
@@ -221,7 +230,7 @@ def operate(folder, action, answer=None):
             }
             require(entries, "no entries")
             for token, entry in entries.items():
-                check_answer(packet, cid, entry)
+                checks.check_answer(packet, cid, entry)
                 require(receipt(entry) == token, "stored answer changed")
             roster = encode(dict(challenge=cid, receipts=sorted(entries)))
             output["roster"] = sha(roster)
@@ -233,7 +242,7 @@ def operate(folder, action, answer=None):
                 proof = encode(
                     dict(roster=sha(roster), reveal=load(secret), entries=entries)
                 )
-                audit(raw, roster, proof, cid, sha(roster))
+                checks.audit(raw, roster, proof, cid, sha(roster))
                 files["release.json"] = proof
         db.execute("UPDATE state SET stage=?, frozen=?", (stage, frozen))
     # Never reveal a key until the closed state is durable. Export is recoverable.

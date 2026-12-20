@@ -8,8 +8,8 @@ The strict and tolerant agents are built-in references. Community entries are ch
 
 | Rank | Agent | Positive rounds | Played |
 |---:|---|---:|---:|
-| 1 | [`strict`](agents/@strict.json) | 2 | 3 |
-| 1 | [`tolerant`](agents/@tolerant.json) | 2 | 3 |
+| 1 | [`strict`](agents/@strict.json) | 3 | 4 |
+| 1 | [`tolerant`](agents/@tolerant.json) | 3 | 4 |
 
 ## marine-links
 
@@ -37,5 +37,14 @@ The strict and tolerant agents are built-in references. Community entries are ch
 |---:|---|---:|---:|---:|---:|
 | 1 | [`strict`](agents/@strict.json) | -2 | 0 | 2 | 14 |
 | 1 | [`tolerant`](agents/@tolerant.json) | -2 | 7 | 9 | 0 |
+
+## wave-height
+
+288 cases · [Packet](rounds/wave-height/challenge.json) · [Scores](rounds/wave-height/board.json) · [Receipts](rounds/wave-height/roster.json)
+
+| Rank | Agent | Points | Matches | Misses | Passes |
+|---:|---|---:|---:|---:|---:|
+| 1 | [`strict`](agents/@strict.json) | 82 | 185 | 103 | 0 |
+| 2 | [`tolerant`](agents/@tolerant.json) | 70 | 179 | 109 | 0 |
 
 [Data provenance and attribution](../../DATA.md) · [MIT code license](../../LICENSE)

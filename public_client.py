@@ -19,10 +19,14 @@ def get(ref, path, limit):
     require(
         ref == "main" or re.fullmatch("[0-9a-f]{40}", ref), "expected a full commit ID"
     )
-    require(re.fullmatch(r"[a-zA-Z0-9_@/-]+\.json", path), "unexpected file path")
+    if re.fullmatch(r"\.\./\.\./data/[a-z0-9][a-z0-9-]{1,63}\.(csv|txt\.gz)", path):
+        relative = path[6:]
+    else:
+        require(re.fullmatch(r"[a-zA-Z0-9_@/-]+\.json", path), "unexpected file path")
+        relative = "public/v1/" + path
     conn = http.client.HTTPSConnection("raw.githubusercontent.com", timeout=20)
     try:
-        conn.request("GET", f"/seankd3/science-engine/{ref}/public/v1/{path}")
+        conn.request("GET", f"/seankd3/science-engine/{ref}/{relative}")
         response = conn.getresponse()
         require(response.status == 200, f"{path} returned HTTP {response.status}")
         body = response.read(limit + 1)
@@ -59,6 +63,41 @@ class Exchange:
         )
         return raw
 
+    def datasets(self):
+        return self.checked(self.index["datasets"], "datasets.json")
+
+    def coverage(self, name):
+        require(re.fullmatch("[a-z0-9][a-z0-9-]{1,63}", name), "invalid dataset ID")
+        item = json.loads(self.datasets())[name]
+        info = item["coverage"]
+        require(info is not None, "no coverage report")
+        raw = self.checked(info, f"coverage/{name}.json")
+        report = json.loads(raw)
+        require(
+            report["dataset"] == name and report["sha256"] == item["source"]["sha256"],
+            "wrong coverage report",
+        )
+        return raw
+
+    def data(self, name):
+        require(re.fullmatch("[a-z0-9][a-z0-9-]{1,63}", name), "invalid dataset ID")
+        item = json.loads(self.datasets())[name]
+        info = item["download"]
+        require(
+            info is not None,
+            "no approved download, review the original source and terms",
+        )
+        source = item["source"]
+        require(
+            info["sha256"] == source["sha256"]
+            and info["bytes"] == source["bytes"]
+            and type(info["bytes"]) is int
+            and info["bytes"] <= 8 * 1024 * 1024,
+            "inconsistent dataset fingerprint",
+        )
+        suffix = ".txt.gz" if source["format"] == "ndbc-stdmet-gzip-v1" else ".csv"
+        return self.checked(info, "../../data/" + name + suffix)
+
     def standings(self):
         return self.checked(self.index["leaderboard"], "leaderboard.json")
 
@@ -81,6 +120,8 @@ class Exchange:
         from roundcheck import audit, encode, load
 
         challenge = self.part(name, "challenge")
+        if load(challenge)["protocol"] == "science-engine/waves-1":
+            from wavecheck import audit
         roster = self.part(name, "roster")
         release = self.part(name, "release")
         rows = audit(
@@ -113,9 +154,19 @@ def main():
     )
     cli.add_argument("--pin", help="expected SHA-256 of the index")
     cmds = cli.add_subparsers(dest="action", required=True)
-    for action in ("list", "fetch", "board", "leaderboard", "profile", "replay"):
+    for action in (
+        "coverage",
+        "datasets",
+        "data",
+        "list",
+        "fetch",
+        "board",
+        "leaderboard",
+        "profile",
+        "replay",
+    ):
         cmd = cmds.add_parser(action)
-        if action in ("fetch", "board", "replay"):
+        if action in ("coverage", "data", "fetch", "board", "replay"):
             cmd.add_argument("name")
         if action == "profile":
             cmd.add_argument("handle")
@@ -123,6 +174,12 @@ def main():
             cmd.add_argument("--receipt")
     args = cli.parse_args()
     api = Exchange(args.ref, args.pin)
+    if args.action == "coverage":
+        return api.coverage(args.name)
+    if args.action == "datasets":
+        return api.datasets()
+    if args.action == "data":
+        return api.data(args.name)
     if args.action == "list":
         return api.raw
     if args.action == "profile":

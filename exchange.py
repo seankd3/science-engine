@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+import buoy
 import catalog
 from ranking import add_result, leaderboard
 from roundcheck import MAX_ANSWER, encode, fingerprint, read
@@ -25,8 +26,9 @@ def approvals():
 
 def bundled(name):
     # Public exports must never pick up a private input from the local cache.
-    task = catalog.lookup(catalog.index()["challenges"], name)
-    path = catalog.BASE / "data" / (task["dataset"] + ".csv")
+    data = catalog.index()
+    task = catalog.lookup(data["challenges"], name)
+    path = catalog.bundled_path(task["dataset"], data["datasets"][task["dataset"]])
     require(
         task["kind"] == "benchmark"
         and not path.parent.is_symlink()
@@ -92,6 +94,35 @@ def render_board(standings, boards):
     return ("\n".join(lines) + "\n").encode()
 
 
+def datasets(rounds, add):
+    """List every reviewed source. Only mirror inputs approved for public replay."""
+    data = catalog.index()
+    approved = {item["dataset"] for item in rounds.values()}
+    records = {}
+    for ident, info in data["datasets"].items():
+        download = coverage = None
+        if ident in approved:
+            path = catalog.bundled_path(ident, info)
+            if info["format"] == buoy.FORMAT:
+                coverage = add(
+                    f"coverage/{ident}.json", pretty(catalog.coverage(ident))
+                )
+            download = dict(
+                path="../../data/" + path.name,
+                sha256=info["sha256"],
+                bytes=info["bytes"],
+            )
+        tasks = [
+            name
+            for name, task in data["challenges"].items()
+            if task["dataset"] == ident
+        ]
+        records[ident] = dict(
+            source=info, challenges=sorted(tasks), download=download, coverage=coverage
+        )
+    return records
+
+
 def snapshot():
     output = {}
 
@@ -143,6 +174,7 @@ def snapshot():
     index = dict(
         protocol=VERSION,
         rounds=rounds,
+        datasets=add("datasets.json", pretty(datasets(rounds, add))),
         leaderboard=add("leaderboard.json", pretty(standings)),
         catalog="../../catalog.json",
         answer=dict(

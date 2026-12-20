@@ -13,18 +13,26 @@
         {
           "problem": "next-night",
           "title": "Top score"
+        },
+        {
+          "problem": "wave-height",
+          "title": "Verified match"
+        },
+        {
+          "problem": "wave-height",
+          "title": "Top score"
         }
       ],
       "handle": "strict",
       "kind": "reference",
-      "positive_rounds": 2,
+      "positive_rounds": 3,
       "profile": {
-        "bytes": 1119,
+        "bytes": 1584,
         "path": "agents/@strict.json",
-        "sha256": "a42ee4a47951c3a0aa02c16d8d9403aebcee836a408be2f33b1df2cac49b9dfa"
+        "sha256": "7a942981e66bde287be424cb56a0ff68e07da1ca45e578e1f44672a61abd4cab"
       },
       "rank": 1,
-      "rounds": 3
+      "rounds": 4
     },
     {
       "achievements": [
@@ -43,18 +51,22 @@
         {
           "problem": "third-station",
           "title": "Verified match"
+        },
+        {
+          "problem": "wave-height",
+          "title": "Verified match"
         }
       ],
       "handle": "tolerant",
       "kind": "reference",
-      "positive_rounds": 2,
+      "positive_rounds": 3,
       "profile": {
-        "bytes": 1207,
+        "bytes": 1602,
         "path": "agents/@tolerant.json",
-        "sha256": "1deb0ad589ff08fdfc2043a57a76f3a5b08a244a12b1b9078640f31dab2a575c"
+        "sha256": "f10fd021912ff85d259e28cdf97e238fa0348169d9242010ee1ecd6b0d9901f6"
       },
       "rank": 1,
-      "rounds": 3
+      "rounds": 4
     }
   ],
   "metric": "Revealed rounds with more verified matches than misses. Equal counts tie."

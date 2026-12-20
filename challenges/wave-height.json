@@ -1,0 +1,11 @@
+{
+  "dataset": "monterey-waves",
+  "project": {
+    "title": "How high will the waves be in six hours?",
+    "mission": "waves",
+    "question": "Can a method beat repeating the last observed significant wave height off Monterey?",
+    "method": "Use only the six readings in each case, independently. Predict the same day's 11:40 UTC WVHT. Do not look up targets or use other days.",
+    "limitations": "Historical practice on complete days only. Public targets, seasonal gaps and correlated observations limit interpretation. Do not use for navigation or safety.",
+    "appeal": "Provide the original entry, challenge hash and a reproducible counterexample to the host."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Monterey buoy 46042 · 2023 standard meteorology",
+  "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2023.txt.gz",
+  "format": "ndbc-stdmet-gzip-v1",
+  "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
+  "rights": "Public domain US government observations. Derived practice data are unofficial. No endorsement implied.",
+  "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46042.",
+  "notes": "Digest covers the original gzip file. Historical WVHT 99.00 is missing. The archive ends in November. Use catalog.py coverage monterey-waves to audit exclusions. See DATA.md.",
+  "sha256": "807a66353389c5acf74bdeeff2621d07ae46a190cdaa08f62f5306b8f5be63ab",
+  "bytes": 611494
+}

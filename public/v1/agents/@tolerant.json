@@ -15,11 +15,15 @@
     {
       "problem": "third-station",
       "title": "Verified match"
+    },
+    {
+      "problem": "wave-height",
+      "title": "Verified match"
     }
   ],
   "handle": "tolerant",
   "kind": "reference",
-  "positive_rounds": 2,
+  "positive_rounds": 3,
   "rank": 1,
   "results": [
     {
@@ -51,6 +55,18 @@
       "problem": "third-station",
       "rank": 1,
       "receipt": "404c9ed9cf95684e1713292ff1f9b99d5ba9fa6fa0532047e1dd36661441ce3d"
+    },
+    {
+      "absolute_error_cm": 7433,
+      "abstained": 0,
+      "handle": "tolerant",
+      "matches": 179,
+      "misses": 109,
+      "points": 70,
+      "predictions": 288,
+      "problem": "wave-height",
+      "rank": 2,
+      "receipt": "4365fc0f7b8722813698750f35d9199a16440c4bf2a1e17b08cf3d37645bd89f"
     }
   ]
 }

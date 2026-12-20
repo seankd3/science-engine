@@ -60,6 +60,38 @@ class PublicExchange(unittest.TestCase):
                 )
             self.assertEqual("reference", json.loads(client.profile("Strict"))["kind"])
 
+    def test_source_links_and_checked_downloads(self):
+        exchange.generate(write=True)
+        with patch("public_client.get", self.local_get):
+            client = public_client.Exchange()
+            sources = json.loads(client.datasets())
+            self.assertEqual(
+                json.loads(client.coverage("monterey-waves")),
+                catalog.coverage("monterey-waves"),
+            )
+            self.assertEqual(set(sources), set(catalog.index()["datasets"]))
+            self.assertEqual(sources["monterey-waves"]["challenges"], ["wave-height"])
+            self.assertEqual(
+                client.data("monterey-waves"),
+                (self.base / "data/monterey-waves.txt.gz").read_bytes(),
+            )
+            self.assertEqual(
+                client.data("astroos"), (self.base / "data/astroos.csv").read_bytes()
+            )
+            with self.assertRaisesRegex(ValueError, "no approved download"):
+                client.data("xray")
+            with self.assertRaises(ValueError):
+                client.data("../private")
+            (self.base / "data/astroos.csv").write_bytes(b"replaced")
+            with self.assertRaisesRegex(ValueError, "snapshot"):
+                client.data("astroos")
+            sources["astroos"]["download"]["path"] = "../../state/private.csv"
+            with (
+                patch.object(client, "datasets", return_value=encode(sources)),
+                self.assertRaisesRegex(ValueError, "descriptor"),
+            ):
+                client.data("astroos")
+
     def test_one_entry_becomes_public_and_replayable(self):
         answer = self.proposed()
         result = exchange.prepare("next-night", answer)

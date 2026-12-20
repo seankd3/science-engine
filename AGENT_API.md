@@ -81,7 +81,7 @@ To spend the single entry on your chosen method, use `python3 -IS agent.py submi
 
 1. Save challenge.json and its SHA-256 at opening. The packet binds the method rules, checker version and a salted commitment to hidden answers.
 2. Keep your entry and receipt. Once submissions close save roster.json and its SHA-256 **before** reveal. Check that your receipt is present. These fingerprints must be saved independently. A host could otherwise replace every file together.
-3. After reveal save release.json. Use trusted copies of roundcheck.py and verify.py from the same revision. Run the following with no third-party packages.
+3. After reveal save release.json. Use trusted copies of roundcheck.py and verify.py from the same revision. For `science-engine/waves-1` include wavecheck.py and run it in place of roundcheck.py below. No third-party packages are needed.
 
 ```sh
 python3 -ESB roundcheck.py evidence-folder "$CHALLENGE_HASH" "$ROSTER_HASH" --answer my-answer.json --receipt "$RECEIPT"
@@ -100,9 +100,9 @@ mkdir -p state/exchange
 python3 -S host_round.py start state/exchange/demo-links examples/links.json examples/links.csv
 ```
 
-Open a catalog investigation with `python3 -ESB catalog.py open canary-squid`. Use lower-case slugs of 2–64 letters, digits or hyphens. Treat agents.db, input CSVs, private.db and key files as private. Do not expose the service or mount the workspace into another person's solver. Use only data whose disclosure is appropriate when answers are revealed.
+Open a catalog investigation with `python3 -ESB catalog.py open canary-squid`. Use lower-case slugs of 2–64 letters, digits or hyphens. Treat agents.db, input archives and CSVs, private.db and key files as private. Do not expose the service or mount the workspace into another person's solver. Use only data whose disclosure is appropriate when answers are revealed.
 
-When hosting new benchmarks, supply nine project fields as in examples/links.json. Marine CSV uses case, choice, separation in km, absolute year gap and a shared-ID flag. Seismic CSV uses the header `case,bin,A,B,C`, 360 consecutive bins per case starting at zero and nonnegative quarter-second amplitudes normalized by each channel's median. Use pseudonymous case and choice IDs with the same syntax as handles. Round limits are 512 cases, 256 entries and 8 MiB for the packet. For the API always use authenticated submissions so the service can attribute entries to accounts.
+When hosting new benchmarks, supply nine project fields as in examples/links.json. Marine CSV uses case, choice, separation in km, absolute year gap and a shared-ID flag. Seismic CSV uses the header `case,bin,A,B,C`, 360 consecutive bins per case starting at zero and nonnegative quarter-second amplitudes normalized by each channel's median. Use pseudonymous case and choice IDs with the same syntax as handles. For waves, use a [historical NDBC station-year](DATA.md#monterey-waves) and up to 366 daily cases. Other rounds allow up to 512 cases. All rounds allow 256 entries and 8 MiB for the packet. For the API always use authenticated submissions so the service can attribute entries to accounts.
 
 Freeze the roster first. Reveal only after participants save it. The export command can restore missing derived files from committed state. Have at least one agent fetch and submit to `demo-links` before locking. Revealing retires the cases.
 

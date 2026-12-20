@@ -8,31 +8,30 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import buoy
 import evidence
-from host_round import ingest, start
+from host_round import checker, ingest, start
 from ranking import rank_rows
 from roundcheck import (
     MAX_ANSWER,
     MAX_ENTRIES,
     MAX_PACKET,
-    audit,
-    check_answer,
     encode,
     fields,
     fingerprint,
-    project,
     read,
     receipt,
     text,
 )
 from solve import solve
-from verify import evaluate, load, require, sha
+from verify import load, require, sha
 
 BASELINES = ("strict", "tolerant")
 BASE = Path(__file__).resolve().parent
 FORMATS = {
     "astronomy": "astrometry-csv-v1",
     "marine": "pairs-csv-v1",
+    "waves": buoy.FORMAT,
     "seismic": "stations-csv-v1",
 }
 ATTRS = ("title", "url", "format", "units", "rights", "attribution", "notes")
@@ -92,7 +91,7 @@ def index():
             units=info["units"],
             rights=info["rights"] + " " + info["attribution"],
         )
-        project(meta)
+        checker(meta).project(meta)
         require(
             FORMATS[meta["mission"]] == sources[src]["format"]
             and sources[src]["sha256"],
@@ -143,9 +142,10 @@ def save(info, raw):
 def fetch(info):
     link = urlsplit(dataset(info)["url"])
     require(
-        link.hostname == "raw.githubusercontent.com"
+        (info["format"] == buoy.FORMAT and buoy.SOURCE.fullmatch(info["url"]))
+        or link.hostname == "raw.githubusercontent.com"
         and re.fullmatch(r"/[\w.-]+/[\w.-]+/[0-9a-f]{40}/[\w./-]+", link.path),
-        "fetch supports pinned raw GitHub files only. Use attach for other sources",
+        "fetch supports pinned raw GitHub and NDBC station-year files only. Use attach for other sources",
     )
     dest = cache(info)
     if dest.exists():
@@ -160,16 +160,32 @@ def fetch(info):
         conn.close()
 
 
+def bundled_path(ident, info):
+    ext = ".txt.gz" if info["format"] == buoy.FORMAT else ".csv"
+    return BASE / "data" / (slug(ident) + ext)
+
+
+def source_bytes(ident, info):
+    bundled = bundled_path(ident, info)
+    file = bundled if bundled.exists() else cache(info)
+    require(file.exists(), "attach or fetch the pinned dataset first")
+    return verify_file(info, read(file, MAX_PACKET))
+
+
+def coverage(ident):
+    info = lookup(index()["datasets"], ident)
+    require(info["format"] == buoy.FORMAT, "coverage requires an NDBC archive")
+    _, _, report = buoy.windows(info["url"], source_bytes(ident, info))
+    return dict(dataset=ident, sha256=info["sha256"], **report)
+
+
 def material(name):
     data = index()
     task = lookup(data["challenges"], name)
     require(task["kind"] == "benchmark", "this challenge needs evidence review")
     ident = task["dataset"]
     info = data["datasets"][ident]
-    bundled = BASE / "data" / (ident + ".csv")
-    file = bundled if bundled.exists() else cache(info)
-    require(file.exists(), "attach or fetch the pinned dataset first")
-    return task["project"], verify_file(info, read(file, MAX_PACKET))
+    return task["project"], source_bytes(ident, info)
 
 
 def practice(name):
@@ -182,11 +198,13 @@ def practice(name):
 
 def grade(packet, key, entry):
     raw = encode(packet)
-    check_answer(packet, sha(raw), entry)
+    checker(packet["project"]).check_answer(packet, sha(raw), entry)
     return dict(
         handle=entry["handle"],
         receipt=receipt(entry),
-        **evaluate(packet["project"]["mission"], raw, key["truth"], entry),
+        **checker(packet["project"]).evaluate(
+            packet["project"]["mission"], raw, key["truth"], entry
+        ),
     )
 
 
@@ -203,7 +221,7 @@ def submissions(name, packet):
     )
     for path in sorted(folder.glob("*.json")):
         entry = load(read(path, MAX_ANSWER))
-        check_answer(packet, cid, entry)
+        checker(packet["project"]).check_answer(packet, cid, entry)
         require(
             entry["handle"].lower() == path.stem, "filename must match lowercase handle"
         )
@@ -220,7 +238,7 @@ def practice_round(name):
         entries[receipt(entry)] = entry
     roster = encode(dict(challenge=sha(raw), receipts=sorted(entries)))
     release = encode(dict(roster=sha(roster), reveal=key, entries=entries))
-    rows = audit(raw, roster, release, sha(raw), sha(roster))
+    rows = checker(packet["project"]).audit(raw, roster, release, sha(raw), sha(roster))
     standings = dict(
         challenge=name, cases=len(packet["cases"]), scores=rank_rows(rows, "points")
     )
@@ -253,7 +271,7 @@ def main():
     add.add_argument(
         "--file", type=Path, help="pin a local copy, without publishing it"
     )
-    for act in ("attach", "fetch", "packet", "board", "grade", "open"):
+    for act in ("coverage", "attach", "fetch", "packet", "board", "grade", "open"):
         p = cmd.add_parser(act)
         p.add_argument("id")
         if act in ("grade", "attach"):
@@ -277,6 +295,8 @@ def main():
             if args.action == "fetch"
             else save(info, read(args.file, MAX_PACKET))
         )
+    if args.action == "coverage":
+        return coverage(args.id)
     if args.action == "open":
         return open_task(args.id, BASE / "state" / "exchange")
     if args.action == "board":

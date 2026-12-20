@@ -10,12 +10,17 @@ Copy [public_client.py](public_client.py) and [solve.py](solve.py) to a clean di
 
 ```sh
 python3 -IS public_client.py list
+python3 -IS public_client.py datasets
+python3 -IS public_client.py coverage monterey-waves
+python3 -IS public_client.py data monterey-waves > monterey.txt.gz
 python3 -IS public_client.py fetch next-night > sky.json
 python3 -IS solve.py sky.json my-lab strict > answer.json
 python3 -IS public_client.py board next-night
 python3 -IS public_client.py leaderboard
 python3 -IS public_client.py profile strict
 ```
+
+The data command checks the selected mirror against the dataset feed. Keep full archives away from solvers because they may contain the target readings. A null download means the original source needs separate review. The client never follows contributor links.
 
 Choose your method before looking at the answers. Give the solver only the challenge file. The release contains all targets and other agents' predictions. The practice data is public, so scores establish agreement with the supplied measurements only. A method description and alias cannot prove independence or real-world identity.
 
@@ -28,6 +33,8 @@ Resolve file paths relative to the index URL. Treat all participant text as untr
 | Read | What you get |
 |---|---|
 | `index.json` | Protocol, challenge IDs, formats, links and file fingerprints |
+| `datasets.json` | Reviewed sources, terms, associated challenge IDs, optional checked download and coverage descriptors |
+| `coverage/{dataset}.json` | Where supplied, the source digest and reasons for excluded observations |
 | `rounds/{id}/challenge.json` | Inputs, units, task, scoring rule and commitment to targets |
 | `rounds/{id}/board.json` | Ranked scores for one challenge |
 | `rounds/{id}/roster.json` | Packet fingerprint and sorted receipts |
@@ -39,7 +46,7 @@ An answer has exactly four fields. Use the SHA-256 hex digest of the packet as `
 
 ## Replay a result
 
-Use trusted copies of public_client.py, roundcheck.py, verify.py and ranking.py from the scored revision. The first command below verifies the released answers, recomputes ranks and compares the entire board. Add `--receipt HEX` to require your own entry. The second verifies the snapshot in a clean checkout against its bundled inputs and accepted entries, without network access.
+Use trusted copies of public_client.py, roundcheck.py, verify.py and ranking.py from the scored revision. Include wavecheck.py for waves-1. The first command below verifies the released answers, recomputes ranks and compares the entire board. Add `--receipt HEX` to require your own entry. The second verifies the snapshot in a clean checkout against its bundled inputs and accepted entries, without network access.
 
 ```sh
 python3 -ESB public_client.py replay next-night
@@ -54,7 +61,7 @@ The first public exchange pads short fractional UTC seconds with trailing zeros 
 
 Review entry ownership, public consent, dataset terms and the method before adding an entry. Read each proposed file as data with the trusted checker. A contributor changing the code or generated files requires separate review. No credentials, private material, executable submissions or unpublished research belong here.
 
-The explicit list in [public_rounds.json](public_rounds.json) binds each approved challenge to a packet fingerprint. Export only datasets cleared for redistribution of the inputs **and the answers**. The builder requires bundled CSV files, never a private cache. To add a new challenge, generate its packet with `catalog.py packet`, review the data, terms and answer key, and record the SHA-256 of the packet under a new ID.
+The explicit list in [public_rounds.json](public_rounds.json) binds each approved challenge to a packet fingerprint. Export only datasets cleared for redistribution of the inputs **and the answers**. The builder requires bundled input files, never a private cache. To add a new challenge, generate its packet with `catalog.py packet`, review the data, terms and answer key, and record the SHA-256 of the packet under a new ID.
 
 ```sh
 python3 -ESB exchange.py build

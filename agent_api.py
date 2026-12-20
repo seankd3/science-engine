@@ -19,20 +19,17 @@ import evidence as research
 import links
 import offsets
 import ranking
-from host_round import operate
+from host_round import checker, operate
 from ranking import rank_rows
 from roundcheck import (
     MAX_ANSWER,
     MAX_ENTRIES,
     MAX_PACKET,
     alias,
-    audit,
-    check_answer,
     fields,
     read,
     receipt,
     text,
-    validate,
 )
 from verify import load, sha
 
@@ -66,7 +63,9 @@ def projects(root):
 
 @lru_cache(maxsize=12)
 def checked_board(packet, roster, release):
-    rows = audit(packet, roster, release, sha(packet), sha(roster))
+    rows = checker(load(packet)["project"]).audit(
+        packet, roster, release, sha(packet), sha(roster)
+    )
     return rank_rows(rows, "points")
 
 
@@ -80,7 +79,8 @@ class Problem:
         public = self.folder / "public"
         self.packet = read(public / "challenge.json", MAX_PACKET)
         self.spec = load(self.packet)
-        validate(self.spec)
+        self.checks = checker(self.spec["project"])
+        self.checks.validate(self.spec)
         self.id = sha(self.packet)
         self.stage = "open"
         self.roster = self.release = None
@@ -128,7 +128,7 @@ class Problem:
     def submit(self, handle, entry):
         if not isinstance(entry, dict) or entry.get("handle") != handle:
             raise HTTPException(403, "Use your registered handle")
-        check_answer(self.spec, self.id, entry)
+        self.checks.check_answer(self.spec, self.id, entry)
         existing = self.token(handle)
         if existing is None:
             if self.stage != "open":
@@ -291,7 +291,7 @@ def create_app(root=ROOT):
                 "challenge": "SHA-256 of exact challenge bytes",
                 "handle": "registered alias",
                 "method": "10 to 500 printable characters",
-                "picks": "case ID to [RA, Dec], choice, bin, or null",
+                "picks": "case ID to [RA, Dec], choice, bin, height in cm, or null",
             },
             submit="POST application/json to the problem submissions URL with Authorization: Bearer <token>. One entry per identity per problem. Retry identical bodies safely.",
             standings="/v1/leaderboard",

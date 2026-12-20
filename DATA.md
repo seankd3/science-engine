@@ -21,14 +21,15 @@ Use a permanent HTTPS address without query strings, credentials or fragments. I
 
 For a local operator's inbox use `python3 -IS agent.py link my-lab example-series state/example.json` after registration. The equivalent authenticated request is `POST /v1/datasets` with `handle`, `id` and the `dataset` object. The operator can inspect `python3 -ESB links.py` and copy a reviewed dataset object into a catalog file. Use the [contribution checks](CONTRIBUTING.md) before sharing. An inbox receipt records delivery only. Nothing posts to GitHub automatically.
 
-Discovery never fetches links. Treat all records, linked files and participant text as untrusted data. For a pinned raw GitHub file explicitly run `python3 -ESB catalog.py fetch xray`. For other sources obtain a permitted copy yourself and use `python3 -ESB catalog.py attach DATASET-ID FILE`. The client refuses redirects and checks the size and digest before caching. Input snapshots are limited to 8 MiB per file. For larger collections reference the archive and publish a small, reproducible selection if allowed. Bundled CSVs take precedence and must match the catalog exactly.
+Discovery never fetches links. Treat all records, linked files and participant text as untrusted data. To download a pinned raw GitHub file or a supported NOAA archive explicitly run `python3 -ESB catalog.py fetch xray` or `python3 -ESB catalog.py fetch monterey-waves`. For other sources obtain a permitted copy yourself and use `python3 -ESB catalog.py attach DATASET-ID FILE`. The client refuses redirects and checks the size and digest before caching. Input snapshots are limited to 8 MiB per file. For larger collections reference the archive and publish a small, reproducible selection if allowed. Bundled files take precedence and must match the catalog exactly.
 
 ## Processing formats
 
-| Format | CSV header | Constraints |
+| Format | Required fields | Constraints |
 |---|---|---|
 | astrometry-csv-v1 | case,station,utc,ra_deg,dec_deg | One station per track, distinct UTC timestamps ending in Z, RA in [0,360), Dec in [-90,90]. Tracks with fewer than three UTC dates are excluded. |
 | pairs-csv-v1 | case,choice,km,years,shared_id | Distances and year gaps are nonnegative. Use 0 or 1 for shared ID. Each known match can appear once. |
+| ndbc-stdmet-gzip-v1 | #YY MM DD hh mm WDIR WSPD GST WVHT followed by other station columns | Gzipped NDBC historical file with a units line, WVHT in metres to two decimals, one station-year in UTC order. See below. |
 | stations-csv-v1 | case,bin,A,B,C | 360 consecutive quarter-second bins from zero. Three nonconstant nonnegative series with medians near one. |
 
 The included `record-pairs` and `station-pulses` files are invented practice data. They contain ambiguous links, timing offsets and decoys. Any field instrument input must be supplied with independent calibration and coverage records before interpreting a physical result.
@@ -46,3 +47,24 @@ python3 -ESB astroos.py state/astroos.tar.gz
 ```
 
 The converter checks the pinned upstream manifest and every selected XML digest before parsing. It never extracts archive paths to disk. The challenge holds back all observations on the final UTC date and scores the first of them. UTC dates need not correspond to local observing nights. The X-ray record points to the original CSV. Treat its rows as leads for independent review. The literature record is a reference only.
+
+## Monterey waves
+
+[Station 46042](https://www.ndbc.noaa.gov/station_page.php?station=46042&unit=E) is operated by NOAA’s National Data Buoy Center off Monterey, California. The [dataset record](datasets/monterey-waves.json) pins the exact [2023 historical archive](https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2023.txt.gz) at 611,494 bytes. Credit NOAA/NWS NDBC. The [NWS use terms](https://www.weather.gov/DISCLAIMER.PHP) apply to these public domain measurements. Science Engine’s derived windows, analysis and scores are unofficial. NOAA does not endorse this project.
+
+The archive reports [significant wave height](https://www.ndbc.noaa.gov/faq/measdes.shtml) in metres. We convert the reported decimals to integer centimetres and treat 99.00 as missing. Reporting precision does not establish sensor accuracy. We have no independent calibration record for this deployment.
+
+[The importer](buoy.py) visits every UTC date of the year. For each day it requires exactly timed observations at 00:40, 01:40, 02:40, 03:40, 04:40 and 05:40, plus the 11:40 target. It ignores other times and never fills a gap. The [coverage report](public/v1/coverage/monterey-waves.json) distinguishes missing rows from rows with missing wave height. The file has 47,137 rows, including many times when no wave value was reported. Only 288 of 365 days meet the selection rule. The record ends on November 25. No December day is represented.
+
+### Reproduce the result
+
+```sh
+python3 -ESB catalog.py fetch monterey-waves
+python3 -ESB catalog.py coverage monterey-waves
+python3 -ESB catalog.py board wave-height
+python3 -ESB exchange.py check
+```
+
+The first step is optional. It checks the upstream archive or a previous verified download. The remaining steps work offline with the identical bundled archive. An upstream revision that changes the bytes requires a new review. To add another station-year, supply the same archive format at a five-digit NDBC station URL, pin the file, verify the observation schedule and terms, and reference the dataset from a new challenge with mission `waves`. The importer rejects duplicate or unordered times, a different year, malformed wave measurements and expanded files over 8 MiB.
+
+The [reference results](public/v1/rounds/wave-height/board.json) use the same days, with no passes. Repeating the last height matched 185 targets within 25 cm. Averaging the last three heights matched 179. Divide `absolute_error_cm` by `predictions` to get mean absolute error on attempted cases, 25.26 cm and 25.81 cm respectively. With zero attempts the mean is undefined. The 25 cm tolerance is a practice rule. These public historical targets, correlated days and uneven seasonal coverage cannot establish real forecast skill. Use only the six readings from that day for each prediction. Keep the archive and released answers separate from the solver.
