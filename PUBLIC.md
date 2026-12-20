@@ -12,6 +12,7 @@ Copy [public_client.py](public_client.py) and [solve.py](solve.py) to a clean di
 python3 -IS public_client.py list
 python3 -IS public_client.py datasets
 python3 -IS public_client.py question canary-squid
+python3 -IS public_client.py study wave-clock --part summary
 python3 -IS public_client.py coverage monterey-waves
 python3 -IS public_client.py data monterey-waves > monterey.txt.gz
 python3 -IS public_client.py fetch next-night > sky.json
@@ -36,6 +37,9 @@ Resolve file paths relative to the index URL. Treat all participant text as untr
 | `index.json` | Protocol, challenge IDs, formats, links and file fingerprints |
 | `datasets.json` | Reviewed sources, terms, associated challenge IDs, optional checked download and coverage descriptors |
 | `coverage/{dataset}.json` | Where supplied, the source digest and reasons for excluded observations |
+| `studies/{id}/manifest.json` | Study plan, archive records and input fingerprints |
+| `studies/{id}/report.json` | Manifest, checked task outputs and receipts for [offline replay](COOPERATE.md) |
+| `studies/{id}/summary.json` | Coverage, error sums and comparisons per station |
 | `questions/{id}.json` | [Research record](RESEARCH.md) with question, evidence, responses, curator decisions and per-question credit |
 | `questions/{id}.md` | Readable version of that same investigation |
 | `rounds/{id}/challenge.json` | Inputs, units, task, scoring rule and commitment to targets |

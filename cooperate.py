@@ -10,6 +10,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import offsets
+import waveclock
 from roundcheck import encode, fields, fingerprint, receipt, text
 from verify import load, require
 
@@ -49,6 +50,12 @@ def setup(root):
         """)
 
 
+def engine(spec):
+    protocol = spec["protocol"]
+    require(protocol in (offsets.PROTOCOL, waveclock.PROTOCOL), "study unavailable")
+    return waveclock if protocol == waveclock.PROTOCOL else offsets
+
+
 def start(root, name, source):
     for key in (name, source):
         require(re.fullmatch("[a-z0-9-]{2,64}", key), "invalid name")
@@ -60,9 +67,14 @@ def start(root, name, source):
         "source must be released",
     )
     spec, traces = offsets.design(name, source, public)
+    return register(root, spec, traces)
+
+
+def register(root, spec, traces):
+    name = spec["id"]
     pin = receipt(spec)
     design_id = receipt(
-        [spec["protocol"], sorted(spec["cases"].values()), spec["thresholds"]]
+        [spec["protocol"], sorted(spec["cases"].values()), spec.get("thresholds")]
     )
     with connect(root, True) as db:
         require(
@@ -83,7 +95,7 @@ def start(root, name, source):
             "INSERT INTO work(study,task,digest,threshold) VALUES (?,?,?,?)",
             [
                 (name, task, spec["cases"][case], level)
-                for task, (case, level) in offsets.tasks(spec).items()
+                for task, (case, level) in engine(spec).tasks(spec).items()
             ],
         )
     return describe(root, name)
@@ -94,9 +106,10 @@ def lookup(db, name):
     require(row is not None, "unknown study")
     spec = load(row["manifest"])
     require(
-        receipt(spec) == row["pin"] and spec["protocol"] == offsets.PROTOCOL,
+        receipt(spec) == row["pin"],
         "study unavailable",
     )
+    engine(spec)
     return row["pin"], spec
 
 
@@ -108,7 +121,7 @@ def describe(root, name):
             COUNT(CASE WHEN receipt IS NULL AND expires>? THEN 1 END) FROM work WHERE study=?""",
             (int(time.time()), name),
         ).fetchone()
-    require(total == len(offsets.tasks(spec)), "study coverage changed")
+    require(total == len(engine(spec).tasks(spec)), "study coverage changed")
     path = "/v1/studies/" + name
     return dict(
         id=name,
@@ -177,14 +190,14 @@ def claim(root, name, handle, body):
 
 
 def assignment(row, spec):
-    case, level = offsets.tasks(spec)[row["task"]]
+    case, level = engine(spec).tasks(spec)[row["task"]]
     require(
         level == row["threshold"] and spec["cases"][case] == row["digest"],
         "task changed",
     )
-    return dict(
-        task=row["task"], case=case, threshold=level, input_sha256=row["digest"]
-    )
+    # The stored integer is a threshold for offsets and a UTC start hour for waves.
+    key = "start_hour_utc" if engine(spec) is waveclock else "threshold"
+    return dict(task=row["task"], case=case, input_sha256=row["digest"], **{key: level})
 
 
 def recordings(db, job):
@@ -224,7 +237,7 @@ def submit(root, name, handle, body):
                 return result
             raise Conflict("task already completed")
         traces = recordings(db, job)
-    offsets.check_entry(entry, pin, job, traces)
+    engine(spec).check_entry(entry, pin, job, traces)
     args = (name, job["task"], handle, body["lease"])
     with connect(root, True) as db:
         changed = db.execute(
@@ -262,7 +275,7 @@ def report(root, name):
                 "changed result",
             )
             results[row["task"]] = dict(receipt=row["receipt"], entry=entry)
-        fields(results, set(offsets.tasks(spec)))
+        fields(results, set(engine(spec).tasks(spec)))
     return dict(manifest=spec, results=results)
 
 
@@ -292,7 +305,19 @@ if __name__ == "__main__":
     os.umask(0o077)
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("name")
-    cli.add_argument("released_problem")
+    cli.add_argument("released_problem", nargs="?")
+    cli.add_argument(
+        "--wave-clock",
+        action="store_true",
+        help="Use a bundled wave-clock plan instead of a released round",
+    )
     args = cli.parse_args()
+    if bool(args.released_problem) == args.wave_clock:
+        cli.error("supply a released problem or --wave-clock")
+    ROOT.mkdir(mode=0o700, parents=True, exist_ok=True)
     setup(ROOT)
-    print(encode(start(ROOT, args.name, args.released_problem)).decode(), end="")
+    if args.wave_clock:
+        result = register(ROOT, *waveclock.design(args.name))
+    else:
+        result = start(ROOT, args.name, args.released_problem)
+    print(encode(result).decode(), end="")

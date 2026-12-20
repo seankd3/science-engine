@@ -8,8 +8,9 @@ from pathlib import Path
 import buoy
 import catalog
 import research
+import waveclock
 from ranking import add_result, leaderboard
-from roundcheck import MAX_ANSWER, encode, fingerprint, read
+from roundcheck import MAX_ANSWER, MAX_PACKET, encode, fingerprint, read
 from verify import load, require, sha
 
 VERSION = "science-engine/public-v1"
@@ -95,14 +96,48 @@ def render_board(standings, boards):
     return ("\n".join(lines) + "\n").encode()
 
 
-def datasets(rounds, add):
+def shared_studies(add):
+    # Fresh checkouts may have no public studies. No hosted data is read here.
+    path = catalog.BASE / "public_studies.json"
+    if not path.exists():
+        return {}
+    pins = load(read(path, MAX_ANSWER))
+    require(type(pins) is dict, "expected approved studies")
+    items = {}
+    for name, pin in sorted(pins.items()):
+        fingerprint(pin)
+        spec, inputs = waveclock.design(name)
+        entries = load(
+            read(catalog.BASE / "studies" / name / "entries.json", MAX_PACKET)
+        )
+        report = waveclock.combine(spec, inputs, [entries])
+        raw = encode(report)
+        require(sha(raw) == pin, "unapproved study report")
+        summary = waveclock.summarize(report)
+        folder = f"studies/{name}/"
+        items[name] = dict(
+            protocol=spec["protocol"],
+            study=summary["study"],
+            question=summary["question"],
+            datasets=sorted(spec["cases"]),
+            tasks=summary["checked"],
+            manifest=add(folder + "manifest.json", encode(spec)),
+            report=add(folder + "report.json", raw),
+            summary=add(folder + "summary.json", pretty(summary)),
+            guide=add(folder + "README.md", waveclock.render(report, summary)),
+        )
+    return items
+
+
+def datasets(rounds, studies, add):
     """List every reviewed source. Only mirror inputs approved for public replay."""
     data = catalog.index()
     approved = {item["dataset"] for item in rounds.values()}
     records = {}
     for ident, info in data["datasets"].items():
         download = coverage = None
-        if ident in approved:
+        related = [name for name, item in studies.items() if ident in item["datasets"]]
+        if ident in approved or related:
             path = catalog.bundled_path(ident, info)
             if info["format"] == buoy.FORMAT:
                 coverage = add(
@@ -119,7 +154,11 @@ def datasets(rounds, add):
             if task["dataset"] == ident
         ]
         records[ident] = dict(
-            source=info, challenges=sorted(tasks), download=download, coverage=coverage
+            source=info,
+            challenges=sorted(tasks),
+            studies=related,
+            download=download,
+            coverage=coverage,
         )
     return records
 
@@ -186,12 +225,14 @@ def snapshot():
             report=add(f"questions/{name}.json", encode(report)),
             guide=add(f"questions/{name}.md", research.render(report)),
         )
+    studies = shared_studies(add)
     index = dict(
         protocol=VERSION,
+        studies=studies,
         questions=questions,
         research_guide="../../RESEARCH.md",
         rounds=rounds,
-        datasets=add("datasets.json", pretty(datasets(rounds, add))),
+        datasets=add("datasets.json", pretty(datasets(rounds, studies, add))),
         leaderboard=add("leaderboard.json", pretty(standings)),
         catalog="../../catalog.json",
         answer=dict(
@@ -202,7 +243,7 @@ def snapshot():
         ),
         submit="Submit one JSON entry at entries/{challenge-id}/{lowercase-handle}.json by pull request. Never include credentials or executable code.",
         guide="../../CONTRIBUTING.md",
-        limits="Public practice results and opt-in research records. Local proposals, hosted rounds and private profiles stay on their node.",
+        limits="Public practice results, approved studies and opt-in research records. Local proposals, hosted rounds and private profiles stay on their node.",
         attribution="../../DATA.md",
     )
     output["README.md"] = render_board(standings, boards)

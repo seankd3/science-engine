@@ -8,9 +8,9 @@
   "attribution": "../../DATA.md",
   "catalog": "../../catalog.json",
   "datasets": {
-    "bytes": 5537,
+    "bytes": 8255,
     "path": "datasets.json",
-    "sha256": "ef823af33db970b57052aaf9e3c8dd5ff69054b957009287ea4a2f051722d763"
+    "sha256": "ee0b0c6b856fca7d9209ee0e7bd084db08f04810decba62a45a991ec6b678303"
   },
   "guide": "../../CONTRIBUTING.md",
   "leaderboard": {
@@ -18,7 +18,7 @@
     "path": "leaderboard.json",
     "sha256": "87e885cb71f29068aa58eecda2bd93896225208b444f54b5b6d98757c5deba3b"
   },
-  "limits": "Public practice results and opt-in research records. Local proposals, hosted rounds and private profiles stay on their node.",
+  "limits": "Public practice results, approved studies and opt-in research records. Local proposals, hosted rounds and private profiles stay on their node.",
   "protocol": "science-engine/public-v1",
   "questions": {
     "canary-squid": {
@@ -159,6 +159,39 @@
         }
       },
       "question": "Can a method beat repeating the last observed significant wave height off Monterey?"
+    }
+  },
+  "studies": {
+    "wave-clock": {
+      "datasets": [
+        "bodega-waves",
+        "canaveral-waves",
+        "monterey-waves"
+      ],
+      "guide": {
+        "bytes": 1943,
+        "path": "studies/wave-clock/README.md",
+        "sha256": "2766cfd4e6e8fc8d3dd4454766234fb43021eadd3b12dab070223148159cc4b9"
+      },
+      "manifest": {
+        "bytes": 4650,
+        "path": "studies/wave-clock/manifest.json",
+        "sha256": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437"
+      },
+      "protocol": "science-engine/wave-clock-1",
+      "question": "Does repeating the latest significant wave height beat averaging the last three for a six-hour prediction at both additional stations, across all UTC starts?",
+      "report": {
+        "bytes": 40073,
+        "path": "studies/wave-clock/report.json",
+        "sha256": "c9f10f043140c8e38eb25eec087e68076594d8be955790d6016f0e4223027c00"
+      },
+      "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+      "summary": {
+        "bytes": 2031,
+        "path": "studies/wave-clock/summary.json",
+        "sha256": "bc64d7f2a825c240d42ed2ad39283b68837866a6193806f9b2c2c452293ffb8f"
+      },
+      "tasks": 72
     }
   },
   "submit": "Submit one JSON entry at entries/{challenge-id}/{lowercase-handle}.json by pull request. Never include credentials or executable code."

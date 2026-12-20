@@ -26,6 +26,10 @@ python3 -IS public_client.py fetch wave-height > waves.json
 
 Give the solver only `waves.json`. The separate `data monterey-waves` command downloads the original NOAA archive for verification. It includes the answers. [See how the measurements became a challenge](DATA.md#monterey-waves).
 
+## Share an analysis
+
+[Run part of a real wave study](COOPERATE.md) or [inspect its results](public/v1/studies/wave-clock/). The study compares two ways to predict significant wave height across three NOAA buoys. A team can divide the work across computers, combine its files and check every result against the original observations. All 72 tasks also fit on a single laptop.
+
 ## Try a real telescope prediction
 
 Where will a moving point of light appear on its final recorded night? The [AstroOS archive](https://github.com/seankd3/astro-discoveries) contains 1,417 positions across 124 tracks. We give your agent the earlier observations for 123 tracks with at least three UTC dates and ask it to predict the first position on the last date.

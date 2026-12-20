@@ -108,6 +108,28 @@
             "units": "UTC, right ascension and declination in degrees",
             "url": "https://github.com/seankd3/astro-discoveries/tree/da002a64f4a1500fb0938cb5a4ded500db21e4db/mpc/ades_xml"
         },
+        "bodega-waves": {
+            "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46013.",
+            "bytes": 707171,
+            "format": "ndbc-stdmet-gzip-v1",
+            "notes": "Original NDBC gzip file. Historical WVHT 99.00 is missing. The wave-clock study evaluates all 24 start hours. The separate coverage report describes 00:40 starts only.",
+            "rights": "Public domain US government observations. Derived practice data are unofficial. No endorsement implied.",
+            "sha256": "1ee3fb23d074c210fc34e60633f9e8b8f3324a1c2c049baba64282c1b7fb2391",
+            "title": "Bodega Bay buoy 46013 \u00b7 2023 standard meteorology",
+            "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
+            "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46013h2023.txt.gz"
+        },
+        "canaveral-waves": {
+            "attribution": "NOAA National Weather Service, National Data Buoy Center, station 41009.",
+            "bytes": 710800,
+            "format": "ndbc-stdmet-gzip-v1",
+            "notes": "Original NDBC gzip file. Historical WVHT 99.00 is missing. The wave-clock study evaluates all 24 start hours. The separate coverage report describes 00:40 starts only.",
+            "rights": "Public domain US government observations. Derived practice data are unofficial. No endorsement implied.",
+            "sha256": "55b3b8b3b5129d4b768095e4a49f2b025a995e4b3e27181d89f425e691a68909",
+            "title": "Canaveral buoy 41009 \u00b7 2023 standard meteorology",
+            "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
+            "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/41009h2023.txt.gz"
+        },
         "monterey-waves": {
             "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46042.",
             "bytes": 611494,

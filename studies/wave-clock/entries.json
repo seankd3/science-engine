@@ -1,0 +1,1298 @@
+[
+  {
+    "cpu_us": 819,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 141,
+      "boundary": 0,
+      "history_gap": 69,
+      "last_error_cm": 8679,
+      "last_only": 31,
+      "mean_error_cm": 8977,
+      "mean_only": 26,
+      "neither": 96,
+      "target_gap": 2
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.00"
+  },
+  {
+    "cpu_us": 867,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 163,
+      "boundary": 0,
+      "history_gap": 61,
+      "last_error_cm": 8247,
+      "last_only": 22,
+      "mean_error_cm": 8745,
+      "mean_only": 15,
+      "neither": 98,
+      "target_gap": 6
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.01"
+  },
+  {
+    "cpu_us": 842,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 169,
+      "boundary": 0,
+      "history_gap": 51,
+      "last_error_cm": 8392,
+      "last_only": 32,
+      "mean_error_cm": 9219,
+      "mean_only": 9,
+      "neither": 101,
+      "target_gap": 3
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.02"
+  },
+  {
+    "cpu_us": 851,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 170,
+      "boundary": 0,
+      "history_gap": 48,
+      "last_error_cm": 8676,
+      "last_only": 19,
+      "mean_error_cm": 9092,
+      "mean_only": 17,
+      "neither": 107,
+      "target_gap": 4
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.03"
+  },
+  {
+    "cpu_us": 1959,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 171,
+      "boundary": 0,
+      "history_gap": 44,
+      "last_error_cm": 8927,
+      "last_only": 23,
+      "mean_error_cm": 9191,
+      "mean_only": 20,
+      "neither": 103,
+      "target_gap": 4
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.04"
+  },
+  {
+    "cpu_us": 843,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 174,
+      "boundary": 0,
+      "history_gap": 43,
+      "last_error_cm": 8784,
+      "last_only": 19,
+      "mean_error_cm": 9242,
+      "mean_only": 17,
+      "neither": 105,
+      "target_gap": 7
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.05"
+  },
+  {
+    "cpu_us": 897,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 149,
+      "boundary": 0,
+      "history_gap": 42,
+      "last_error_cm": 9255,
+      "last_only": 30,
+      "mean_error_cm": 9602,
+      "mean_only": 21,
+      "neither": 115,
+      "target_gap": 8
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.06"
+  },
+  {
+    "cpu_us": 1297,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 162,
+      "boundary": 0,
+      "history_gap": 43,
+      "last_error_cm": 8923,
+      "last_only": 22,
+      "mean_error_cm": 9286,
+      "mean_only": 20,
+      "neither": 109,
+      "target_gap": 9
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.07"
+  },
+  {
+    "cpu_us": 808,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 157,
+      "boundary": 0,
+      "history_gap": 42,
+      "last_error_cm": 8996,
+      "last_only": 26,
+      "mean_error_cm": 9376,
+      "mean_only": 21,
+      "neither": 113,
+      "target_gap": 6
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.08"
+  },
+  {
+    "cpu_us": 1501,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 155,
+      "boundary": 0,
+      "history_gap": 42,
+      "last_error_cm": 8312,
+      "last_only": 34,
+      "mean_error_cm": 9212,
+      "mean_only": 16,
+      "neither": 106,
+      "target_gap": 12
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.09"
+  },
+  {
+    "cpu_us": 922,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 158,
+      "boundary": 0,
+      "history_gap": 43,
+      "last_error_cm": 9102,
+      "last_only": 25,
+      "mean_error_cm": 9206,
+      "mean_only": 31,
+      "neither": 100,
+      "target_gap": 8
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.10"
+  },
+  {
+    "cpu_us": 793,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 156,
+      "boundary": 0,
+      "history_gap": 43,
+      "last_error_cm": 8593,
+      "last_only": 27,
+      "mean_error_cm": 8929,
+      "mean_only": 20,
+      "neither": 108,
+      "target_gap": 11
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.11"
+  },
+  {
+    "cpu_us": 1109,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 161,
+      "boundary": 0,
+      "history_gap": 49,
+      "last_error_cm": 8172,
+      "last_only": 24,
+      "mean_error_cm": 8502,
+      "mean_only": 22,
+      "neither": 93,
+      "target_gap": 16
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.12"
+  },
+  {
+    "cpu_us": 950,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 144,
+      "boundary": 1,
+      "history_gap": 52,
+      "last_error_cm": 9054,
+      "last_only": 19,
+      "mean_error_cm": 8837,
+      "mean_only": 26,
+      "neither": 107,
+      "target_gap": 16
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.13"
+  },
+  {
+    "cpu_us": 792,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 152,
+      "boundary": 1,
+      "history_gap": 56,
+      "last_error_cm": 9045,
+      "last_only": 20,
+      "mean_error_cm": 9295,
+      "mean_only": 16,
+      "neither": 113,
+      "target_gap": 7
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.14"
+  },
+  {
+    "cpu_us": 1520,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 141,
+      "boundary": 1,
+      "history_gap": 58,
+      "last_error_cm": 9438,
+      "last_only": 19,
+      "mean_error_cm": 9981,
+      "mean_only": 14,
+      "neither": 126,
+      "target_gap": 6
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.15"
+  },
+  {
+    "cpu_us": 891,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 133,
+      "boundary": 1,
+      "history_gap": 62,
+      "last_error_cm": 8734,
+      "last_only": 24,
+      "mean_error_cm": 9265,
+      "mean_only": 25,
+      "neither": 114,
+      "target_gap": 6
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.16"
+  },
+  {
+    "cpu_us": 870,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 147,
+      "boundary": 1,
+      "history_gap": 58,
+      "last_error_cm": 9319,
+      "last_only": 20,
+      "mean_error_cm": 9628,
+      "mean_only": 17,
+      "neither": 118,
+      "target_gap": 4
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.17"
+  },
+  {
+    "cpu_us": 1029,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 136,
+      "boundary": 1,
+      "history_gap": 61,
+      "last_error_cm": 9084,
+      "last_only": 26,
+      "mean_error_cm": 9503,
+      "mean_only": 20,
+      "neither": 115,
+      "target_gap": 6
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.18"
+  },
+  {
+    "cpu_us": 932,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 144,
+      "boundary": 1,
+      "history_gap": 63,
+      "last_error_cm": 8656,
+      "last_only": 21,
+      "mean_error_cm": 9000,
+      "mean_only": 23,
+      "neither": 106,
+      "target_gap": 7
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.19"
+  },
+  {
+    "cpu_us": 793,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 139,
+      "boundary": 1,
+      "history_gap": 69,
+      "last_error_cm": 8637,
+      "last_only": 21,
+      "mean_error_cm": 8736,
+      "mean_only": 23,
+      "neither": 108,
+      "target_gap": 4
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.20"
+  },
+  {
+    "cpu_us": 1431,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 139,
+      "boundary": 1,
+      "history_gap": 67,
+      "last_error_cm": 8948,
+      "last_only": 25,
+      "mean_error_cm": 9455,
+      "mean_only": 20,
+      "neither": 109,
+      "target_gap": 4
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.21"
+  },
+  {
+    "cpu_us": 1064,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 142,
+      "boundary": 1,
+      "history_gap": 71,
+      "last_error_cm": 8892,
+      "last_only": 23,
+      "mean_error_cm": 9500,
+      "mean_only": 14,
+      "neither": 111,
+      "target_gap": 3
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.22"
+  },
+  {
+    "cpu_us": 813,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 139,
+      "boundary": 1,
+      "history_gap": 72,
+      "last_error_cm": 8036,
+      "last_only": 26,
+      "mean_error_cm": 8643,
+      "mean_only": 15,
+      "neither": 104,
+      "target_gap": 8
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "bodega-waves.23"
+  },
+  {
+    "cpu_us": 1533,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 265,
+      "boundary": 0,
+      "history_gap": 14,
+      "last_error_cm": 5628,
+      "last_only": 13,
+      "mean_error_cm": 5900,
+      "mean_only": 12,
+      "neither": 59,
+      "target_gap": 2
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.00"
+  },
+  {
+    "cpu_us": 925,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 255,
+      "boundary": 0,
+      "history_gap": 10,
+      "last_error_cm": 6397,
+      "last_only": 16,
+      "mean_error_cm": 6506,
+      "mean_only": 12,
+      "neither": 69,
+      "target_gap": 3
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.01"
+  },
+  {
+    "cpu_us": 899,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 260,
+      "boundary": 0,
+      "history_gap": 11,
+      "last_error_cm": 6231,
+      "last_only": 15,
+      "mean_error_cm": 6633,
+      "mean_only": 6,
+      "neither": 73,
+      "target_gap": 0
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.02"
+  },
+  {
+    "cpu_us": 1541,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 255,
+      "boundary": 0,
+      "history_gap": 10,
+      "last_error_cm": 6399,
+      "last_only": 18,
+      "mean_error_cm": 6804,
+      "mean_only": 10,
+      "neither": 69,
+      "target_gap": 3
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.03"
+  },
+  {
+    "cpu_us": 933,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 252,
+      "boundary": 0,
+      "history_gap": 10,
+      "last_error_cm": 6218,
+      "last_only": 23,
+      "mean_error_cm": 6675,
+      "mean_only": 7,
+      "neither": 71,
+      "target_gap": 2
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.04"
+  },
+  {
+    "cpu_us": 857,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 250,
+      "boundary": 0,
+      "history_gap": 8,
+      "last_error_cm": 6247,
+      "last_only": 20,
+      "mean_error_cm": 6778,
+      "mean_only": 15,
+      "neither": 71,
+      "target_gap": 1
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.05"
+  },
+  {
+    "cpu_us": 1081,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 265,
+      "boundary": 0,
+      "history_gap": 9,
+      "last_error_cm": 5959,
+      "last_only": 17,
+      "mean_error_cm": 6526,
+      "mean_only": 9,
+      "neither": 64,
+      "target_gap": 1
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.06"
+  },
+  {
+    "cpu_us": 889,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 268,
+      "boundary": 0,
+      "history_gap": 11,
+      "last_error_cm": 5965,
+      "last_only": 17,
+      "mean_error_cm": 6298,
+      "mean_only": 5,
+      "neither": 62,
+      "target_gap": 2
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.07"
+  },
+  {
+    "cpu_us": 934,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 274,
+      "boundary": 0,
+      "history_gap": 8,
+      "last_error_cm": 6072,
+      "last_only": 11,
+      "mean_error_cm": 6381,
+      "mean_only": 9,
+      "neither": 62,
+      "target_gap": 1
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.08"
+  },
+  {
+    "cpu_us": 465,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 267,
+      "boundary": 0,
+      "history_gap": 10,
+      "last_error_cm": 5938,
+      "last_only": 20,
+      "mean_error_cm": 6457,
+      "mean_only": 12,
+      "neither": 55,
+      "target_gap": 1
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.09"
+  },
+  {
+    "cpu_us": 1016,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 272,
+      "boundary": 0,
+      "history_gap": 10,
+      "last_error_cm": 5561,
+      "last_only": 13,
+      "mean_error_cm": 6146,
+      "mean_only": 10,
+      "neither": 59,
+      "target_gap": 1
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.10"
+  },
+  {
+    "cpu_us": 892,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 268,
+      "boundary": 0,
+      "history_gap": 9,
+      "last_error_cm": 5679,
+      "last_only": 8,
+      "mean_error_cm": 6082,
+      "mean_only": 11,
+      "neither": 67,
+      "target_gap": 2
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.11"
+  },
+  {
+    "cpu_us": 975,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 261,
+      "boundary": 0,
+      "history_gap": 7,
+      "last_error_cm": 5972,
+      "last_only": 16,
+      "mean_error_cm": 6215,
+      "mean_only": 13,
+      "neither": 66,
+      "target_gap": 2
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.12"
+  },
+  {
+    "cpu_us": 956,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 265,
+      "boundary": 1,
+      "history_gap": 6,
+      "last_error_cm": 5798,
+      "last_only": 20,
+      "mean_error_cm": 6198,
+      "mean_only": 7,
+      "neither": 62,
+      "target_gap": 4
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.13"
+  },
+  {
+    "cpu_us": 858,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 262,
+      "boundary": 1,
+      "history_gap": 6,
+      "last_error_cm": 6020,
+      "last_only": 21,
+      "mean_error_cm": 6391,
+      "mean_only": 9,
+      "neither": 65,
+      "target_gap": 1
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.14"
+  },
+  {
+    "cpu_us": 1380,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 254,
+      "boundary": 1,
+      "history_gap": 6,
+      "last_error_cm": 6486,
+      "last_only": 16,
+      "mean_error_cm": 6732,
+      "mean_only": 13,
+      "neither": 73,
+      "target_gap": 2
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.15"
+  },
+  {
+    "cpu_us": 888,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 245,
+      "boundary": 1,
+      "history_gap": 6,
+      "last_error_cm": 7005,
+      "last_only": 12,
+      "mean_error_cm": 7224,
+      "mean_only": 15,
+      "neither": 82,
+      "target_gap": 4
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.16"
+  },
+  {
+    "cpu_us": 905,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 245,
+      "boundary": 1,
+      "history_gap": 7,
+      "last_error_cm": 6900,
+      "last_only": 12,
+      "mean_error_cm": 7122,
+      "mean_only": 12,
+      "neither": 83,
+      "target_gap": 5
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.17"
+  },
+  {
+    "cpu_us": 878,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 259,
+      "boundary": 1,
+      "history_gap": 9,
+      "last_error_cm": 6124,
+      "last_only": 16,
+      "mean_error_cm": 6665,
+      "mean_only": 9,
+      "neither": 69,
+      "target_gap": 2
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.18"
+  },
+  {
+    "cpu_us": 1003,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 258,
+      "boundary": 1,
+      "history_gap": 11,
+      "last_error_cm": 6056,
+      "last_only": 17,
+      "mean_error_cm": 6548,
+      "mean_only": 10,
+      "neither": 66,
+      "target_gap": 2
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.19"
+  },
+  {
+    "cpu_us": 933,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 260,
+      "boundary": 1,
+      "history_gap": 12,
+      "last_error_cm": 5974,
+      "last_only": 15,
+      "mean_error_cm": 6119,
+      "mean_only": 11,
+      "neither": 62,
+      "target_gap": 4
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.20"
+  },
+  {
+    "cpu_us": 844,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 262,
+      "boundary": 1,
+      "history_gap": 13,
+      "last_error_cm": 5604,
+      "last_only": 15,
+      "mean_error_cm": 5912,
+      "mean_only": 13,
+      "neither": 60,
+      "target_gap": 1
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.21"
+  },
+  {
+    "cpu_us": 928,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 260,
+      "boundary": 1,
+      "history_gap": 14,
+      "last_error_cm": 5678,
+      "last_only": 22,
+      "mean_error_cm": 5828,
+      "mean_only": 13,
+      "neither": 53,
+      "target_gap": 2
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.22"
+  },
+  {
+    "cpu_us": 939,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 269,
+      "boundary": 1,
+      "history_gap": 15,
+      "last_error_cm": 5562,
+      "last_only": 7,
+      "mean_error_cm": 5719,
+      "mean_only": 12,
+      "neither": 59,
+      "target_gap": 2
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "canaveral-waves.23"
+  },
+  {
+    "cpu_us": 774,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 167,
+      "boundary": 0,
+      "history_gap": 70,
+      "last_error_cm": 7276,
+      "last_only": 18,
+      "mean_error_cm": 7433,
+      "mean_only": 12,
+      "neither": 91,
+      "target_gap": 7
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.00"
+  },
+  {
+    "cpu_us": 975,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 162,
+      "boundary": 0,
+      "history_gap": 72,
+      "last_error_cm": 8377,
+      "last_only": 12,
+      "mean_error_cm": 8214,
+      "mean_only": 14,
+      "neither": 102,
+      "target_gap": 3
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.01"
+  },
+  {
+    "cpu_us": 761,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 161,
+      "boundary": 0,
+      "history_gap": 78,
+      "last_error_cm": 7911,
+      "last_only": 18,
+      "mean_error_cm": 8341,
+      "mean_only": 13,
+      "neither": 93,
+      "target_gap": 2
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.02"
+  },
+  {
+    "cpu_us": 419,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 155,
+      "boundary": 0,
+      "history_gap": 77,
+      "last_error_cm": 8239,
+      "last_only": 14,
+      "mean_error_cm": 8576,
+      "mean_only": 17,
+      "neither": 99,
+      "target_gap": 3
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.03"
+  },
+  {
+    "cpu_us": 1123,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 162,
+      "boundary": 0,
+      "history_gap": 75,
+      "last_error_cm": 7908,
+      "last_only": 27,
+      "mean_error_cm": 8148,
+      "mean_only": 12,
+      "neither": 82,
+      "target_gap": 7
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.04"
+  },
+  {
+    "cpu_us": 881,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 159,
+      "boundary": 0,
+      "history_gap": 74,
+      "last_error_cm": 8120,
+      "last_only": 20,
+      "mean_error_cm": 8704,
+      "mean_only": 12,
+      "neither": 95,
+      "target_gap": 5
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.05"
+  },
+  {
+    "cpu_us": 1263,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 158,
+      "boundary": 0,
+      "history_gap": 81,
+      "last_error_cm": 7182,
+      "last_only": 23,
+      "mean_error_cm": 7986,
+      "mean_only": 9,
+      "neither": 85,
+      "target_gap": 9
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.06"
+  },
+  {
+    "cpu_us": 1127,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 154,
+      "boundary": 0,
+      "history_gap": 80,
+      "last_error_cm": 7588,
+      "last_only": 17,
+      "mean_error_cm": 7987,
+      "mean_only": 19,
+      "neither": 88,
+      "target_gap": 7
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.07"
+  },
+  {
+    "cpu_us": 815,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 166,
+      "boundary": 0,
+      "history_gap": 78,
+      "last_error_cm": 7916,
+      "last_only": 20,
+      "mean_error_cm": 8487,
+      "mean_only": 7,
+      "neither": 89,
+      "target_gap": 5
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.08"
+  },
+  {
+    "cpu_us": 1074,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 157,
+      "boundary": 0,
+      "history_gap": 77,
+      "last_error_cm": 8095,
+      "last_only": 21,
+      "mean_error_cm": 8592,
+      "mean_only": 21,
+      "neither": 86,
+      "target_gap": 3
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.09"
+  },
+  {
+    "cpu_us": 1123,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 166,
+      "boundary": 0,
+      "history_gap": 79,
+      "last_error_cm": 7719,
+      "last_only": 13,
+      "mean_error_cm": 8214,
+      "mean_only": 15,
+      "neither": 88,
+      "target_gap": 4
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.10"
+  },
+  {
+    "cpu_us": 792,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 159,
+      "boundary": 0,
+      "history_gap": 79,
+      "last_error_cm": 7340,
+      "last_only": 22,
+      "mean_error_cm": 7764,
+      "mean_only": 13,
+      "neither": 85,
+      "target_gap": 7
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.11"
+  },
+  {
+    "cpu_us": 867,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 152,
+      "boundary": 0,
+      "history_gap": 78,
+      "last_error_cm": 7559,
+      "last_only": 26,
+      "mean_error_cm": 7960,
+      "mean_only": 15,
+      "neither": 90,
+      "target_gap": 4
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.12"
+  },
+  {
+    "cpu_us": 969,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 150,
+      "boundary": 1,
+      "history_gap": 78,
+      "last_error_cm": 7630,
+      "last_only": 22,
+      "mean_error_cm": 7782,
+      "mean_only": 17,
+      "neither": 92,
+      "target_gap": 5
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.13"
+  },
+  {
+    "cpu_us": 818,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 150,
+      "boundary": 1,
+      "history_gap": 79,
+      "last_error_cm": 8107,
+      "last_only": 21,
+      "mean_error_cm": 8557,
+      "mean_only": 17,
+      "neither": 97,
+      "target_gap": 0
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.14"
+  },
+  {
+    "cpu_us": 1193,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 147,
+      "boundary": 1,
+      "history_gap": 80,
+      "last_error_cm": 7698,
+      "last_only": 19,
+      "mean_error_cm": 7951,
+      "mean_only": 19,
+      "neither": 93,
+      "target_gap": 6
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.15"
+  },
+  {
+    "cpu_us": 931,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 159,
+      "boundary": 1,
+      "history_gap": 78,
+      "last_error_cm": 7440,
+      "last_only": 23,
+      "mean_error_cm": 7571,
+      "mean_only": 15,
+      "neither": 85,
+      "target_gap": 4
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.16"
+  },
+  {
+    "cpu_us": 826,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 172,
+      "boundary": 1,
+      "history_gap": 78,
+      "last_error_cm": 6904,
+      "last_only": 24,
+      "mean_error_cm": 7213,
+      "mean_only": 7,
+      "neither": 78,
+      "target_gap": 5
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.17"
+  },
+  {
+    "cpu_us": 535,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 174,
+      "boundary": 1,
+      "history_gap": 72,
+      "last_error_cm": 7068,
+      "last_only": 14,
+      "mean_error_cm": 7652,
+      "mean_only": 15,
+      "neither": 85,
+      "target_gap": 4
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.18"
+  },
+  {
+    "cpu_us": 885,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 171,
+      "boundary": 1,
+      "history_gap": 70,
+      "last_error_cm": 7110,
+      "last_only": 21,
+      "mean_error_cm": 7581,
+      "mean_only": 14,
+      "neither": 81,
+      "target_gap": 7
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.19"
+  },
+  {
+    "cpu_us": 856,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 171,
+      "boundary": 1,
+      "history_gap": 65,
+      "last_error_cm": 6979,
+      "last_only": 18,
+      "mean_error_cm": 6929,
+      "mean_only": 19,
+      "neither": 83,
+      "target_gap": 8
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.20"
+  },
+  {
+    "cpu_us": 1109,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 169,
+      "boundary": 1,
+      "history_gap": 68,
+      "last_error_cm": 7048,
+      "last_only": 13,
+      "mean_error_cm": 7289,
+      "mean_only": 17,
+      "neither": 90,
+      "target_gap": 7
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.21"
+  },
+  {
+    "cpu_us": 845,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 162,
+      "boundary": 1,
+      "history_gap": 72,
+      "last_error_cm": 6695,
+      "last_only": 19,
+      "mean_error_cm": 7105,
+      "mean_only": 13,
+      "neither": 91,
+      "target_gap": 7
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.22"
+  },
+  {
+    "cpu_us": 895,
+    "handle": "reference",
+    "method": "Compare persistence and rounded trailing mean against each available paired target.",
+    "result": {
+      "both": 166,
+      "boundary": 1,
+      "history_gap": 70,
+      "last_error_cm": 6918,
+      "last_only": 20,
+      "mean_error_cm": 7086,
+      "mean_only": 18,
+      "neither": 85,
+      "target_gap": 5
+    },
+    "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437",
+    "task": "monterey-waves.23"
+  }
+]

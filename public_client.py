@@ -126,6 +126,39 @@ class Exchange:
         )
         return raw
 
+    def study(self, name, part="manifest"):
+        require(
+            re.fullmatch("[a-z0-9][a-z0-9-]{1,63}", name)
+            and part in ("manifest", "report", "summary"),
+            "invalid study request",
+        )
+        item = self.index["studies"][name]
+        raw = self.checked(item[part], f"studies/{name}/{part}.json")
+        body = json.loads(raw)
+        if part == "summary":
+            require(
+                body["study"] == item["study"] and body["checked"] == item["tasks"],
+                "wrong study summary",
+            )
+        else:
+            spec = body if part == "manifest" else body["manifest"]
+            require(
+                spec["id"] == name
+                and spec["protocol"] == item["protocol"]
+                and sorted(spec["cases"]) == item["datasets"]
+                and digest(
+                    (
+                        json.dumps(
+                            spec, sort_keys=True, separators=(",", ":"), allow_nan=False
+                        )
+                        + "\n"
+                    ).encode()
+                )
+                == item["study"],
+                "wrong study manifest",
+            )
+        return raw
+
     def standings(self):
         return self.checked(self.index["leaderboard"], "leaderboard.json")
 
@@ -182,6 +215,11 @@ def main():
     )
     cli.add_argument("--pin", help="expected SHA-256 of the index")
     cmds = cli.add_subparsers(dest="action", required=True)
+    study = cmds.add_parser("study")
+    study.add_argument("name")
+    study.add_argument(
+        "--part", choices=["manifest", "summary", "report"], default="manifest"
+    )
     for action in (
         "question",
         "coverage",
@@ -203,6 +241,8 @@ def main():
             cmd.add_argument("--receipt")
     args = cli.parse_args()
     api = Exchange(args.ref, args.pin)
+    if args.action == "study":
+        return api.study(args.name, args.part)
     if args.action == "question":
         return api.question(args.name)
     if args.action == "coverage":

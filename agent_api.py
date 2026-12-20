@@ -17,8 +17,8 @@ import catalog
 import cooperate
 import evidence as research
 import links
-import offsets
 import ranking
+import waveclock
 from host_round import checker, operate
 from ranking import rank_rows
 from roundcheck import (
@@ -390,20 +390,30 @@ def create_app(root=ROOT):
                         "handle": {"type": "string"},
                         "method": {"type": "string", "minLength": 10, "maxLength": 500},
                         "cpu_us": {"type": "integer", "minimum": 0, "maximum": 10**12},
-                        "result": object_schema(
-                            {
-                                "grid_sha256": {"type": "string"},
-                                **{
-                                    key: {"type": "integer", "minimum": 0}
-                                    for key in (
-                                        "aligned",
-                                        "fixed_b",
-                                        "fixed_c",
-                                        "total",
-                                    )
-                                },
-                            }
-                        ),
+                        "result": {
+                            "oneOf": [
+                                object_schema(
+                                    {
+                                        "grid_sha256": {"type": "string"},
+                                        **{
+                                            k: {"type": "integer", "minimum": 0}
+                                            for k in (
+                                                "aligned",
+                                                "fixed_b",
+                                                "fixed_c",
+                                                "total",
+                                            )
+                                        },
+                                    }
+                                ),
+                                object_schema(
+                                    {
+                                        key: {"type": "integer", "minimum": 0}
+                                        for key in waveclock.COUNTS
+                                    }
+                                ),
+                            ]
+                        },
                     }
                 ),
             }
@@ -418,7 +428,8 @@ def create_app(root=ROOT):
 
     @api.get("/v1/studies/{name}/summary")
     def summary(name: str):
-        return offsets.summarize(cooperate.report(root, name))
+        report = cooperate.report(root, name)
+        return cooperate.engine(report["manifest"]).summarize(report)
 
     @api.get("/v1/studies/{name}/leaderboard")
     def contributors(name: str):

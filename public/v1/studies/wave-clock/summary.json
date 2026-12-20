@@ -1,0 +1,72 @@
+{
+  "checked": 72,
+  "last_better_at_all_additional_stations": true,
+  "limitations": "Descriptive comparison on these station-years only. Overlapping windows and weather systems are correlated. Missing observations may be selective. No significance, independent validation, forecast safety or discovery claim.",
+  "question": "Does repeating the latest significant wave height beat averaging the last three for a six-hour prediction at both additional stations, across all UTC starts?",
+  "stations": {
+    "bodega-waves": {
+      "both": 3642,
+      "boundary": 11,
+      "history_gap": 1309,
+      "last_error_cm": 210901,
+      "last_mae_cm": 28.998,
+      "last_only": 578,
+      "mean_error_cm": 220422,
+      "mean_mae_cm": 30.307,
+      "mean_only": 468,
+      "neither": 2585,
+      "pairs": 7273,
+      "start_hours_by_lower_error": {
+        "empty": 0,
+        "last": 23,
+        "mean": 1,
+        "tied": 0
+      },
+      "starts": 8760,
+      "target_gap": 167
+    },
+    "canaveral-waves": {
+      "both": 6251,
+      "boundary": 11,
+      "history_gap": 232,
+      "last_error_cm": 145473,
+      "last_mae_cm": 17.181,
+      "last_only": 380,
+      "mean_error_cm": 153859,
+      "mean_mae_cm": 18.172,
+      "mean_only": 255,
+      "neither": 1581,
+      "pairs": 8467,
+      "start_hours_by_lower_error": {
+        "empty": 0,
+        "last": 24,
+        "mean": 0,
+        "tied": 0
+      },
+      "starts": 8760,
+      "target_gap": 50
+    },
+    "monterey-waves": {
+      "both": 3869,
+      "boundary": 11,
+      "history_gap": 1808,
+      "last_error_cm": 180827,
+      "last_mae_cm": 26.526,
+      "last_only": 465,
+      "mean_error_cm": 189122,
+      "mean_mae_cm": 27.743,
+      "mean_only": 350,
+      "neither": 2133,
+      "pairs": 6817,
+      "start_hours_by_lower_error": {
+        "empty": 0,
+        "last": 22,
+        "mean": 2,
+        "tied": 0
+      },
+      "starts": 8760,
+      "target_gap": 124
+    }
+  },
+  "study": "bf399af2de79ae1a4f956952c0cb3df84a333be5a69fe14fbbe94e3400e97437"
+}
