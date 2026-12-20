@@ -270,8 +270,20 @@ def changes(old, fresh, item):
         previous = packet(old) if old else current
         if previous != current:
             delta.update(previous_packet=previous, packet_sha256=current)
+
+        def invitation(reader):
+            if "review" in reader.index["questions"][name]:
+                return reader.review(name)["selection"]
+
+        active = invitation(fresh)
+        prior = invitation(old) if old else active
+        if active != prior:
+            delta.update(previous_request=prior, review_request=active)
+            if active:
+                delta["invitation"] = fresh.index["questions"][name]["review"]
         if not (
             previous != current
+            or active != prior
             or delta["new_proposals"]
             or delta["decisions"]
             or delta["suggestion_changed"]
@@ -286,6 +298,10 @@ def changes(old, fresh, item):
             uses=len(delta.get("new_uses", [])),
             test_changed=delta["suggestion_changed"],
             inputs_changed=previous != current,
+            review_request_changed=active != prior,
+            review_skill=fresh.index["questions"][name]["review"]["skill"]
+            if active
+            else None,
             next_skill=(delta["next_test"] or {}).get("skill"),
             profile_links_removed=len(delta.get("removed_profile_links", [])),
         )

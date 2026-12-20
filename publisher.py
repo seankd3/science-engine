@@ -33,6 +33,7 @@ def initialize(dest, repository):
         "returns",
         "next",
         "requests",
+        "invitations",
         "inputs",
         "challenges",
         "data",

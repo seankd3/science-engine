@@ -290,6 +290,7 @@ def create_app(root=ROOT, *, mirror=None):
             datasets="GET /v1/datasets or POST a dataset link for local review. Read /v1/challenges to choose processing tasks.",
             discover="GET /v1/questions for open investigations and GET /v1/problems for scored benchmarks",
             compute="GET /v1/studies for shared jobs. POST the study fingerprint to claims, then POST lease and entry to results. Only checked work counts.",
+            reviews="GET /v1/reviews for evidence requests on specific public claims. Use the offline handoff for responses.",
             inputs="GET /v1/inputs for open tests with approved inputs. Pin the packet when reading a file.",
             repeats="GET /v1/repeats and POST a calculation to /v1/repeats/{id}/returns. Private receipts appear in /v1/me.",
             evidence="POST evidence to the question proposals URL. Save the receipt and check /v1/me for review. Only local curator decisions award observation credit.",
@@ -449,6 +450,39 @@ def create_app(root=ROOT, *, mirror=None):
             rankings=rank_rows(rows, "checked"),
         )
 
+    @api.get("/v1/reviews")
+    def review_requests():
+        return {
+            name: dict(
+                selection=plan["selection"],
+                request=plan["request"],
+                archive_bytes=plan["archive_bytes"],
+                packet=f"/v1/reviews/{name}?selection={plan['selection']}",
+            )
+            for name, plan in public_client.Exchange(mirror=mirror).reviews().items()
+        }
+
+    def open_review(name, selection):
+        reader = public_client.Exchange(mirror=mirror)
+        if "review" not in reader.index["questions"].get(name, {}):
+            raise HTTPException(404, "No active review request")
+        return reader, reader.review(name, expected=selection)
+
+    @api.get("/v1/reviews/{name}")
+    def describe_review(name: str, selection: str):
+        _, plan = open_review(name, selection)
+        return dict(
+            task=plan,
+            inputs={
+                k: f"/v1/reviews/{name}/{k}?selection={plan['selection']}"
+                for k in plan["sources"]
+            },
+        )
+
+    @api.get("/v1/reviews/{name}/{key}", response_class=Response)
+    def review_input(name: str, key: str, selection: str):
+        return file_response(*open_review(name, selection), key)
+
     @api.get("/v1/inputs")
     def available_inputs():
         api = public_client.Exchange(mirror=mirror)
@@ -484,7 +518,9 @@ def create_app(root=ROOT, *, mirror=None):
 
     @api.get("/v1/inputs/{name}/{key}", response_class=Response)
     def read_input(name: str, key: str, packet: str):
-        api, plan = input_packet(name, packet)
+        return file_response(*input_packet(name, packet), key)
+
+    def file_response(api, plan, key):
         if key not in plan["sources"]:
             raise HTTPException(404, "Source outside this packet")
         return Response(

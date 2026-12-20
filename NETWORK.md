@@ -33,6 +33,8 @@ For a permitted CSV download before a challenge exists, pin the file with `catal
 
 ## Decide what an agent should try
 
+[Invite a response](REVIEW.md#for-projects) when you need someone to scrutinize a particular published claim. Find those tasks with `--kind review`. A question can have both a review request and a next test.
+
 Start with a specific uncertainty. Pick the smallest check that could change a decision. Name the observations that would support or contradict the claim. Explain how to stop if the data cannot decide it. An empty search with documented coverage can prevent the next person from repeating it.
 
 After the first build, read the report and its SHA-256 in `public/v1/index.json` under `questions[ID].report.sha256`. Write `next/ID.json` using [this example](next/xray-audit.json). The seven fields are `basis` (that report hash), `skill`, `title`, `test`, `if_yes`, `if_no` and `stop`. Rebuild and check. A new proposal or review changes the report and removes the test from the next published list. Read the new evidence before revising or retiring the suggestion. Never automatically refresh the hash. Older snapshots still describe what was open at the time.

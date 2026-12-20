@@ -17,7 +17,7 @@ import returns
 import series
 import volunteer
 import waveclock
-from public_client import check_test, input_plan
+from public_client import check_test, input_plan, review_plan, review_target
 from ranking import add_result, leaderboard
 from roundcheck import MAX_ANSWER, MAX_PACKET, encode, fingerprint, read, receipt
 from verify import load, require, sha
@@ -101,6 +101,32 @@ def render_board(standings, boards, index, sources):
                 "",
             ]
         )
+    invitations = [
+        (name, item) for name, item in index["questions"].items() if "review" in item
+    ]
+    if invitations:
+        lines.extend(
+            [
+                "## Check a specific claim",
+                "",
+                "Return evidence for or against one claim. [Review guide](https://github.com/seankd3/science-engine/blob/main/REVIEW.md)",
+                "",
+            ]
+        )
+        for name, item in invitations:
+            plan = review_plan(item, sources)
+            request = plan["request"]
+            link_to = item["guide"]["path"] + "#record-" + request["proposal"][:12]
+            lines.extend(
+                [
+                    f"**[{research.prose(request['title'])}]({link_to})**",
+                    "",
+                    research.prose(request["use"]),
+                    "",
+                    f"{plan['archive_bytes']:,} attached bytes · `python3 -IS public_client.py review {name}`",
+                    "",
+                ]
+            )
     tests = [
         (name, item) for name, item in index["questions"].items() if item.get("next")
     ]
@@ -499,22 +525,35 @@ def snapshot():
     require(not studies.keys() & work.keys(), "duplicate study ID")
     sources = datasets(rounds, studies, add, work)
     measurements.publish(questions, sources)
-    for name, offer in catalog.records("inputs"):
-        require(name in questions, "unknown question for input packet")
-        question = questions[name]
-        fingerprint(offer["test"])
-        if not question["next"] or receipt(question["next"]) != offer["test"]:
-            continue
-        # A source or permission change retires the offer without retiring the test.
-        require(type(offer.get("inputs")) is dict, "invalid inputs")
-        for key, pin in offer["inputs"].items():
-            fingerprint(pin)
-            source = sources.get(key)
-            if not source or not source["download"] or receipt(source["source"]) != pin:
-                break
-        else:
-            question["inputs"] = offer
-            input_plan(question, sources)
+    for directory, kind in (("inputs", "inputs"), ("invitations", "review")):
+        for name, offer in catalog.records(directory):
+            require(name in questions, "unknown question for " + kind)
+            question = questions[name]
+            if kind == "review":
+                fingerprint(offer["basis"])
+                if offer["basis"] != question["report"]["sha256"]:
+                    continue
+            else:
+                fingerprint(offer["test"])
+                if not question["next"] or receipt(question["next"]) != offer["test"]:
+                    continue
+            # Retire requests when a source record or redistribution permission changes.
+            require(type(offer.get("inputs")) is dict, "invalid inputs")
+            for key, pin in offer["inputs"].items():
+                fingerprint(pin)
+                source = sources.get(key)
+                if (
+                    not source
+                    or not source["download"]
+                    or receipt(source["source"]) != pin
+                ):
+                    break
+            else:
+                question[kind] = offer
+                if kind == "review":
+                    review_target(review_plan(question, sources), reports[name])
+                else:
+                    input_plan(question, sources)
     index = dict(
         protocol=VERSION,
         repository=repository,

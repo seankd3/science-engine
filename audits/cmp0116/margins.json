@@ -1,0 +1,28 @@
+{
+  "catalog": {
+    "bearing_east_of_north_deg": 40.736594,
+    "nearest": "2CXO J121032.6+392420X",
+    "rival": "2CXO J121033.5+392433",
+    "shift_arcsec": 1.587462,
+    "sides": [
+      "2CXO J121032.6+392420X",
+      "2CXO J121033.5+392433"
+    ],
+    "stable_below_one_arcsec": true
+  },
+  "entries": 14,
+  "hard": {
+    "bearing_east_of_north_deg": 220.73715,
+    "nearest": "2CXO J121033.5+392433",
+    "rival": "2CXO J121032.6+392420X",
+    "shift_arcsec": 1.200936,
+    "sides": [
+      "2CXO J121033.5+392433",
+      "2CXO J121032.6+392420X"
+    ],
+    "stable_below_one_arcsec": true
+  },
+  "selection": "837c0c8f5f4c073effb1dcd9b20cc7bc4fcfcda2f53c92ed9dc5429178611115",
+  "source_sha256": "a5f2b67065d4a724e6a07a533c7fa48457e9c4b6ee8c5d13bc474ca06b21ad2b",
+  "step_arcsec": 0.0001
+}

@@ -4,6 +4,8 @@
 
 This is an exploratory check of one [AstroOS candidate](https://github.com/seankd3/astro-discoveries/blob/da002a64f4a1500fb0938cb5a4ded500db21e4db/gold_samples/xray_swings_gold_verified.csv) on 20 December 2026. See the [prior analysis](https://github.com/seankd3/astro-discoveries/blob/da002a64f4a1500fb0938cb5a4ded500db21e4db/manuscripts/rnaas_paper2_xray_swings.tex) and the [published investigation](../../public/v1/questions/xray-audit.md) for review status. A survey-wide false-match estimate cannot decide which nearby emitter supplied these particular photons.
 
+[Check how far either position could move before its nearest entry changes](../review-checks.md#two-reported-positions-two-different-nearest-entries). This follow-up uses all 14 entries in the same field.
+
 ## Check the positions
 
 We queried the [HEASARC XMMSLEWCLN v3.1 table](https://heasarc.gsfc.nasa.gov/W3Browse/all/xmmslewcln.html) and [Chandra Source Catalog 2.1](https://cxc.cfa.harvard.edu/csc2.1/) master sources over RA 182.61–182.67° and Dec 39.39–39.43°. This box encloses every screening circle below. It returned 2 XMM rows and 14 Chandra rows. The XMM designation `XMMSL3 J121032.3+392421` occurs twice. Identify a detection by its name **and observation ID**. Never infer a position from its name.

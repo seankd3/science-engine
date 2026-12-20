@@ -239,6 +239,8 @@ class AgentClient(unittest.IsolatedAsyncioTestCase):
                     str(BASE / "science_mcp.py"),
                     "--handle",
                     "DeskTest",
+                    "--max-jobs",
+                    "2",
                     "--out",
                     tmp,
                 ],
@@ -272,7 +274,7 @@ class AgentClient(unittest.IsolatedAsyncioTestCase):
                 task = await call("describe_work", choice=choice)
                 ticket = task["ticket"]
                 staged = await call("start_work", ticket=ticket)
-                self.assertEqual(staged["jobs_left"], 0)
+                self.assertEqual(staged["jobs_left"], 1)
                 answer = solve(Path(staged["worker"]))
                 del answer["check"]
                 answer.update(
@@ -300,3 +302,29 @@ class AgentClient(unittest.IsolatedAsyncioTestCase):
                     receipt(json.loads(Path(result["file"]).read_bytes())),
                     result["receipt"],
                 )
+
+                # The existing calculation already paid for this review's field.
+                listing = await call("find_work", kind="review", skill="sky-geometry")
+                (row,) = listing["items"]
+                detail = await call("describe_work", choice=row["choice"])
+                self.assertEqual(detail["uncached_archive_bytes"], 0)
+                ticket = detail["ticket"]
+                start = await call("start_work", ticket=ticket)
+                self.assertEqual(start["jobs_left"], 0)
+                request = detail["request"]
+                reply = dict(
+                    claim="A simulated objection from the test client.",
+                    method="Compare the catalog and hard coordinates.",
+                    locator="Example only",
+                    source="https://example.org/field",
+                    uncertainty="Same field data. No independent evidence.",
+                    relation=dict(kind="challenges", receipt=request["proposal"]),
+                )
+                result = await call("save_result", ticket=ticket, answer=reply)
+                share = await call(
+                    "prepare_contribution", ticket=ticket, receipt=result["receipt"]
+                )
+                obj = json.loads(Path(share["file"]).read_bytes())
+                self.assertEqual(obj["kind"], "review")
+                self.assertEqual(obj["selection"], receipt(request))
+                self.assertEqual(obj["record"]["relation"], reply["relation"])

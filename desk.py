@@ -36,6 +36,24 @@ def save(path, value, limit=MAX_ANSWER):
             require(read(path, limit) == raw, "a different return already exists")
 
 
+def verify_inputs(files, packet):
+    require(
+        files.is_dir()
+        and not files.is_symlink()
+        and {p.name for p in files.iterdir()}
+        == {"task.json", *(v["file"] for v in packet["sources"].values())}
+        and read(files / "task.json", MAX_ANSWER) == encode(packet),
+        "changed input packet",
+    )
+    for spec in packet["sources"].values():
+        source = spec["source"]
+        raw = read(files / spec["file"], source["bytes"])
+        require(
+            len(raw) == source["bytes"] and sha(raw) == source["sha256"],
+            "changed test input",
+        )
+
+
 class Desk:
     def __init__(self, sources, folder, handle, budget, jobs):
         volunteer.participant(handle)
@@ -65,7 +83,7 @@ class Desk:
                 offers = {}
                 feed = load(api.datasets())
                 for kind, pin, item in network.inventory(api):
-                    if kind not in ("next", "work", "repeat", "series"):
+                    if kind not in ("next", "work", "repeat", "series", "review"):
                         continue
                     text(item["label"])
                     if kind == "series":
@@ -111,7 +129,7 @@ class Desk:
     def find(self, kind=None, skill=None, offset=0, quantity=None, instrument=None):
         self.discover()
         require(
-            kind in (None, "next", "repeat", "work", "series")
+            kind in (None, "next", "repeat", "work", "series", "review")
             and type(offset) is int
             and offset >= 0,
             "invalid selection",
@@ -137,6 +155,7 @@ class Desk:
                     instrument=item.get("instrument"),
                     target_count=item.get("target_count"),
                     packet_sha256=item.get("packet_sha256"),
+                    proposal=item.get("proposal"),
                     baseline_bytes=item.get("baseline_bytes"),
                     decision_limits=item.get("decision_limits"),
                     station=item.get("dataset") if k == "work" else None,
@@ -186,6 +205,22 @@ class Desk:
                     coverage=description["coverage"],
                     action="Verify the instrument grid and compare one-gap daily peaks against complete dates with the same clock position hidden.",
                 )
+            elif kind == "review":
+                packet = api.review(name, expected=pin)
+                handoff.check_author(packet, self.handle)
+                brief = dict(
+                    request=packet["request"],
+                    target=packet["target"],
+                    status=packet["status"],
+                    question_source=sources[key],
+                    limits=packet["project"]["limits"],
+                    acceptance=packet["project"]["acceptance"],
+                    action="Check the cited claim. Return linked evidence with limitations and shared dependencies. No decision or credit is awarded.",
+                )
+                sources = {
+                    k: catalog.dataset(v["source"])
+                    for k, v in packet["sources"].items()
+                }
             elif kind == "next":
                 project = load(api.question(name))["context"]["project"]
                 brief = dict(
@@ -307,6 +342,8 @@ class Desk:
                     skill=item["skill"],
                     local=state,
                 )
+                if kind == "review":
+                    task["proposal"] = item["proposal"]
                 if kind == "work":
                     task["hour"] = item["task"]
                 tasks.append(task)
@@ -416,6 +453,8 @@ class Desk:
             report = gaps.audit(info, slots)
             (folder / "result.json").write_bytes(encode(report))
             origin["audit"] = receipt(report)
+        elif kind == "review":
+            api.review(name, folder / "worker", size, pin)
         elif kind == "next":
             (folder / "worker").mkdir(mode=0o700)
             (folder / "worker" / "question.json").write_bytes(api.next_tests(name))
@@ -532,6 +571,8 @@ class Desk:
             inline = report
             for key in ("months", "dates"):
                 inline["comparison"].pop(key, None)
+        elif kind == "review":
+            verify_inputs(worker, api.review(item["id"], expected=pin))
         elif kind == "next":
             expected = api.next_tests(item["id"])
             require(
@@ -540,23 +581,11 @@ class Desk:
             )
             if item["packet_sha256"]:
                 packet = api.inputs(item["id"], expected=item["packet_sha256"])
-                files = folder / "inputs"
                 require(
-                    record["packet_sha256"] == packet["packet_sha256"]
-                    and files.is_dir()
-                    and not files.is_symlink()
-                    and {p.name for p in files.iterdir()}
-                    == {"task.json", *(v["file"] for v in packet["sources"].values())}
-                    and read(files / "task.json", MAX_ANSWER) == encode(packet),
+                    record["packet_sha256"] == packet["packet_sha256"],
                     "changed input packet",
                 )
-                for spec in packet["sources"].values():
-                    source = spec["source"]
-                    raw = read(files / spec["file"], source["bytes"])
-                    require(
-                        len(raw) == source["bytes"] and sha(raw) == source["sha256"],
-                        "changed test input",
-                    )
+                verify_inputs(folder / "inputs", packet)
         else:
             raw = read(folder / "result.json", MAX_ANSWER)
             batch = load(raw)
@@ -653,7 +682,7 @@ class Desk:
             kind,
             item["id"],
             entry,
-            pin if kind == "next" else None,
+            pin if kind in ("next", "review") else None,
             handle=self.handle,
         )
         path = folder / ("contribution-" + receipt(packet) + ".json")
@@ -700,19 +729,11 @@ class Desk:
             )
             detail = returns.inspect(api, name, entry)
         else:
-            fields(
-                answer,
-                {"claim", "method", "source", "locator", "uncertainty", "relation"},
-            )
             report = load(api.question(name))
             spec = report["context"]
-            proposal = {k: v for k, v in answer.items() if k != "relation"}
-            proposal.update(question_sha256=spec["question_sha256"], handle=self.handle)
-            entry = dict(
-                context_sha256=receipt(spec),
-                proposal=proposal,
-                relation=answer["relation"],
-            )
+            entry = handoff.proposal(spec, self.handle, answer)
+            if kind == "review":
+                handoff.response(api.review(name, expected=pin), entry)
             token = receipt(entry)
             require(token not in report["proposals"], "proposal already published")
             report["proposals"][token] = entry

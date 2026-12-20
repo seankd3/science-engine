@@ -132,8 +132,22 @@ def input_plan(question, feed):
         and len(method) <= 1000,
         "invalid worker instructions",
     )
-    pins = offer["inputs"]
-    require(type(pins) is dict and 1 <= len(pins) <= 8, "choose one to eight sources")
+    files, total = source_files(offer["inputs"], feed)
+    require(files, "choose one to eight sources")
+    result = dict(
+        packet_sha256=digest(canonical(offer)),
+        test=offer["test"],
+        instructions=method,
+        sources=files,
+        archive_bytes=total,
+    )
+    require(len(canonical(result)) <= 65536, "input description too large")
+    return result
+
+
+def source_files(pins, feed):
+    """Price only approved, exact records. An empty set can represent a text review."""
+    require(type(pins) is dict and 0 <= len(pins) <= 8, "too many or invalid sources")
     files = {}
     total = 0
     for i, key in enumerate(sorted(pins), 1):
@@ -166,15 +180,62 @@ def input_plan(question, feed):
         total += size
         require(total <= 8 * 1024**2, "input packet too large")
         files[key] = dict(file=f"input-{i}{suffix}", source=source)
-    result = dict(
-        packet_sha256=digest(canonical(offer)),
-        test=offer["test"],
-        instructions=method,
+    return files, total
+
+
+def review_plan(item, feed):
+    request = item["review"]
+    require(
+        type(request) is dict
+        and set(request)
+        == {
+            "protocol",
+            "basis",
+            "proposal",
+            "skill",
+            "title",
+            "check",
+            "use",
+            "stop",
+            "inputs",
+        }
+        and request["protocol"] == "science-engine/review-request-1",
+        "invalid review request",
+    )
+    for key in ("title", "check", "use", "stop"):
+        value = request[key]
+        require(
+            type(value) is str
+            and value.isprintable()
+            and 10 <= len(value.strip())
+            and len(value) <= 500,
+            "invalid review text",
+        )
+    require(re.fullmatch(SLUG, request["skill"]), "invalid review skill")
+    for key in ("basis", "proposal"):
+        require(
+            re.fullmatch("[a-f0-9]{64}", request[key]), "invalid review fingerprint"
+        )
+    require(request["basis"] == item["report"]["sha256"], "stale review request")
+    files, total = source_files(request["inputs"], feed)
+    return dict(
+        selection=digest(canonical(request)),
+        request=request,
         sources=files,
         archive_bytes=total,
     )
-    require(len(canonical(result)) <= 65536, "input description too large")
-    return result
+
+
+def review_target(plan, report):
+    request = plan["request"]
+    require(digest(canonical(report)) == request["basis"], "review report changed")
+    token = request["proposal"]
+    target = report["proposals"].get(token)
+    require(
+        target is not None and digest(canonical(target)) == token,
+        "missing review target",
+    )
+    return target
 
 
 class Exchange:
@@ -274,6 +335,44 @@ class Exchange:
             expected is None or expected == plan["packet_sha256"],
             "input selection changed",
         )
+        return self.stage(plan, feed, dest, maximum, only)
+
+    def reviews(self):
+        feed = decode(self.datasets())
+        return {
+            name: review_plan(item, feed)
+            for name, item in self.index["questions"].items()
+            if "review" in item
+        }
+
+    def review(self, name, dest=None, maximum=0, expected=None):
+        require(re.fullmatch(SLUG, name), "invalid question ID")
+        item = self.index["questions"][name]
+        require("review" in item, "no active review request")
+        feed = decode(self.datasets())
+        plan = review_plan(item, feed)
+        require(
+            expected is None or plan["selection"] == expected, "review request changed"
+        )
+        report = decode(self._question(name, feed))
+        plan.update(
+            target=review_target(plan, report),
+            project=report["context"]["project"],
+            question_source=feed[item["dataset"]]["source"],
+            status=report["summary"]["latest"][plan["request"]["proposal"]],
+        )
+        relation = plan["target"]["relation"]
+        if relation is not None:
+            parent = report["proposals"][relation["receipt"]]
+            require(
+                digest(canonical(parent)) == relation["receipt"],
+                "changed related evidence",
+            )
+            plan["related"] = parent
+        require(len(canonical(plan)) <= 65536, "review description too large")
+        return self.stage(plan, feed, dest, maximum, None)
+
+    def stage(self, plan, feed, dest, maximum, only):
         require(
             only is None or (dest is not None and only in plan["sources"]),
             "choose a listed input and destination",
@@ -318,6 +417,9 @@ class Exchange:
         )
 
     def question(self, name):
+        return self._question(name, None)
+
+    def _question(self, name, feed):
         require(re.fullmatch("[a-z0-9][a-z0-9-]{1,63}", name), "invalid question ID")
         item = self.index["questions"][name]
         raw = self.checked(item["report"], f"questions/{name}.json")
@@ -329,7 +431,9 @@ class Exchange:
             and spec["project"]["question"] == item["question"],
             "wrong question",
         )
-        source = decode(self.datasets())[spec["dataset"]]["source"]
+        if feed is None:
+            feed = decode(self.datasets())
+        source = feed[spec["dataset"]]["source"]
         fingerprint = digest(canonical(source))
         require(
             spec["dataset_record_sha256"] == fingerprint
@@ -474,6 +578,11 @@ def main():
     inputs.add_argument("--max-bytes", type=int, default=0)
     inputs.add_argument("--expect")
     inputs.add_argument("--only", help="fetch just one named source into a new folder")
+    review = cmds.add_parser("review")
+    review.add_argument("name", nargs="?")
+    review.add_argument("--out", type=Path)
+    review.add_argument("--max-bytes", type=int, default=0)
+    review.add_argument("--expect")
     task = cmds.add_parser("next")
     task.add_argument("name", nargs="?")
     study = cmds.add_parser("study")
@@ -508,6 +617,14 @@ def main():
         return canonical(
             api.inputs(args.name, args.out, args.max_bytes, args.expect, args.only)
         )
+    if args.action == "review":
+        if not args.name:
+            require(
+                args.out is None and args.expect is None,
+                "choose a question to stage or pin",
+            )
+            return canonical(api.reviews())
+        return canonical(api.review(args.name, args.out, args.max_bytes, args.expect))
     if args.action == "next":
         return api.next_tests(args.name)
     if args.action == "study":

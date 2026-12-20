@@ -145,6 +145,8 @@ The report comes from a first-party replay using the fixed test and the same NOA
 
 **Decision.** Stop varying the matching window. The data still support between 136 and 332 hits over 365 days. Four additional definite misses would reduce the upper bound below 329. The [next test](../../public/v1/questions/wave-peaks.md) needs a new source of original observations at the requested timestamps. Until one appears, leave the question open.
 
+[What if we delete controls even with a positive mean?](../review-checks.md#one-reused-control-day-can-change-the-sign) A separate exploratory check reports every deletion and leaves the original condition intact.
+
 ## Reproduce both years
 
 Run these commands in a trusted checkout using standard Python 3.10 or later. They work offline.

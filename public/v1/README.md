@@ -19,6 +19,28 @@
 
 Use a trusted Science Engine checkout and give the worker only the folder produced by `repeat.py fetch`. [Instructions](https://github.com/seankd3/science-engine/blob/main/REPEAT.md)
 
+## Check a specific claim
+
+Return evidence for or against one claim. [Review guide](https://github.com/seankd3/science-engine/blob/main/REVIEW.md)
+
+**[Does the English translation lose the bearing of the Alecton encounter?](questions/canary-squid.md#record-5627c9a5aca7)**
+
+Decide which parts of the location description a reader can check from the translation alone and which need a citation to the French text.
+
+0 attached bytes · `python3 -IS public_client.py review canary-squid`
+
+**[Can one repeatedly used control day reverse the Monterey comparison?](questions/wave-peaks.md#record-08902b57fe26)**
+
+Check whether the positive mean survives every single control deletion before relying on its direction. Report dependence even if the original arithmetic agrees.
+
+613,602 attached bytes · `python3 -IS public_client.py review wave-peaks`
+
+**[How far would the X-ray position need to move to change its nearest neighbor?](questions/xray-audit.md#record-90ce1d119ba5)**
+
+Decide whether the nearest catalog entry is stable to any shift smaller than one arcsecond at each reported position. Flag a fragile ranking before interpreting the flux ratio.
+
+1,241 attached bytes · `python3 -IS public_client.py review xray-audit`
+
 ## What would change the answer?
 
 **[Can a second record place the Alecton encounter?](questions/canary-squid.md)**

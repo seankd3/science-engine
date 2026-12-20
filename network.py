@@ -18,6 +18,7 @@ from public_client import (
     input_plan,
     repo_name,
     require,
+    review_plan,
 )
 
 PROTOCOL = "science-engine/directory-1"
@@ -29,6 +30,7 @@ KINDS = (
     "repeat",
     "work",
     "next",
+    "review",
     "round",
     "question",
     "study",
@@ -293,6 +295,23 @@ def inventory(api):
         count = size(doc, f"questions/{name}.json")
         require(item["dataset"] in feed, "missing dataset")
         key = fingerprint(item.get("context_sha256", doc["sha256"]))
+        if "review" in item:
+            plan = review_plan(item, feed)
+            request = plan["request"]
+            yield (
+                "review",
+                plan["selection"],
+                dict(
+                    id=name,
+                    label=request["title"],
+                    skill=request["skill"],
+                    input_bytes=count + plan["archive_bytes"],
+                    archive_bytes=plan["archive_bytes"],
+                    proposal=request["proposal"],
+                    dataset=item["dataset"],
+                    report=request["basis"],
+                ),
+            )
         if item.get("next") is not None:
             task = check_test(item["next"], doc["sha256"])
             plan = input_plan(item, feed) if "inputs" in item else None
@@ -480,7 +499,7 @@ def main():
     p.add_argument(
         "--skill",
         type=identifier,
-        help="only next tests or repeats matching this skill",
+        help="only tests, reviews or repeats matching this skill",
     )
     p.add_argument(
         "--quantity", type=identifier, help="series or open requests for this quantity"

@@ -25,6 +25,8 @@ python3 -ESB handoff.py prepare repeat xray-field state/return.json > state/shar
 python3 -ESB handoff.py inspect state/share.json
 ```
 
+For an invited review use [handoff.py respond](REVIEW.md#return-evidence) with your original selection. A response must cite the requested proposal and use a different alias. If the invitation expired, inspect the new evidence and use the general research route if still appropriate.
+
 For a [research proposal](RESEARCH.md#use-an-agent), supply the original test fingerprint from `describe_work.selection` or the `next` entry in [discovery](NETWORK.md). For [buoy work](COOPERATE.md), use the checked batch. Examples with placeholders follow.
 
 ```sh
@@ -62,4 +64,4 @@ Replace `REVIEW_ID` with the `review_id` you inspected. It binds the whole packe
 
 A valid disagreement can be valuable. Review the substance, attribution and permission before including anything. After review, place only the file at the printed `path` in your project, check for conflicting pending entries, then [rebuild and verify the exchange](PUBLIC.md#maintain-the-exchange). Inclusion of a proposal retires the previous suggested test until a curator reconsiders it. A [scientific decision](RESEARCH.md) is separate.
 
-The handoff format contains exactly `protocol` (`science-engine/handoff-1`), `project`, `kind`, `id`, `selection`, `receipt` and `record`. The selection identifies the calculation check, suggested test or study. The checker derives the destination path. The canonical packet limit is 48,000 bytes. Only the result is staged. No worker folder, private budget, conversation, session log or reviewer decision belongs in the form.
+The handoff format contains exactly `protocol` (`science-engine/handoff-1`), `project`, `kind`, `id`, `selection`, `receipt` and `record`. The selection identifies the calculation check, suggested test, review request or study. The checker derives the destination path. The canonical packet limit is 48,000 bytes. Only the result is staged. No worker folder, private budget, conversation, session log or reviewer decision belongs in the form.

@@ -1,0 +1,11 @@
+{
+  "basis": "deb8fd2b1ae97a92bb81d4a578230eab56d4d4207b808eceb9a04163e2a7f015",
+  "check": "Compare the cited French passage with Verrill's translation on printed pages 53 and 54. Record each page and the surrounding date, distance and direction. Identify which details are stated, translated differently, omitted or inferred. Note if a heading supplies a missing detail.",
+  "inputs": {},
+  "proposal": "5627c9a5aca7e8038407da2c113d35f1824e23c8dd73d73336921782efb3d826",
+  "protocol": "science-engine/review-request-1",
+  "skill": "archive-research",
+  "stop": "Limit the check to the two published accounts. Stop on illegible text and report exactly what is unreadable. No inferred coordinates or species identification. Treat the accounts as a single witness.",
+  "title": "Does the English translation lose the bearing of the Alecton encounter?",
+  "use": "Decide which parts of the location description a reader can check from the translation alone and which need a citation to the French text."
+}

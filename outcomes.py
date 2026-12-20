@@ -167,13 +167,23 @@ def lookup(api, target, token):
     kind = target["kind"]
     pin = target["sha256"]
     fingerprint(pin)
-    if kind == "next":
+    if kind in ("next", "review"):
         report = load(api.question(name))
         review = research.replay(report)
         _, view = influence.read_view(api, name, report)
         if token not in view:
             return dict(status="not_in_snapshot")
         entry = view[token]
+        response = {}
+        if kind == "review":
+            relation = report["proposals"][token]["relation"]
+            require(
+                relation and relation["receipt"] == target["proposal"],
+                "response target changed",
+            )
+            response["responds_to"] = dict(
+                **relation, review=view[relation["receipt"]]["review"]
+            )
         latest = entry["review"]
         event = (
             report["decisions"][latest["decision"] - 1]
@@ -187,6 +197,7 @@ def lookup(api, target, token):
             head=review["head"],
             uses=entry["uses"],
             responses=entry["responses"],
+            **response,
         )
     if kind == "repeat":
         report = returns.replay(api, name, expected=pin)

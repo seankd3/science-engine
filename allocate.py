@@ -13,6 +13,7 @@ import follow
 import network
 import public_client as client
 import repeat
+import research
 import watch
 from roundcheck import encode, fields, fingerprint, read, receipt, text
 from verify import load, require
@@ -92,7 +93,7 @@ def validate(policy):
             repos.add(client.repo_name(row["repo"]))
             network.identifier(row["id"])
             require(
-                row["kind"] in ("work", "next", "series", "repeat"),
+                row["kind"] in ("work", "next", "series", "repeat", "review"),
                 "unsupported target kind",
             )
             fingerprint(row["sha256"])
@@ -115,6 +116,15 @@ def resolve(api, key, item):
         if item.get("packet_sha256"):
             archive = item["archive_bytes"]
             target.update(archive_bytes=archive, packet_sha256=item["packet_sha256"])
+    elif kind == "review":
+        packet = api.review(name, expected=pin)
+        research.replay(load(api.question(name)))
+        archive = packet["archive_bytes"]
+        target.update(
+            skill=packet["request"]["skill"],
+            request=packet["request"],
+            archive_bytes=archive,
+        )
     elif kind == "repeat":
         task, _, _ = repeat.open_task(api, name, pin)
         _, review = repeat.evidence(api, task)

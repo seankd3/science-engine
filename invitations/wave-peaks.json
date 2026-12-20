@@ -1,0 +1,13 @@
+{
+  "basis": "3e8805898202b23be6a055e9be06d5252d6df9f0c9e4e422138d2a719f55068d",
+  "check": "Rebuild the nearby comparison on 2022 station 46042 WVHT at minute 40 UTC. For each distinct control day remove all matched pairs using that day without rematching. Report the number of distinct controls tested, the range of remaining mean differences, dates attaining the extremes, denominators and how often the sign reverses.",
+  "inputs": {
+    "monterey-2022": "4f6d441a27e90a9a5a1c30c38c0f2e604d359cd9725ac95a4b92f3fbbd28332b"
+  },
+  "proposal": "08902b57fe26033f035331fdf734bcc32882953c20525dd829df63be6c938e2e",
+  "protocol": "science-engine/review-request-1",
+  "skill": "time-series",
+  "stop": "Keep the original eligible pairs, hours, 7-day rule and equal weighting. Report a mismatch in the baseline separately. No imputation, seasonal tuning or claims about random missingness.",
+  "title": "Can one repeatedly used control day reverse the Monterey comparison?",
+  "use": "Check whether the positive mean survives every single control deletion before relying on its direction. Report dependence even if the original arithmetic agrees."
+}

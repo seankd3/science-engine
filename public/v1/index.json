@@ -55,6 +55,17 @@
         "bytes": 4401,
         "path": "questions/canary-squid.json",
         "sha256": "deb8fd2b1ae97a92bb81d4a578230eab56d4d4207b808eceb9a04163e2a7f015"
+      },
+      "review": {
+        "basis": "deb8fd2b1ae97a92bb81d4a578230eab56d4d4207b808eceb9a04163e2a7f015",
+        "check": "Compare the cited French passage with Verrill's translation on printed pages 53 and 54. Record each page and the surrounding date, distance and direction. Identify which details are stated, translated differently, omitted or inferred. Note if a heading supplies a missing detail.",
+        "inputs": {},
+        "proposal": "5627c9a5aca7e8038407da2c113d35f1824e23c8dd73d73336921782efb3d826",
+        "protocol": "science-engine/review-request-1",
+        "skill": "archive-research",
+        "stop": "Limit the check to the two published accounts. Stop on illegible text and report exactly what is unreadable. No inferred coordinates or species identification. Treat the accounts as a single witness.",
+        "title": "Does the English translation lose the bearing of the Alecton encounter?",
+        "use": "Decide which parts of the location description a reader can check from the translation alone and which need a citation to the French text."
       }
     },
     "kodiak-time": {
@@ -150,6 +161,19 @@
         "path": "questions/wave-peaks.json",
         "sha256": "3e8805898202b23be6a055e9be06d5252d6df9f0c9e4e422138d2a719f55068d"
       },
+      "review": {
+        "basis": "3e8805898202b23be6a055e9be06d5252d6df9f0c9e4e422138d2a719f55068d",
+        "check": "Rebuild the nearby comparison on 2022 station 46042 WVHT at minute 40 UTC. For each distinct control day remove all matched pairs using that day without rematching. Report the number of distinct controls tested, the range of remaining mean differences, dates attaining the extremes, denominators and how often the sign reverses.",
+        "inputs": {
+          "monterey-2022": "4f6d441a27e90a9a5a1c30c38c0f2e604d359cd9725ac95a4b92f3fbbd28332b"
+        },
+        "proposal": "08902b57fe26033f035331fdf734bcc32882953c20525dd829df63be6c938e2e",
+        "protocol": "science-engine/review-request-1",
+        "skill": "time-series",
+        "stop": "Keep the original eligible pairs, hours, 7-day rule and equal weighting. Report a mismatch in the baseline separately. No imputation, seasonal tuning or claims about random missingness.",
+        "title": "Can one repeatedly used control day reverse the Monterey comparison?",
+        "use": "Check whether the positive mean survives every single control deletion before relying on its direction. Report dependence even if the original arithmetic agrees."
+      },
       "uses": {
         "bytes": 6914,
         "path": "questions/wave-peaks/uses.json",
@@ -178,6 +202,19 @@
         "bytes": 3454,
         "path": "questions/xray-audit.json",
         "sha256": "02dcec36e8c06c9762fa8c2bde86ab65ef80c025a0c9d9840af0ec17383b62db"
+      },
+      "review": {
+        "basis": "02dcec36e8c06c9762fa8c2bde86ab65ef80c025a0c9d9840af0ec17383b62db",
+        "check": "Use all 14 Chandra positions, even those without a flux. At both XMM positions in observation 9328500003 find the nearest entry and the smallest angular shift in any direction that would tie it with a rival. Report the limiting rival and shift in arcseconds for each position. Check the boundary from both sides.",
+        "inputs": {
+          "cmp-field": "468996f49f8fca38d3e2295e3081c6e3111a59f9bc27cf1f6ee2a3cae17203cd"
+        },
+        "proposal": "90ce1d119ba5463dba75dc66e7cb044a338b299e099895b527b9252e426d0632",
+        "protocol": "science-engine/review-request-1",
+        "skill": "sky-geometry",
+        "stop": "Use only the attached field. Hold all Chandra positions fixed. One arcsecond is a sensitivity test. Do not use it as a pointing uncertainty, estimate a match probability or assign the emission to an object.",
+        "title": "How far would the X-ray position need to move to change its nearest neighbor?",
+        "use": "Decide whether the nearest catalog entry is stable to any shift smaller than one arcsecond at each reported position. Flag a fragile ranking before interpreting the flux ratio."
       },
       "uses": {
         "bytes": 1795,

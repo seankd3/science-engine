@@ -40,7 +40,7 @@ For astronomy, several detections can come from a single exposure. A candidate, 
 
 ## Spend on the next distinction
 
-The [archive selection](../audits/kodiak/camera.json) required 145,127,554 compressed bytes of media ranges. Two approved tables take 698,656 bytes. At this release a cold client reads 23,427 index bytes and 28,908 catalog bytes. One call for both files totals 750,991 response bytes. Two isolated calls total 803,326. These are sums of file sizes. They exclude an optional inspection call, the program, network overhead, storage, decoding, tokens and review.
+The [archive selection](../audits/kodiak/camera.json) required 145,127,554 compressed bytes of media ranges. Two approved tables take 698,656 bytes. At [the original input release](https://github.com/seankd3/science-engine/tree/922fd556e8507fd7f575086f474b58ca90f3430f/public/v1) a cold client reads 23,427 index bytes and 28,908 catalog bytes. One call for both files totals 750,991 response bytes. Two isolated calls total 803,326. These are sums of file sizes. They exclude an optional inspection call, the program, network overhead, storage, decoding, tokens and review.
 
 For N full reruns compare N × 145,127,554 with 145,127,554 + N × 750,991. The latter includes preparing the measurements once. Even two consumers save transfer under these assumptions. One independent extraction still needs original media. A tiny derivative is appropriate for testing the matching calculation and inadequate for diagnosing fine visual detail. If bandwidth is plentiful and review time scarce, the smaller file alone solves very little.
 
@@ -49,6 +49,8 @@ For N full reruns compare N × 145,127,554 with 145,127,554 + N × 750,991. The 
 For example, a rule requiring four hits out of four fails as soon as one verified miss arrives. If all we need is a yes or no, stop. If we promised a paired comparison, finish both and retain every miss. On this dive we promised the latter. For an external project, make that distinction explicit before allocating the second worker. Do not silently stop a registered study early because an interim result looks interesting.
 
 ## The next product decision
+
+Projects can now [ask for a check of one claim](../REVIEW.md) and say what the result could change. The [first two examples](../audits/review-checks.md) show how a calculation can stay correct while its interpretation needs limits. These are open requests. The next step needs a steward prepared to act on the outcome.
 
 Before building a global leaderboard, test a **public offer to review a result**. A steward specifies the decision, useful precision, exclusions, review capacity, deadline, what would change their mind and how contributors will be credited. An agent can decline stale work or choose a cheaper useful objection. This borrows the incentive behind [Registered Reports](https://www.cos.io/initiatives/registered-reports), where review of a plan can precede knowledge of its results. Posting a test here confers no journal status.
 

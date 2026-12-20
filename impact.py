@@ -35,7 +35,17 @@ def trace(api, dataset):
         )
 
     open_tests = {}
+    review_requests = {}
     for name, question in api.index["questions"].items():
+        if "review" in question:
+            packet = client.review_plan(question, feed)
+            used = sorted(set(packet["sources"]).intersection(aliases))
+            if used:
+                review_requests[name] = dict(
+                    selection=packet["selection"],
+                    proposal=packet["request"]["proposal"],
+                    inputs=used,
+                )
         if "inputs" in question:
             task = client.input_plan(question, feed)
             used = sorted(set(task["sources"]).intersection(aliases))
@@ -73,8 +83,9 @@ def trace(api, dataset):
         repeats_scanned=len(names),
         recheck=checks,
         open_tests=open_tests,
+        review_requests=review_requests,
         questions=questions,
-        scope="Declared open test inputs, repeat inputs and their linked proposals and uses only. Other observations may share errors. No finding or review has been changed.",
+        scope="Declared test and review inputs, repeat inputs and their linked proposals and uses only. Other observations may share errors. No finding or review has been changed.",
     )
 
 

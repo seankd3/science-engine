@@ -23,15 +23,42 @@ from roundcheck import (
 from verify import load, require, sha
 
 VERSION = "science-engine/handoff-1"
-KINDS = ("repeat", "next", "work")
+KINDS = ("repeat", "next", "work", "review")
 LIMIT = 48000
+
+
+def proposal(spec, handle, answer):
+    fields(answer, {"claim", "source", "method", "locator", "uncertainty", "relation"})
+    body = {k: v for k, v in answer.items() if k != "relation"}
+    body.update(question_sha256=spec["question_sha256"], handle=handle)
+    return dict(
+        context_sha256=receipt(spec), proposal=body, relation=answer["relation"]
+    )
+
+
+def check_author(packet, handle):
+    require(
+        type(handle) is str
+        and handle.lower() != packet["target"]["proposal"]["handle"].lower(),
+        "cannot answer your own review request",
+    )
+
+
+def response(packet, entry):
+    """A review request accepts linked evidence from another alias, never a ruling."""
+    rel = entry["relation"]
+    require(
+        type(rel) is dict and rel["receipt"] == packet["request"]["proposal"],
+        "respond to the requested proposal",
+    )
+    check_author(packet, entry["proposal"]["handle"])
 
 
 def prepare(api, kind, name, entry, selection=None, *, handle=None):
     """Bind an existing return to a chosen recipient. Only use its public fields."""
     require(kind in KINDS, "only calculations, evidence and buoy work can be shared")
     catalog.slug(name)
-    if kind == "next":
+    if kind in ("next", "review"):
         require(selection is not None, "supply the test selection from describe_work")
     elif kind == "work":
         require(
@@ -81,17 +108,20 @@ def check(api, packet, *, incoming=True):
         extra["comparison"] = info["comparison"]
         if incoming:
             published = token in returns.replay(api, name, expected=pin)["returns"]
-    elif kind == "next":
+    elif kind in ("next", "review"):
         report = load(api.question(name))
         research.replay(report)
         published = token in report["proposals"]
         if not published:
-            current = api.index["questions"][name].get("next")
-            require(
-                current and receipt(current) == pin,
-                "test changed, reassess the proposal",
-            )
-            client.check_test(current, receipt(report))
+            if kind == "review":
+                response(api.review(name, expected=pin), entry)
+            else:
+                current = api.index["questions"][name].get("next")
+                require(
+                    current and receipt(current) == pin,
+                    "test changed, reassess the proposal",
+                )
+                client.check_test(current, receipt(report))
             report["proposals"][token] = entry
             report["summary"] = research.summarize(
                 report["context"], report["proposals"], report["decisions"]
@@ -166,7 +196,14 @@ def main():
     create.add_argument("kind", choices=KINDS)
     create.add_argument("name")
     create.add_argument("record", type=Path)
-    create.add_argument("--selection", help="Original test SHA-256 for a next proposal")
+    create.add_argument("--selection", help="Original test or review request SHA-256")
+    respond = subs.add_parser(
+        "respond", help="Prepare linked evidence for an open review"
+    )
+    respond.add_argument("name")
+    respond.add_argument("answer", type=Path)
+    respond.add_argument("--handle", required=True)
+    respond.add_argument("--selection", required=True)
     for action in ("inspect", "stage"):
         sub = subs.add_parser(action)
         sub.add_argument("packet", type=Path)
@@ -175,10 +212,17 @@ def main():
             sub.add_argument("--expect", required=True, help="Review ID from inspect")
     a = cli.parse_args()
     api = client.Exchange(mirror=a.mirror)
+    if a.action == "respond":
+        spec = load(api.question(a.name))["context"]
+        entry = proposal(spec, a.handle, load(read(a.answer, MAX_ANSWER)))
+        sys.stdout.buffer.write(
+            encode(prepare(api, "review", a.name, entry, a.selection))
+        )
+        return
     if a.action == "prepare":
         require(
-            a.selection is None or a.kind == "next",
-            "selection applies to next proposals only",
+            a.selection is None or a.kind in ("next", "review"),
+            "selection applies to next and review proposals only",
         )
         result = prepare(
             api, a.kind, a.name, load(read(a.record, MAX_ANSWER)), a.selection
