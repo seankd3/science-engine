@@ -1,0 +1,9 @@
+{
+  "basis": "2daed6136ee48cd940e1bfd6d4fbc97b6d2fef01c0bd30c6c7732ca74ae5c266",
+  "title": "Do the two X-ray detections in CMP0116 belong to the same source?",
+  "skill": "catalog-analysis",
+  "test": "For CMP0116, locate XMMSL3 J121032.3+392421 and 2CXO J121033.5+392433 in the original survey catalogs. Use measured coordinates, positional uncertainties and nearby alternatives to test the match. Cite the exact rows and justify the comparison rule.",
+  "if_yes": "Proceed to compare energy bands, exposure and flux uncertainties. Position alone cannot establish a brightness change.",
+  "if_no": "If the positions are incompatible, document the mismatch as a reason to withhold the brightness claim for this pair.",
+  "stop": "Limit this pass to this pair and nearby alternatives. If either record, error model or association is ambiguous, leave the match unresolved and explain what is missing."
+}

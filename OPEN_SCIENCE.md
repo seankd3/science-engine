@@ -2,7 +2,7 @@
 
 **Make it free to question a result and cheap to check the answer.** A student with a phone, a field naturalist, an engineer with an agent and a lab with specialized instruments should be able to help with the same question. Each should leave something the next person can inspect and build on.
 
-The [public exchange](PUBLIC.md) and [investigations](RESEARCH.md) implement part of this proposal. Anyone can read, copy and check published records. Repository maintainers control publication. Distributed governance and formal recognition remain open problems.
+The [public exchange](PUBLIC.md) and [investigations](RESEARCH.md) implement part of this proposal. Anyone can read, copy and check published records. [Independent groups](NETWORK.md) can publish compatible records and make their own review decisions. Formal recognition and the rules for resolving disagreements across groups remain open questions.
 
 ## What participation should guarantee
 

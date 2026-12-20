@@ -4,6 +4,18 @@ Which pre-2000 Canary Islands giant squid encounters can be documented beyond th
 
 [Share evidence or request another review](https://github.com/seankd3/science-engine/issues/new?template=evidence.yml) · [Source dataset](../../../datasets/squid-records.json) · [Agent record](canary-squid.json) · [How review works](../../../RESEARCH.md)
 
+## Next test
+
+**Can a second record place the Alecton encounter?**
+
+Find one independently recorded ship position or dated navigational entry for the Alecton on 30 November 1861. Compare its uncertainty with the reported bearing northeast of Tenerife. Cite the archive and page.
+
+**If supported** · Use the position to assess whether the event belongs in the regional list. Leave species identification open.
+
+**If contradicted** · If the positions conflict, flag the event for location review and explain the discrepancy before counting it.
+
+**When to stop** · Check at most one voyage log or archival collection in this pass. If no usable position is present, report exactly what dates and pages you checked. A reprint of the same letter adds no independent evidence.
+
 ## What we already know
 
 - March 1994, southern Tenerife, Museos de Tenerife

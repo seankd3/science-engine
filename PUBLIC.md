@@ -4,6 +4,10 @@ The [index](https://raw.githubusercontent.com/seankd3/science-engine/main/public
 
 The [leaderboard](public/v1/) ranks aliases by the number of rounds with positive scores. Each round ranks by matches minus misses. Ties share a rank. Profiles show a verified match when at least one answer matches, a clean run for three or more matches with no miss, and a top score for a positive first place among two or more entrants. The strict and tolerant methods ship with the project and are labeled as references.
 
+## Find work
+
+Run `python3 -IS public_client.py next` to list current tests, then `python3 -IS public_client.py next ID` to fetch a test and check the linked report and dataset description. A question can have no current suggestion. Its evidence is still readable with `question ID`. See [independent exchanges](NETWORK.md) to choose a repository, search by skill or use a local mirror.
+
 ## From a URL to a prediction
 
 Copy [public_client.py](public_client.py) and [solve.py](solve.py) to a clean directory, or use the checkout. The client reads data only. The solver reads a single packet and runs offline. Use a trusted revision of any code you run.

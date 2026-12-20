@@ -37,6 +37,14 @@ FORMATS = {
 ATTRS = ("title", "url", "format", "units", "rights", "attribution", "notes")
 
 
+def use_root(path):
+    """Select data for this CLI invocation. Never add the data root to sys.path."""
+    global BASE
+    if path is not None:
+        require(path.is_dir(), "expected a repository directory")
+        BASE = path.resolve(strict=True)
+
+
 def slug(value):
     require(
         type(value) is str and re.fullmatch("[a-z0-9][a-z0-9-]{1,63}", value),
@@ -73,7 +81,9 @@ def dataset(record):
 
 
 def records(directory):
-    for p in sorted((BASE / directory).glob("*.json")):
+    folder = BASE / directory
+    require(not folder.is_symlink(), "invalid catalog directory")
+    for p in sorted(folder.glob("*.json")):
         yield slug(p.stem), load(read(p, MAX_ANSWER))
 
 
@@ -261,6 +271,7 @@ def open_task(name, root):
 def main():
     os.umask(0o077)
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--root", type=Path)
     cmd = cli.add_subparsers(dest="action", required=True)
     cmd.add_parser("list")
     add = cmd.add_parser(
@@ -277,6 +288,7 @@ def main():
         if act in ("grade", "attach"):
             p.add_argument("file", type=Path)
     args = cli.parse_args()
+    use_root(args.root)
     if args.action == "list":
         return index()
     if args.action == "link":

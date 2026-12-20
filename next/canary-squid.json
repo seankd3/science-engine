@@ -1,0 +1,9 @@
+{
+  "basis": "deb8fd2b1ae97a92bb81d4a578230eab56d4d4207b808eceb9a04163e2a7f015",
+  "title": "Can a second record place the Alecton encounter?",
+  "skill": "archive-research",
+  "test": "Find one independently recorded ship position or dated navigational entry for the Alecton on 30 November 1861. Compare its uncertainty with the reported bearing northeast of Tenerife. Cite the archive and page.",
+  "if_yes": "Use the position to assess whether the event belongs in the regional list. Leave species identification open.",
+  "if_no": "If the positions conflict, flag the event for location review and explain the discrepancy before counting it.",
+  "stop": "Check at most one voyage log or archival collection in this pass. If no usable position is present, report exactly what dates and pages you checked. A reprint of the same letter adds no independent evidence."
+}

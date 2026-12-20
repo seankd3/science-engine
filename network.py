@@ -1,0 +1,299 @@
+"""Discover data and work across operator-selected Science Engine exchanges."""
+
+import argparse
+import http.client
+import json
+import re
+import sys
+from pathlib import Path
+
+from public_client import (
+    LIMIT,
+    SLUG,
+    Exchange,
+    canonical,
+    check_test,
+    decode,
+    digest,
+    repo_name,
+    require,
+)
+
+PROTOCOL = "science-engine/directory-1"
+MAX_SOURCES = 16
+MAX_FEED = 2 * 1024 * 1024
+KINDS = ("next", "round", "question", "study", "dataset")
+ERRORS = (
+    ValueError,
+    KeyError,
+    TypeError,
+    AttributeError,
+    OverflowError,
+    RecursionError,
+    OSError,
+    http.client.HTTPException,
+)
+
+
+def fingerprint(value):
+    require(
+        type(value) is str and re.fullmatch("[a-f0-9]{64}", value),
+        "invalid fingerprint",
+    )
+    return value
+
+
+def identifier(value):
+    require(type(value) is str and re.fullmatch(SLUG, value), "invalid item ID")
+    return value
+
+
+def check_sources(sources):
+    require(
+        type(sources) is list and len(sources) <= MAX_SOURCES, "invalid source list"
+    )
+    seen = set()
+    for item in sources:
+        require(
+            type(item) is dict and set(item) == {"repo", "ref", "pin"},
+            "invalid source descriptor",
+        )
+        repo = repo_name(item["repo"])
+        ref = item["ref"]
+        require(
+            type(ref) is str and re.fullmatch("[0-9a-f]{40}", ref),
+            "use a full commit ID",
+        )
+        fingerprint(item["pin"])
+        key = (repo.lower(), ref)
+        require(key not in seen, "duplicate revision")
+        seen.add(key)
+
+
+def lock(revisions):
+    require(revisions, "specify at least one repository")
+    sources = []
+    for value in revisions:
+        repo, _, ref = value.partition("@")
+        sources.append(dict(repo=repo, ref=ref, pin="0" * 64))
+    check_sources(sources)
+    for item in sources:
+        api = Exchange(repo=item["repo"], ref=item["ref"])
+        item["pin"] = digest(api.raw)
+    return dict(protocol=PROTOCOL, sources=sources)
+
+
+def directory(path):
+    with path.open("rb") as f:
+        raw = f.read(65537)
+    require(len(raw) <= 65536, "directory too large")
+    body = decode(raw)
+    require(
+        type(body) is dict
+        and set(body) == {"protocol", "sources"}
+        and body["protocol"] == PROTOCOL,
+        "invalid directory",
+    )
+    check_sources(body["sources"])
+    return body["sources"]
+
+
+def size(info, expected, maximum=LIMIT):
+    require(
+        info["path"] == expected
+        and type(info["bytes"]) is int
+        and 0 < info["bytes"] <= maximum,
+        "unexpected file descriptor",
+    )
+    fingerprint(info["sha256"])
+    return info["bytes"]
+
+
+def inventory(api):
+    # Only the index and source descriptions. No participant URLs or answers.
+    size(api.index["datasets"], "datasets.json", MAX_FEED)
+    feed = decode(api.datasets())
+    downloads = {}
+    for name, item in feed.items():
+        identifier(name)
+        source = item["source"]
+        doc = item["download"]
+        count = None
+        key = digest(canonical(source))
+        if doc is not None:
+            suffix = ".txt.gz" if source["format"] == "ndbc-stdmet-gzip-v1" else ".csv"
+            count = size(doc, "../../data/" + name + suffix, 8 * 1024 * 1024)
+            require(
+                doc["sha256"] == source["sha256"] and count == source["bytes"],
+                "inconsistent source",
+            )
+            key = doc["sha256"]
+        downloads[name] = count
+        yield (
+            "dataset",
+            key,
+            dict(
+                id=name,
+                label=source["title"],
+                format=source["format"],
+                input_bytes=count,
+                download=doc is not None,
+            ),
+        )
+    for name, item in api.index["rounds"].items():
+        identifier(name)
+        doc = item["files"]["challenge"]
+        count = size(doc, f"rounds/{name}/challenge.json")
+        require(item["dataset"] in feed, "missing dataset")
+        yield (
+            "round",
+            doc["sha256"],
+            dict(
+                id=name,
+                label=item["question"],
+                input_bytes=count,
+                dataset=item["dataset"],
+            ),
+        )
+    for name, item in api.index.get("questions", {}).items():
+        identifier(name)
+        doc = item["report"]
+        count = size(doc, f"questions/{name}.json")
+        require(item["dataset"] in feed, "missing dataset")
+        key = fingerprint(item.get("context_sha256", doc["sha256"]))
+        if item.get("next") is not None:
+            task = check_test(item["next"], doc["sha256"])
+            yield (
+                "next",
+                digest(canonical(task)),
+                dict(
+                    id=name,
+                    label=task["title"],
+                    skill=task["skill"],
+                    input_bytes=count,
+                    dataset=item["dataset"],
+                    report=task["basis"],
+                ),
+            )
+        yield (
+            "question",
+            key,
+            dict(
+                id=name,
+                label=item["question"],
+                input_bytes=count,
+                dataset=item["dataset"],
+                report=doc["sha256"],
+            ),
+        )
+    for name, item in api.index.get("studies", {}).items():
+        identifier(name)
+        doc = item["manifest"]
+        count = size(doc, f"studies/{name}/manifest.json")
+        require(doc["sha256"] == item["study"], "study manifest differs")
+        ids = item["datasets"]
+        require(
+            type(ids) is list and ids and len(set(ids)) == len(ids),
+            "invalid input list",
+        )
+        for ident in ids:
+            require(downloads[ident] is not None, "missing study input")
+            count += downloads[ident]
+        size(item["report"], f"studies/{name}/report.json")
+        yield (
+            "study",
+            doc["sha256"],
+            dict(
+                id=name,
+                label=item["question"],
+                input_bytes=count,
+                datasets=ids,
+                report=item["report"]["sha256"],
+            ),
+        )
+
+
+def discover(sources, mirrors=(), kind=None, max_bytes=None, skill=None):
+    check_sources(sources)
+    require(1 <= len(sources) + len(mirrors) <= MAX_SOURCES, "choose 1 to 16 sources")
+    require(max_bytes is None or max_bytes >= 0, "invalid input budget")
+    origins = []
+    groups = {}
+    failed = 0
+    for config in [*sources, *(dict(mirror=path) for path in mirrors)]:
+        number = len(origins)
+        # Never echo local directory paths in a shareable search result.
+        origin = (
+            dict(mirror=number - len(sources)) if "mirror" in config else dict(config)
+        )
+        origins.append(origin)
+        try:
+            api = Exchange(**config)
+            items = list(inventory(api))
+            for _, _, item in items:
+                label = item["label"]
+                require(
+                    type(label) is str
+                    and label.isprintable()
+                    and 1 <= len(label) <= 500,
+                    "invalid label",
+                )
+                if "format" in item:
+                    require(
+                        type(item["format"]) is str and len(item["format"]) <= 500,
+                        "invalid format",
+                    )
+            origin.update(pin=digest(api.raw), status="ok")
+        except ERRORS as exc:
+            failed += 1
+            origin.update(status="unavailable", error=type(exc).__name__)
+            continue
+        for category, key, item in items:
+            if kind is not None and category != kind:
+                continue
+            if skill is not None and item.get("skill") != skill:
+                continue
+            count = item["input_bytes"]
+            if max_bytes is not None and (count is None or count > max_bytes):
+                continue
+            groups.setdefault((category, key), []).append(dict(origin=number, **item))
+    items = [
+        dict(kind=k, sha256=key, locations=where)
+        for (k, key), where in sorted(groups.items())
+    ]
+    return dict(complete=not failed, origins=origins, items=items)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cmds = cli.add_subparsers(dest="action", required=True)
+    p = cmds.add_parser("lock")
+    p.add_argument("revisions", nargs="+", metavar="OWNER/REPO@COMMIT")
+    p = cmds.add_parser("discover")
+    p.add_argument("directory", nargs="?", type=Path)
+    p.add_argument("--mirror", type=Path, action="append", default=[])
+    p.add_argument("--kind", choices=KINDS)
+    p.add_argument("--max-bytes", type=int)
+    p.add_argument(
+        "--skill", type=identifier, help="only next tests matching this skill"
+    )
+    a = cli.parse_args()
+    if a.action == "lock":
+        return lock(a.revisions)
+    return discover(
+        directory(a.directory) if a.directory else [],
+        a.mirror,
+        a.kind,
+        a.max_bytes,
+        a.skill,
+    )
+
+
+if __name__ == "__main__":
+    try:
+        data = main()
+        print(json.dumps(data, indent=2, allow_nan=False))
+        if data.get("complete") is False:
+            sys.exit(2)
+    except ERRORS as exc:
+        sys.exit(str(exc))

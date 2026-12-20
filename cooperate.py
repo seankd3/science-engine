@@ -311,7 +311,12 @@ if __name__ == "__main__":
         action="store_true",
         help="Use a bundled wave-clock plan instead of a released round",
     )
+    cli.add_argument("--root", type=Path, help="wave study data repository")
     args = cli.parse_args()
+    if args.root:
+        import catalog
+
+        catalog.use_root(args.root)
     if bool(args.released_problem) == args.wave_clock:
         cli.error("supply a released problem or --wave-clock")
     ROOT.mkdir(mode=0o700, parents=True, exist_ok=True)

@@ -182,11 +182,16 @@ def prose(value):
     return re.sub(r"[&<>\\`*_{}\[\]()#+!|@~:$]", lambda m: f"&#{ord(m[0])};", value)
 
 
-def render(report):
+def render(report, repository=None, priority=None):
     """A readable view of exactly the same record used by the offline checker."""
     spec = report["context"]
     question = spec["project"]
     name = spec["id"]
+    contact = (
+        f"https://github.com/{repository}/issues/new?template=evidence.yml"
+        if repository
+        else "../../../RESEARCH.md"
+    )
     summary = report["summary"]
     proposals = report["proposals"]
     lines = [
@@ -194,8 +199,27 @@ def render(report):
         "",
         prose(question["question"]),
         "",
-        f"[Share evidence or request another review](https://github.com/seankd3/science-engine/issues/new?template=evidence.yml) · [Source dataset](../../../datasets/{spec['dataset']}.json) · [Agent record]({name}.json) · [How review works](../../../RESEARCH.md)",
+        f"[Share evidence or request another review]({contact}) · [Source dataset](../../../datasets/{spec['dataset']}.json) · [Agent record]({name}.json) · [How review works](../../../RESEARCH.md)",
         "",
+    ]
+    if priority:
+        lines.extend(
+            [
+                "## Next test",
+                "",
+                f"**{prose(priority['title'])}**",
+                "",
+                prose(priority["test"]),
+                "",
+                "**If supported** · " + prose(priority["if_yes"]),
+                "",
+                "**If contradicted** · " + prose(priority["if_no"]),
+                "",
+                "**When to stop** · " + prose(priority["stop"]),
+                "",
+            ]
+        )
+    lines += [
         "## What we already know",
         "",
         *["- " + prose(item) for item in question["already_known"]],
@@ -363,6 +387,7 @@ def review(base, spec, token, reviewer, outcome, reason, credit=None):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--root", type=Path)
     cmds = cli.add_subparsers(dest="action", required=True)
     p = cmds.add_parser("prepare")
     p.add_argument("name")
@@ -387,6 +412,7 @@ def main():
         return replay(load(read(a.file, MAX_PACKET)), mine=a.receipt, previous=a.head)
     import catalog
 
+    catalog.use_root(a.root)
     spec = context(a.name, catalog.index())
     if a.action == "inspect":
         return inspect(catalog.BASE, spec, load(read(a.file, MAX_ANSWER)))

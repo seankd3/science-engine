@@ -223,7 +223,12 @@ def main():
             p.add_argument("--limit", type=int, default=1)
         else:
             p.add_argument("folder", type=Path)
+    cli.add_argument("--root", type=Path, help="wave study data repository")
     args = cli.parse_args()
+    if args.root:
+        import catalog
+
+        catalog.use_root(args.root)
     if args.action == "batch":
         sys.stdout.buffer.write(
             encode(batch(args.study, args.pin, args.handle, args.part, args.parts))

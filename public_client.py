@@ -6,6 +6,7 @@ import http.client
 import json
 import re
 import sys
+from pathlib import Path
 
 LIMIT = 26 * 1024 * 1024
 
@@ -15,18 +16,53 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def get(ref, path, limit):
+DEFAULT_REPO = "seankd3/science-engine"
+INDEX_LIMIT = 1024 * 1024
+SLUG = r"[a-z0-9][a-z0-9-]{1,63}"
+
+
+def repo_name(repo):
     require(
-        ref == "main" or re.fullmatch("[0-9a-f]{40}", ref), "expected a full commit ID"
+        type(repo) is str
+        and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9-]{0,38}/[a-zA-Z0-9_.-]{1,100}", repo)
+        and repo.split("/")[1] not in (".", ".."),
+        "expected owner/repository",
     )
-    if re.fullmatch(r"\.\./\.\./data/[a-z0-9][a-z0-9-]{1,63}\.(csv|txt\.gz)", path):
-        relative = path[6:]
-    else:
-        require(re.fullmatch(r"[a-zA-Z0-9_@/-]+\.json", path), "unexpected file path")
-        relative = "public/v1/" + path
+    return repo
+
+
+def relative_file(path):
+    if re.fullmatch(r"\.\./\.\./data/" + SLUG + r"\.(csv|txt\.gz)", path):
+        return path[6:]
+    require(
+        re.fullmatch(r"(?:[a-zA-Z0-9_-]+/)*@?[a-zA-Z0-9_-]+\.json", path),
+        "unexpected file path",
+    )
+    return "public/v1/" + path
+
+
+def local(root, path, limit):
+    dest = root
+    for name in relative_file(path).split("/"):
+        dest = dest / name
+        require(not dest.is_symlink(), "symlinks are not allowed in a mirror")
+    require(dest.is_file(), "missing mirror file")
+    with dest.open("rb") as f:
+        raw = f.read(limit + 1)
+    require(len(raw) <= limit, "oversized response")
+    return raw
+
+
+def get(ref, path, limit, *, repo=DEFAULT_REPO):
+    repo_name(repo)
+    require(
+        ref == "main" or re.fullmatch("[0-9a-f]{40}", ref),
+        "expected main or a full commit ID",
+    )
+    relative = relative_file(path)
     conn = http.client.HTTPSConnection("raw.githubusercontent.com", timeout=20)
     try:
-        conn.request("GET", f"/seankd3/science-engine/{ref}/{relative}")
+        conn.request("GET", f"/{repo}/{ref}/{relative}")
         response = conn.getresponse()
         require(response.status == 200, f"{path} returned HTTP {response.status}")
         body = response.read(limit + 1)
@@ -36,19 +72,73 @@ def get(ref, path, limit):
         conn.close()
 
 
+def decode(raw):
+    def unique(pairs):
+        result = dict(pairs)
+        require(len(result) == len(pairs), "duplicate JSON key")
+        return result
+
+    return json.loads(raw, object_pairs_hook=unique)
+
+
+def canonical(value):
+    return (
+        json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n"
+    ).encode()
+
+
+def check_test(task, basis=None):
+    require(
+        type(task) is dict
+        and set(task) == {"basis", "title", "test", "if_yes", "if_no", "stop", "skill"},
+        "invalid next test",
+    )
+    require(
+        all(
+            type(v) is str and v.isprintable() and v.strip() and len(v) <= 500
+            for v in task.values()
+        ),
+        "invalid test text",
+    )
+    require(
+        re.fullmatch(SLUG, task["skill"])
+        and re.fullmatch("[0-9a-f]{64}", task["basis"])
+        and (basis is None or task["basis"] == basis),
+        "stale or invalid next test",
+    )
+    return task
+
+
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
 class Exchange:
-    def __init__(self, ref="main", pin=None):
+    def __init__(self, ref="main", pin=None, *, repo=None, mirror=None):
+        require(
+            mirror is None or (repo is None and ref == "main"),
+            "choose either a mirror or a repository revision",
+        )
         self.ref = ref
-        self.raw = get(ref, "index.json", 1024 * 1024)
+        self.repo = (
+            repo_name(DEFAULT_REPO if repo is None else repo)
+            if mirror is None
+            else None
+        )
+        self.mirror = Path(mirror).resolve(strict=True) if mirror is not None else None
+        self.raw = self.read("index.json", INDEX_LIMIT)
         require(pin is None or digest(self.raw) == pin, "index fingerprint differs")
-        self.index = json.loads(self.raw)
+        self.index = decode(self.raw)
         require(
             self.index["protocol"] == "science-engine/public-v1", "unsupported protocol"
         )
+
+    def read(self, path, limit):
+        if self.mirror is not None:
+            return local(self.mirror, path, limit)
+        if self.repo == DEFAULT_REPO:
+            return get(self.ref, path, limit)
+        return get(self.ref, path, limit, repo=self.repo)
 
     def checked(self, info, expected):
         n = info["bytes"]
@@ -56,7 +146,7 @@ class Exchange:
             info["path"] == expected and type(n) is int and 0 < n <= LIMIT,
             "wrong file descriptor",
         )
-        raw = get(self.ref, expected, n)
+        raw = self.read(expected, n)
         require(
             len(raw) == n and digest(raw) == info["sha256"],
             "snapshot changed or incomplete",
@@ -68,11 +158,11 @@ class Exchange:
 
     def coverage(self, name):
         require(re.fullmatch("[a-z0-9][a-z0-9-]{1,63}", name), "invalid dataset ID")
-        item = json.loads(self.datasets())[name]
+        item = decode(self.datasets())[name]
         info = item["coverage"]
         require(info is not None, "no coverage report")
         raw = self.checked(info, f"coverage/{name}.json")
-        report = json.loads(raw)
+        report = decode(raw)
         require(
             report["dataset"] == name and report["sha256"] == item["source"]["sha256"],
             "wrong coverage report",
@@ -81,7 +171,7 @@ class Exchange:
 
     def data(self, name):
         require(re.fullmatch("[a-z0-9][a-z0-9-]{1,63}", name), "invalid dataset ID")
-        item = json.loads(self.datasets())[name]
+        item = decode(self.datasets())[name]
         info = item["download"]
         require(
             info is not None,
@@ -98,11 +188,26 @@ class Exchange:
         suffix = ".txt.gz" if source["format"] == "ndbc-stdmet-gzip-v1" else ".csv"
         return self.checked(info, "../../data/" + name + suffix)
 
+    def next_tests(self, name=None):
+        questions = self.index.get("questions", {})
+        if name is not None:
+            item = questions[name]
+            task = check_test(item["next"], item["report"]["sha256"])
+            report = decode(self.question(name))
+            return canonical(dict(next=task, record=report))
+        return canonical(
+            {
+                key: check_test(item["next"], item["report"]["sha256"])
+                for key, item in questions.items()
+                if item.get("next") is not None
+            }
+        )
+
     def question(self, name):
         require(re.fullmatch("[a-z0-9][a-z0-9-]{1,63}", name), "invalid question ID")
         item = self.index["questions"][name]
         raw = self.checked(item["report"], f"questions/{name}.json")
-        report = json.loads(raw)
+        report = decode(raw)
         spec = report["context"]
         require(
             spec["id"] == name
@@ -110,20 +215,18 @@ class Exchange:
             and spec["project"]["question"] == item["question"],
             "wrong question",
         )
-        source = json.loads(self.datasets())[spec["dataset"]]["source"]
-        fingerprint = digest(
-            (
-                json.dumps(
-                    source, sort_keys=True, separators=(",", ":"), allow_nan=False
-                )
-                + "\n"
-            ).encode()
-        )
+        source = decode(self.datasets())[spec["dataset"]]["source"]
+        fingerprint = digest(canonical(source))
         require(
             spec["dataset_record_sha256"] == fingerprint
             and spec["project"]["source"] == source["url"],
             "question source changed",
         )
+        if "context_sha256" in item:
+            require(
+                digest(canonical(spec)) == item["context_sha256"],
+                "question context changed",
+            )
         return raw
 
     def study(self, name, part="manifest"):
@@ -134,7 +237,7 @@ class Exchange:
         )
         item = self.index["studies"][name]
         raw = self.checked(item[part], f"studies/{name}/{part}.json")
-        body = json.loads(raw)
+        body = decode(raw)
         if part == "summary":
             require(
                 body["study"] == item["study"] and body["checked"] == item["tasks"],
@@ -146,15 +249,7 @@ class Exchange:
                 spec["id"] == name
                 and spec["protocol"] == item["protocol"]
                 and sorted(spec["cases"]) == item["datasets"]
-                and digest(
-                    (
-                        json.dumps(
-                            spec, sort_keys=True, separators=(",", ":"), allow_nan=False
-                        )
-                        + "\n"
-                    ).encode()
-                )
-                == item["study"],
+                and digest(canonical(spec)) == item["study"],
                 "wrong study manifest",
             )
         return raw
@@ -163,7 +258,7 @@ class Exchange:
         return self.checked(self.index["leaderboard"], "leaderboard.json")
 
     def profile(self, handle):
-        for row in json.loads(self.standings())["agents"]:
+        for row in decode(self.standings())["agents"]:
             if row["handle"].lower() == handle.lower():
                 return self.checked(
                     row["profile"], "agents/@" + handle.lower() + ".json"
@@ -210,11 +305,18 @@ class Exchange:
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
+    source = cli.add_mutually_exclusive_group()
+    source.add_argument("--repo", help="GitHub owner/repository")
+    source.add_argument(
+        "--mirror", type=Path, help="local repository root, offline only"
+    )
     cli.add_argument(
         "--ref", default="main", help="full commit hash for reproducible reads"
     )
     cli.add_argument("--pin", help="expected SHA-256 of the index")
     cmds = cli.add_subparsers(dest="action", required=True)
+    task = cmds.add_parser("next")
+    task.add_argument("name", nargs="?")
     study = cmds.add_parser("study")
     study.add_argument("name")
     study.add_argument(
@@ -240,7 +342,9 @@ def main():
         if action == "replay":
             cmd.add_argument("--receipt")
     args = cli.parse_args()
-    api = Exchange(args.ref, args.pin)
+    api = Exchange(args.ref, args.pin, repo=args.repo, mirror=args.mirror)
+    if args.action == "next":
+        return api.next_tests(args.name)
     if args.action == "study":
         return api.study(args.name, args.part)
     if args.action == "question":
@@ -270,6 +374,7 @@ if __name__ == "__main__":
         KeyError,
         ImportError,
         TypeError,
+        RecursionError,
         OSError,
         http.client.HTTPException,
     ) as exc:

@@ -22,11 +22,21 @@
   "protocol": "science-engine/public-v1",
   "questions": {
     "canary-squid": {
+      "context_sha256": "f917bf7300567ac7e232c3101a36f2d211c6ebcd410abe98c493f33ced23b225",
       "dataset": "squid-records",
       "guide": {
-        "bytes": 3660,
+        "bytes": 4434,
         "path": "questions/canary-squid.md",
-        "sha256": "2103984399d30e782a176b018cdbbe06a5ccefc7b47198c9a8877dadf75d75a9"
+        "sha256": "492813fd379056455dadfe99bfce51a244a75519eecad0721b823cdc377e7d03"
+      },
+      "next": {
+        "basis": "deb8fd2b1ae97a92bb81d4a578230eab56d4d4207b808eceb9a04163e2a7f015",
+        "if_no": "If the positions conflict, flag the event for location review and explain the discrepancy before counting it.",
+        "if_yes": "Use the position to assess whether the event belongs in the regional list. Leave species identification open.",
+        "skill": "archive-research",
+        "stop": "Check at most one voyage log or archival collection in this pass. If no usable position is present, report exactly what dates and pages you checked. A reprint of the same letter adds no independent evidence.",
+        "test": "Find one independently recorded ship position or dated navigational entry for the Alecton on 30 November 1861. Compare its uncertainty with the reported bearing northeast of Tenerife. Cite the archive and page.",
+        "title": "Can a second record place the Alecton encounter?"
       },
       "question": "Which pre-2000 Canary Islands giant squid encounters can be documented beyond this two-event starting list?",
       "report": {
@@ -36,11 +46,21 @@
       }
     },
     "xray-audit": {
+      "context_sha256": "4245934346ce8748d05da59f9813f6226812d72fd4f852bc02eed8b5faf67ef2",
       "dataset": "xray",
       "guide": {
-        "bytes": 1206,
+        "bytes": 2021,
         "path": "questions/xray-audit.md",
-        "sha256": "a48b2a21781621e89bb7a3dfa91eea38929b789d64dd1d0bfd0e7e30e0812fcd"
+        "sha256": "f266e15968d96125a1675f8a3fbf4993fd127c7c28be498bd10c50f38a2fec48"
+      },
+      "next": {
+        "basis": "2daed6136ee48cd940e1bfd6d4fbc97b6d2fef01c0bd30c6c7732ca74ae5c266",
+        "if_no": "If the positions are incompatible, document the mismatch as a reason to withhold the brightness claim for this pair.",
+        "if_yes": "Proceed to compare energy bands, exposure and flux uncertainties. Position alone cannot establish a brightness change.",
+        "skill": "catalog-analysis",
+        "stop": "Limit this pass to this pair and nearby alternatives. If either record, error model or association is ambiguous, leave the match unresolved and explain what is missing.",
+        "test": "For CMP0116, locate XMMSL3 J121032.3+392421 and 2CXO J121033.5+392433 in the original survey catalogs. Use measured coordinates, positional uncertainties and nearby alternatives to test the match. Cite the exact rows and justify the comparison rule.",
+        "title": "Do the two X-ray detections in CMP0116 belong to the same source?"
       },
       "question": "Does a reported brightness change survive a check of source identity, energy band and observation coverage?",
       "report": {
@@ -50,6 +70,7 @@
       }
     }
   },
+  "repository": "seankd3/science-engine",
   "research_guide": "../../RESEARCH.md",
   "rounds": {
     "marine-links": {

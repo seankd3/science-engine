@@ -317,7 +317,12 @@ def main():
             p.add_argument("report", type=Path)
             p.add_argument("--receipt", action="append", default=[])
             p.add_argument("--pin")
+    cli.add_argument("--root", type=Path, help="wave study data repository")
     args = cli.parse_args()
+    if args.root:
+        import catalog
+
+        catalog.use_root(args.root)
     spec, inputs = design(args.name)
     if args.action == "plan":
         return dict(study=receipt(spec), manifest=spec, tasks=len(tasks(spec)))

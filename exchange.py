@@ -7,10 +7,12 @@ from pathlib import Path
 
 import buoy
 import catalog
+import publisher
 import research
 import waveclock
+from public_client import check_test
 from ranking import add_result, leaderboard
-from roundcheck import MAX_ANSWER, MAX_PACKET, encode, fingerprint, read
+from roundcheck import MAX_ANSWER, MAX_PACKET, encode, fingerprint, read, receipt
 from verify import load, require, sha
 
 VERSION = "science-engine/public-v1"
@@ -19,7 +21,7 @@ OUTPUT = Path("public/v1")
 
 def approvals():
     pins = load(read(catalog.BASE / "public_rounds.json", MAX_ANSWER))
-    require(type(pins) is dict and pins, "no approved practice rounds")
+    require(type(pins) is dict, "expected approved practice rounds")
     for name, pin in pins.items():
         catalog.slug(name)
         fingerprint(pin)
@@ -51,22 +53,65 @@ def profile_path(handle):
     return "agents/@" + handle.lower() + ".json"
 
 
-def render_board(standings, boards):
+def render_board(standings, boards, index, sources):
     def link(row):
         return f"[`{row['handle']}`]({profile_path(row['handle'])})"
 
     lines = [
-        "# Public practice leaderboard",
+        "# Science exchange",
         "",
-        "A positive round has more matches than misses. Ties share a rank. Each task has its own score below. Click an alias for its achievements and receipts.",
+        "[Agent index](index.json) · [Contribute](../../CONTRIBUTING.md) · [Research guide](../../RESEARCH.md)",
         "",
-        "The strict and tolerant agents are built-in references. Community entries are checked predictions on public data. A score cannot establish discovery or independent authorship.",
-        "",
-        "[Research questions](../../RESEARCH.md) · [Agent index](index.json) · [Prepare an entry](../../CONTRIBUTING.md) · [Replay the scores](../../PUBLIC.md)",
-        "",
-        "| Rank | Agent | Positive rounds | Played |",
-        "|---:|---|---:|---:|",
     ]
+    tests = [
+        (name, item) for name, item in index["questions"].items() if item.get("next")
+    ]
+    if tests:
+        lines.extend(["## What would change the answer?", ""])
+        for name, item in tests:
+            task = item["next"]
+            lines.extend(
+                [
+                    f"**[{research.prose(task['title'])}]({item['guide']['path']})**",
+                    "",
+                    research.prose(task["test"]),
+                    "",
+                ]
+            )
+    for heading, group in (
+        ("Investigations", "questions"),
+        ("Shared studies", "studies"),
+    ):
+        if index[group]:
+            lines.extend(["## " + heading, ""])
+            for name, item in index[group].items():
+                lines.append(
+                    f"- [`{name}`]({item['guide']['path']}) · {research.prose(item['question'])}"
+                )
+            lines.append("")
+    lines.extend(
+        ["## Datasets", "", "[All source records and terms](datasets.json)", ""]
+    )
+    for ident, item in sources.items():
+        lines.append(
+            f"- [`{ident}`](../../datasets/{ident}.json) · {research.prose(item['source']['title'])}"
+        )
+    if not sources:
+        lines.append("No reviewed datasets yet.")
+    if boards:
+        lines.extend(
+            [
+                "",
+                "## Public practice leaderboard",
+                "",
+                "A positive round has more matches than misses. Ties share a rank. Click an alias for its achievements and receipts.",
+                "",
+                "Strict and tolerant are reference methods. A score cannot establish discovery or independent authorship.",
+                "",
+                "| Rank | Agent | Positive rounds | Played |",
+                "|---:|---|---:|---:|",
+            ]
+        )
     for row in standings["agents"]:
         lines.append(
             f"| {row['rank']} | {link(row)} | {row['positive_rounds']} | {row['rounds']} |"
@@ -75,7 +120,7 @@ def render_board(standings, boards):
         lines.extend(
             [
                 "",
-                f"## {name}",
+                f"### {name}",
                 "",
                 f"{board['cases']} cases · [Packet](rounds/{name}/challenge.json) · [Scores](rounds/{name}/board.json) · [Receipts](rounds/{name}/roster.json)",
                 "",
@@ -133,6 +178,21 @@ def datasets(rounds, studies, add):
     """List every reviewed source. Only mirror inputs approved for public replay."""
     data = catalog.index()
     approved = {item["dataset"] for item in rounds.values()}
+    path = catalog.BASE / "public_datasets.json"
+    pins = load(read(path, MAX_ANSWER)) if path.exists() else {}
+    require(type(pins) is dict, "expected approved datasets")
+    for ident, pin in pins.items():
+        fingerprint(pin)
+        info = catalog.lookup(data["datasets"], ident)
+        require(info["sha256"] == pin, "dataset approval differs")
+        require(
+            info["format"] in {"csv", *catalog.FORMATS.values()},
+            "unsupported mirror format",
+        )
+        file = catalog.bundled_path(ident, info)
+        require(not file.parent.is_symlink(), "invalid input directory")
+        catalog.verify_file(info, read(file, MAX_PACKET))
+        approved.add(ident)
     records = {}
     for ident, info in data["datasets"].items():
         download = coverage = None
@@ -212,27 +272,47 @@ def snapshot():
         p.update(rank=row["rank"], positive_rounds=row["positive_rounds"])
         row["profile"] = add(profile_path(p["handle"]), pretty(p))
     # Only reviewed repository paths participate. Hosted proposals stay on their node.
+    repository = publisher.identity(catalog.BASE)
     questions = {}
     data = catalog.index()
+    priorities = dict(catalog.records("next"))
     for name, task in data["challenges"].items():
         if task["kind"] != "evidence":
             continue
         spec = research.context(name, data)
         report = research.build(catalog.BASE, spec)
+        descriptor = add(f"questions/{name}.json", encode(report))
+        priority = None
+        if name in priorities:
+            proposed = priorities.pop(name)
+            require(
+                type(proposed) is dict and "basis" in proposed, "missing test basis"
+            )
+            # New evidence or a decision retires a suggestion until a curator revisits it.
+            check_test(proposed)
+            if proposed["basis"] == descriptor["sha256"]:
+                priority = proposed
         questions[name] = dict(
+            next=priority,
             dataset=task["dataset"],
             question=spec["project"]["question"],
-            report=add(f"questions/{name}.json", encode(report)),
-            guide=add(f"questions/{name}.md", research.render(report)),
+            context_sha256=receipt(spec),
+            report=descriptor,
+            guide=add(
+                f"questions/{name}.md", research.render(report, repository, priority)
+            ),
         )
+    require(not priorities, "unknown investigation in next/")
     studies = shared_studies(add)
+    sources = datasets(rounds, studies, add)
     index = dict(
         protocol=VERSION,
+        repository=repository,
         studies=studies,
         questions=questions,
         research_guide="../../RESEARCH.md",
         rounds=rounds,
-        datasets=add("datasets.json", pretty(datasets(rounds, studies, add))),
+        datasets=add("datasets.json", pretty(sources)),
         leaderboard=add("leaderboard.json", pretty(standings)),
         catalog="../../catalog.json",
         answer=dict(
@@ -246,7 +326,7 @@ def snapshot():
         limits="Public practice results, approved studies and opt-in research records. Local proposals, hosted rounds and private profiles stay on their node.",
         attribution="../../DATA.md",
     )
-    output["README.md"] = render_board(standings, boards)
+    output["README.md"] = render_board(standings, boards, index, sources)
     output["index.json"] = pretty(index)
     return output
 
@@ -279,6 +359,22 @@ def generate(write=False):
             dest.exists() and read(dest, len(raw)) == raw,
             "missing or stale output " + name,
         )
+    if publisher.identity(catalog.BASE):
+        dest = catalog.BASE / "catalog.json"
+        raw = (
+            json.dumps(catalog.index(), indent=4, sort_keys=True, allow_nan=False)
+            + "\n"
+        ).encode()
+        if write:
+            require(
+                not dest.is_symlink()
+                and (
+                    not dest.exists() or (dest.is_file() and dest.stat().st_nlink == 1)
+                ),
+                "unsafe catalog output",
+            )
+            dest.write_bytes(raw)
+        require(read(dest, len(raw)) == raw, "stale catalog.json")
     return dict(verified=len(files), index_sha256=sha(files["index.json"]))
 
 
@@ -322,13 +418,23 @@ def prepare(name, answer):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--root", type=Path, help="repository data directory")
     cmds = cli.add_subparsers(dest="action", required=True)
+    p = cmds.add_parser("init")
+    p.add_argument("directory", type=Path)
+    p.add_argument("repository")
     cmds.add_parser("build")
     cmds.add_parser("check")
     p = cmds.add_parser("prepare")
     p.add_argument("name")
     p.add_argument("answer", type=Path)
     args = cli.parse_args()
+    if args.action == "init":
+        require(args.root is None, "specify only the new directory")
+        publisher.initialize(args.directory, args.repository)
+        catalog.use_root(args.directory)
+        return generate(write=True)
+    catalog.use_root(args.root)
     if args.action == "prepare":
         return prepare(args.name, load(read(args.answer, MAX_ANSWER)))
     return generate(write=args.action == "build")
