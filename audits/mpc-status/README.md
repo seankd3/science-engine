@@ -16,6 +16,10 @@ Until now, every check in Science Engine was run by the project that made the cl
 
 The two decisions are processing outcomes, not peer review. The lookup hides designations, so it doesn't say which object AHT0120 is or who measured it first. None of the other 123 tracks comes within days or degrees of it, so those earlier measurements came from outside this table.
 
+## Who used it
+
+The AstroOS release itself changed. Its [README and draft papers](https://github.com/seankd3/astro-discoveries/pull/2) had said all 124 tracks were accepted by the MPC. On 20 December 2026 they were corrected to say that 124 were submitted, 122 are waiting, one is a near-duplicate and one was deleted. The submitted files and data rows stayed exactly as filed. This is the claim's owner acting on the finding, not an independent group.
+
 ## Check it yourself
 
 Run from a trusted checkout with Python 3.10 or later. It sends only the public track aliases, 25 at a time, and keeps identifiers and status codes.
