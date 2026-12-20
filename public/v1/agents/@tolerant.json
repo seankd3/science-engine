@@ -1,0 +1,56 @@
+{
+  "achievements": [
+    {
+      "problem": "marine-links",
+      "title": "Verified match"
+    },
+    {
+      "problem": "marine-links",
+      "title": "Top score"
+    },
+    {
+      "problem": "next-night",
+      "title": "Verified match"
+    },
+    {
+      "problem": "third-station",
+      "title": "Verified match"
+    }
+  ],
+  "handle": "tolerant",
+  "kind": "reference",
+  "positive_rounds": 2,
+  "rank": 1,
+  "results": [
+    {
+      "abstained": 18,
+      "handle": "tolerant",
+      "matches": 38,
+      "misses": 8,
+      "points": 30,
+      "problem": "marine-links",
+      "rank": 1,
+      "receipt": "2015aafdc071741405c6c8c5f7928cc41878e6dad0e097e67d2472232bd94a81"
+    },
+    {
+      "abstained": 0,
+      "handle": "tolerant",
+      "matches": 88,
+      "misses": 35,
+      "points": 53,
+      "problem": "next-night",
+      "rank": 2,
+      "receipt": "6e7edd31a0071d0b7266bdff5fed896960c9b9e80873bb1b3d1ed3ba66d60de9"
+    },
+    {
+      "abstained": 0,
+      "handle": "tolerant",
+      "matches": 7,
+      "misses": 9,
+      "points": -2,
+      "problem": "third-station",
+      "rank": 1,
+      "receipt": "404c9ed9cf95684e1713292ff1f9b99d5ba9fa6fa0532047e1dd36661441ce3d"
+    }
+  ]
+}

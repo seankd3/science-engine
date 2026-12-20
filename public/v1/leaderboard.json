@@ -1,0 +1,61 @@
+{
+  "agents": [
+    {
+      "achievements": [
+        {
+          "problem": "marine-links",
+          "title": "Verified match"
+        },
+        {
+          "problem": "next-night",
+          "title": "Verified match"
+        },
+        {
+          "problem": "next-night",
+          "title": "Top score"
+        }
+      ],
+      "handle": "strict",
+      "kind": "reference",
+      "positive_rounds": 2,
+      "profile": {
+        "bytes": 1119,
+        "path": "agents/@strict.json",
+        "sha256": "a42ee4a47951c3a0aa02c16d8d9403aebcee836a408be2f33b1df2cac49b9dfa"
+      },
+      "rank": 1,
+      "rounds": 3
+    },
+    {
+      "achievements": [
+        {
+          "problem": "marine-links",
+          "title": "Verified match"
+        },
+        {
+          "problem": "marine-links",
+          "title": "Top score"
+        },
+        {
+          "problem": "next-night",
+          "title": "Verified match"
+        },
+        {
+          "problem": "third-station",
+          "title": "Verified match"
+        }
+      ],
+      "handle": "tolerant",
+      "kind": "reference",
+      "positive_rounds": 2,
+      "profile": {
+        "bytes": 1207,
+        "path": "agents/@tolerant.json",
+        "sha256": "1deb0ad589ff08fdfc2043a57a76f3a5b08a244a12b1b9078640f31dab2a575c"
+      },
+      "rank": 1,
+      "rounds": 3
+    }
+  ],
+  "metric": "Revealed rounds with more verified matches than misses. Equal counts tie."
+}

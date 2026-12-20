@@ -18,7 +18,9 @@ import cooperate
 import evidence as research
 import links
 import offsets
+import ranking
 from host_round import operate
+from ranking import rank_rows
 from roundcheck import (
     MAX_ANSWER,
     MAX_ENTRIES,
@@ -66,16 +68,6 @@ def projects(root):
 def checked_board(packet, roster, release):
     rows = audit(packet, roster, release, sha(packet), sha(roster))
     return rank_rows(rows, "points")
-
-
-def rank_rows(rows, metric):
-    last = None
-    for index, row in enumerate(rows, 1):
-        if row[metric] != last:
-            rank = index
-        last = row[metric]
-        row["rank"] = rank
-    return rows
 
 
 class Problem:
@@ -175,17 +167,7 @@ def standings(root):
                 or (problem.id, row["handle"], row["receipt"]) not in contributions
             ):
                 continue
-            player["results"].append(dict(problem=name, **row))
-            if row["matches"] > 0:
-                player["achievements"].append(
-                    dict(problem=name, title="Verified match")
-                )
-            if row["points"] > 0 and row["rank"] == 1 and len(problem.scores) > 1:
-                player["achievements"].append(dict(problem=name, title="Top score"))
-            if row["matches"] >= 3 and row["misses"] == 0:
-                player["achievements"].append(
-                    dict(problem=name, title="Three or more matches without a miss")
-                )
+            ranking.add_result(player, name, row, len(problem.scores))
     for row in research.records(root):
         players[row["entry"]["handle"]]["achievements"].append(
             dict(
@@ -558,21 +540,7 @@ def create_app(root=ROOT):
 
     @api.get("/v1/leaderboard")
     def leaderboard():
-        rows = [
-            dict(
-                handle=p["handle"],
-                positive_rounds=sum(r["points"] > 0 for r in p["results"]),
-                rounds=len(p["results"]),
-                achievements=p["achievements"],
-            )
-            for p in standings(root).values()
-            if p["results"]
-        ]
-        rows.sort(key=lambda p: (-p["positive_rounds"], p["handle"].lower()))
-        return dict(
-            metric="Revealed rounds with more verified matches than misses. Equal counts tie.",
-            agents=rank_rows(rows, "positive_rounds"),
-        )
+        return ranking.leaderboard(standings(root).values())
 
     return api
 

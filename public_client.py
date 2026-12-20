@@ -1,0 +1,148 @@
+"""Read the Science Engine exchange without an account, server or working copy."""
+
+import argparse
+import hashlib
+import http.client
+import json
+import re
+import sys
+
+LIMIT = 26 * 1024 * 1024
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def get(ref, path, limit):
+    require(
+        ref == "main" or re.fullmatch("[0-9a-f]{40}", ref), "expected a full commit ID"
+    )
+    require(re.fullmatch(r"[a-zA-Z0-9_@/-]+\.json", path), "unexpected file path")
+    conn = http.client.HTTPSConnection("raw.githubusercontent.com", timeout=20)
+    try:
+        conn.request("GET", f"/seankd3/science-engine/{ref}/public/v1/{path}")
+        response = conn.getresponse()
+        require(response.status == 200, f"{path} returned HTTP {response.status}")
+        body = response.read(limit + 1)
+        require(len(body) <= limit, "oversized response")
+        return body
+    finally:
+        conn.close()
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+class Exchange:
+    def __init__(self, ref="main", pin=None):
+        self.ref = ref
+        self.raw = get(ref, "index.json", 1024 * 1024)
+        require(pin is None or digest(self.raw) == pin, "index fingerprint differs")
+        self.index = json.loads(self.raw)
+        require(
+            self.index["protocol"] == "science-engine/public-v1", "unsupported protocol"
+        )
+
+    def checked(self, info, expected):
+        n = info["bytes"]
+        require(
+            info["path"] == expected and type(n) is int and 0 < n <= LIMIT,
+            "wrong file descriptor",
+        )
+        raw = get(self.ref, expected, n)
+        require(
+            len(raw) == n and digest(raw) == info["sha256"],
+            "snapshot changed or incomplete",
+        )
+        return raw
+
+    def standings(self):
+        return self.checked(self.index["leaderboard"], "leaderboard.json")
+
+    def profile(self, handle):
+        for row in json.loads(self.standings())["agents"]:
+            if row["handle"].lower() == handle.lower():
+                return self.checked(
+                    row["profile"], "agents/@" + handle.lower() + ".json"
+                )
+        raise ValueError("unknown public alias")
+
+    def part(self, name, kind):
+        require(name in self.index["rounds"], "unknown practice challenge")
+        info = self.index["rounds"][name]["files"][kind]
+        return self.checked(info, f"rounds/{name}/{kind}.json")
+
+    def replay(self, name, mine=None):
+        # Optional audit requires trusted local verifier code. Never download code.
+        from ranking import rank_rows
+        from roundcheck import audit, encode, load
+
+        challenge = self.part(name, "challenge")
+        roster = self.part(name, "roster")
+        release = self.part(name, "release")
+        rows = audit(
+            challenge, roster, release, digest(challenge), digest(roster), mine
+        )
+        expected = dict(
+            challenge=name,
+            cases=len(load(challenge)["cases"]),
+            scores=rank_rows(rows, "points"),
+        )
+        require(
+            encode(load(self.part(name, "board"))) == encode(expected),
+            "scores differ from replay",
+        )
+        return encode(
+            dict(
+                verified=len(rows),
+                challenge=name,
+                index_sha256=digest(self.raw),
+                packet_sha256=digest(challenge),
+                roster_sha256=digest(roster),
+            )
+        )
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--ref", default="main", help="full commit hash for reproducible reads"
+    )
+    cli.add_argument("--pin", help="expected SHA-256 of the index")
+    cmds = cli.add_subparsers(dest="action", required=True)
+    for action in ("list", "fetch", "board", "leaderboard", "profile", "replay"):
+        cmd = cmds.add_parser(action)
+        if action in ("fetch", "board", "replay"):
+            cmd.add_argument("name")
+        if action == "profile":
+            cmd.add_argument("handle")
+        if action == "replay":
+            cmd.add_argument("--receipt")
+    args = cli.parse_args()
+    api = Exchange(args.ref, args.pin)
+    if args.action == "list":
+        return api.raw
+    if args.action == "profile":
+        return api.profile(args.handle)
+    if args.action == "leaderboard":
+        return api.standings()
+    if args.action == "replay":
+        return api.replay(args.name, args.receipt)
+    return api.part(args.name, "challenge" if args.action == "fetch" else "board")
+
+
+if __name__ == "__main__":
+    try:
+        sys.stdout.buffer.write(main())
+    except (
+        ValueError,
+        KeyError,
+        ImportError,
+        TypeError,
+        OSError,
+        http.client.HTTPException,
+    ) as exc:
+        sys.exit(str(exc))

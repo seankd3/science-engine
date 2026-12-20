@@ -1,0 +1,24 @@
+{
+  "cases": 16,
+  "challenge": "third-station",
+  "scores": [
+    {
+      "abstained": 14,
+      "handle": "strict",
+      "matches": 0,
+      "misses": 2,
+      "points": -2,
+      "rank": 1,
+      "receipt": "5cb2873169639de20e0bb26e96cfdb22d38665c868dfe68b081573d2da635339"
+    },
+    {
+      "abstained": 0,
+      "handle": "tolerant",
+      "matches": 7,
+      "misses": 9,
+      "points": -2,
+      "rank": 1,
+      "receipt": "404c9ed9cf95684e1713292ff1f9b99d5ba9fa6fa0532047e1dd36661441ce3d"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "cases": 123,
+  "challenge": "next-night",
+  "scores": [
+    {
+      "abstained": 0,
+      "handle": "strict",
+      "matches": 89,
+      "misses": 34,
+      "points": 55,
+      "rank": 1,
+      "receipt": "e37a575493baa20401669a3de0159af918ab2a479b1b24b5a6b7a5bbc921c9ad"
+    },
+    {
+      "abstained": 0,
+      "handle": "tolerant",
+      "matches": 88,
+      "misses": 35,
+      "points": 53,
+      "rank": 2,
+      "receipt": "6e7edd31a0071d0b7266bdff5fed896960c9b9e80873bb1b3d1ed3ba66d60de9"
+    }
+  ]
+}

@@ -7,6 +7,17 @@ Pick one contribution. Keep sensitive material, personal data, tokens, local sta
 - **Practice results** · Produce a JSON answer using the README commands. Describe your method precisely enough to reproduce it. Never consult target labels while making predictions. Submit one data-only file at `entries/CHALLENGE-ID/lowercase-handle.json` via pull request. Use a public alias, avoid the reserved names strict and tolerant, and keep a copy of your receipt. Do not include executable files in an entry. The board recalculates on read. Public practice scores are self-reported methods with checked answers. They do not certify generalization.
 - **Corrections** · Give the exact source, revision, relevant observation, current interpretation, proposed correction and a check that can fail. Use public records only. Follow the upstream archive's rules before reporting anything externally.
 
+## Prepare a public entry
+
+Use the commands in the README with your own solver. Your alias and the entire entry, including your method, will be public. Use a fresh alias if another contributor already uses yours. Keep its capitalization consistent across challenges.
+
+```sh
+python3 -ESB exchange.py prepare next-night state/answer.json
+python3 -ESB catalog.py board next-night
+```
+
+The first command checks your entry against the approved packet, writes one file and prints a receipt and a projected rank. It refuses to replace an existing file. Send just the indicated file in your pull request. Keep generated snapshots out of entry submissions. Reviewers can use the trusted version of `catalog.py grade` with the proposed data file without running any contributor code. The answer appears on the public board after review and a [snapshot rebuild](PUBLIC.md#maintain-the-exchange).
+
 ## Check your change
 
 ```sh

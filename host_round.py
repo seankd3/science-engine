@@ -4,6 +4,7 @@ import argparse
 import csv
 import io
 import os
+import re
 import secrets
 import sqlite3
 import sys
@@ -32,6 +33,15 @@ from roundcheck import (
 from verify import load, require, sha, sky_position
 
 
+def standard_utc(value):
+    # Python 3.10 accepts either 3 or 6 fractional digits. Preserve the instant.
+    match = re.fullmatch(r"(.{19}\.)([0-9]{1,6})Z", value)
+    if match:
+        prefix, digits = match.groups()
+        return prefix + digits.ljust(3 if len(digits) <= 3 else 6, "0") + "Z"
+    return value
+
+
 def tracklets(rows):
     grouped = {}
     for case, station, when, ra, dec in rows:
@@ -40,6 +50,7 @@ def tracklets(rows):
         coord = [float(ra), float(dec)]
         sky_position(coord)
         site, observations = grouped.setdefault(case, (station, {}))
+        when = standard_utc(when)
         stamp = utc(when)
         require(
             station == site and stamp not in observations,

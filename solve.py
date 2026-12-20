@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from datetime import datetime
+from math import fsum
 from pathlib import Path
 
 
@@ -21,11 +22,11 @@ def predict(case, strategy):
     def fit(v):
         if strategy == "strict":
             return v[-1] - times[-1] * (v[-1] - v[0]) / (times[-1] - times[0])
-        t = sum(times) / len(times)
-        slope = sum((x - t) * y for x, y in zip(times, v)) / sum(
+        t = fsum(times) / len(times)
+        slope = fsum((x - t) * y for x, y in zip(times, v)) / fsum(
             (x - t) ** 2 for x in times
         )
-        return sum(v) / len(v) - slope * t
+        return fsum(v) / len(v) - slope * t
 
     dec = fit(ys)
     return [(ra + fit(xs)) % 360, dec] if abs(dec) <= 90 else None

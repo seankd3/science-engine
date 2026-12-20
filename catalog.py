@@ -10,9 +10,12 @@ from urllib.parse import urlsplit
 
 import evidence
 from host_round import ingest, start
+from ranking import rank_rows
 from roundcheck import (
     MAX_ANSWER,
+    MAX_ENTRIES,
     MAX_PACKET,
+    audit,
     check_answer,
     encode,
     fields,
@@ -25,6 +28,7 @@ from roundcheck import (
 from solve import solve
 from verify import evaluate, load, require, sha
 
+BASELINES = ("strict", "tolerant")
 BASE = Path(__file__).resolve().parent
 FORMATS = {
     "astronomy": "astrometry-csv-v1",
@@ -186,44 +190,45 @@ def grade(packet, key, entry):
     )
 
 
-def board(name):
-    packet, key = practice(name)
-    rows = []
-    for strategy in ("strict", "tolerant"):
+def submissions(name, packet):
+    """Only the two built-in methods and explicit repository entries participate."""
+    cid = receipt(packet)
+    for strategy in BASELINES:
         method, picks = solve(packet, strategy)
-        rows.append(
-            grade(
-                packet,
-                key,
-                dict(
-                    challenge=receipt(packet),
-                    handle=strategy,
-                    method=method,
-                    picks=picks,
-                ),
-            )
-        )
-    used = {row["handle"] for row in rows}
+        yield dict(challenge=cid, handle=strategy, method=method, picks=picks)
     folder = BASE / "entries" / name
-    require(not folder.is_symlink(), "invalid entries directory")
+    require(
+        not folder.parent.is_symlink() and not folder.is_symlink(),
+        "invalid entries directory",
+    )
     for path in sorted(folder.glob("*.json")):
         entry = load(read(path, MAX_ANSWER))
-        row = grade(packet, key, entry)
-        handle = row["handle"]
+        check_answer(packet, cid, entry)
         require(
-            handle.lower() == path.stem and handle.lower() not in used,
-            "wrong filename or duplicate handle",
+            entry["handle"].lower() == path.stem, "filename must match lowercase handle"
         )
-        used.add(handle.lower())
-        rows.append(row)
-    rows.sort(key=lambda row: (-row["points"], row["handle"].lower()))
-    for i, row in enumerate(rows):
-        row["rank"] = (
-            rows[i - 1]["rank"]
-            if i and rows[i - 1]["points"] == row["points"]
-            else i + 1
-        )
-    return dict(challenge=name, cases=len(packet["cases"]), scores=rows)
+        require(path.stem not in BASELINES, "reserved reference handle")
+        yield entry
+
+
+def practice_round(name):
+    packet, key = practice(name)
+    raw = encode(packet)
+    entries = {}
+    for entry in submissions(name, packet):
+        require(len(entries) < MAX_ENTRIES, "round full")
+        entries[receipt(entry)] = entry
+    roster = encode(dict(challenge=sha(raw), receipts=sorted(entries)))
+    release = encode(dict(roster=sha(roster), reveal=key, entries=entries))
+    rows = audit(raw, roster, release, sha(raw), sha(roster))
+    standings = dict(
+        challenge=name, cases=len(packet["cases"]), scores=rank_rows(rows, "points")
+    )
+    return standings, dict(challenge=raw, roster=roster, release=release)
+
+
+def board(name):
+    return practice_round(name)[0]
 
 
 def open_task(name, root):

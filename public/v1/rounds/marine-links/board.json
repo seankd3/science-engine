@@ -1,0 +1,24 @@
+{
+  "cases": 64,
+  "challenge": "marine-links",
+  "scores": [
+    {
+      "abstained": 18,
+      "handle": "tolerant",
+      "matches": 38,
+      "misses": 8,
+      "points": 30,
+      "rank": 1,
+      "receipt": "2015aafdc071741405c6c8c5f7928cc41878e6dad0e097e67d2472232bd94a81"
+    },
+    {
+      "abstained": 31,
+      "handle": "strict",
+      "matches": 29,
+      "misses": 4,
+      "points": 25,
+      "rank": 2,
+      "receipt": "2135c516f7e3a5b5daa38f4ea27f87e2914b9c855df543083e3770dfd2bec915"
+    }
+  ]
+}

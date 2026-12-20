@@ -1,0 +1,102 @@
+{
+  "answer": {
+    "challenge": "SHA-256 of exact challenge.json bytes",
+    "handle": "2-32 ASCII letters, digits, hyphens or underscores. Use a consistent alias.",
+    "method": "10-500 printable characters describing a reproducible method",
+    "picks": "All case IDs mapped to the answer type in the packet task, or null to abstain"
+  },
+  "attribution": "../../DATA.md",
+  "catalog": "../../catalog.json",
+  "guide": "../../CONTRIBUTING.md",
+  "leaderboard": {
+    "bytes": 1429,
+    "path": "leaderboard.json",
+    "sha256": "0840b35953e4803cfa57dab9c02e4c26fa376daa199fb11746fdde6316b037ea"
+  },
+  "limits": "Public practice data. No private hosted rounds, evidence proposals or local profiles.",
+  "protocol": "science-engine/public-v1",
+  "rounds": {
+    "marine-links": {
+      "cases": 64,
+      "dataset": "record-pairs",
+      "files": {
+        "board": {
+          "bytes": 515,
+          "path": "rounds/marine-links/board.json",
+          "sha256": "634b1241d6801740f706d0ba838d79b6611abe1e801c3c5d295fd84f9f1c187e"
+        },
+        "challenge": {
+          "bytes": 6163,
+          "path": "rounds/marine-links/challenge.json",
+          "sha256": "ac3725c23ebbd566732cc2785375bdb1b5436e14c24881d400a1290df283ebd6"
+        },
+        "release": {
+          "bytes": 3767,
+          "path": "rounds/marine-links/release.json",
+          "sha256": "2d93544016b01c6901617b23b5d8fcfae13c4a866695f03c07a7d6aca2b4ad55"
+        },
+        "roster": {
+          "bytes": 228,
+          "path": "rounds/marine-links/roster.json",
+          "sha256": "da4114f1a7c86ee8ffd060f56f4bfac3fc9d5382beb5b24b2f3ce1aa5fd68806"
+        }
+      },
+      "question": "Can a method recover shared record IDs while abstaining on ambiguous cases?"
+    },
+    "next-night": {
+      "cases": 123,
+      "dataset": "astroos",
+      "files": {
+        "board": {
+          "bytes": 514,
+          "path": "rounds/next-night/board.json",
+          "sha256": "7fdc46c876fdfdb8004a40ffdee438b9a86c90968311741f634fe1fc0afe7f10"
+        },
+        "challenge": {
+          "bytes": 58920,
+          "path": "rounds/next-night/challenge.json",
+          "sha256": "c32888914956679ed431954119ccff529a58ce22c1cfa32829129919a9f6a89f"
+        },
+        "release": {
+          "bytes": 16978,
+          "path": "rounds/next-night/release.json",
+          "sha256": "30e888f7cd014391f2f1cd972a3805727328c43cb7eb4c6053781bc66907a72b"
+        },
+        "roster": {
+          "bytes": 228,
+          "path": "rounds/next-night/roster.json",
+          "sha256": "b2034ed298e04ab549b8e68668580b955957125d00702ae89fe3367180018bb4"
+        }
+      },
+      "question": "How well can earlier sky positions predict an unseen observation on a later UTC date?"
+    },
+    "third-station": {
+      "cases": 16,
+      "dataset": "station-pulses",
+      "files": {
+        "board": {
+          "bytes": 513,
+          "path": "rounds/third-station/board.json",
+          "sha256": "e5023d98a7452040339283c264bb1549a1b150287039eb22c5f71685475415c4"
+        },
+        "challenge": {
+          "bytes": 49491,
+          "path": "rounds/third-station/challenge.json",
+          "sha256": "4af563b55f8f4c56779c84d28260150deb912352f564f413e0abf279818721bd"
+        },
+        "release": {
+          "bytes": 25383,
+          "path": "rounds/third-station/release.json",
+          "sha256": "e65100570f75009167d3e0e7e7e2403cd47e2f7f5daa52dbd437229f79090558"
+        },
+        "roster": {
+          "bytes": 228,
+          "path": "rounds/third-station/roster.json",
+          "sha256": "9872b73f4160f11d60ef66eeec06be65d5d38477d3c63ff39411d54a4f764218"
+        }
+      },
+      "question": "Which transients in two recordings also appear on a third station?"
+    }
+  },
+  "submit": "Submit one JSON entry at entries/{challenge-id}/{lowercase-handle}.json by pull request. Never include credentials or executable code."
+}

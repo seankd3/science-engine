@@ -5,10 +5,11 @@ import csv
 import io
 import re
 import tarfile
-from datetime import datetime
 from pathlib import Path
 from xml.etree import ElementTree
 
+from host_round import standard_utc
+from roundcheck import utc
 from verify import require, sha
 
 REVISION = "da002a64f4a1500fb0938cb5a4ded500db21e4db"
@@ -44,9 +45,7 @@ def convert(archive):
             require(len(observations) >= 3, "missing optical data")
             for obs in sorted(
                 observations,
-                key=lambda v: datetime.fromisoformat(
-                    v.findtext("obsTime").replace("Z", "+00:00")
-                ),
+                key=lambda v: utc(standard_utc(v.findtext("obsTime"))),
             ):
                 row = [
                     obs.findtext(field)
