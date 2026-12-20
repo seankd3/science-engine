@@ -1,0 +1,136 @@
+{
+  "protocol": "science-engine/priorities-1",
+  "budget": {
+    "review_minutes": 10,
+    "instrument_minutes": 0,
+    "gpu_seconds": 0,
+    "tokens": 4000,
+    "cpu_seconds": 1800,
+    "bytes": 3000000
+  },
+  "skills": [
+    "archive-research",
+    "time-series",
+    "wave-clock"
+  ],
+  "options": {
+    "missing-days": {
+      "decision": "annual-peak-coverage",
+      "why": "Bound how much the incomplete Monterey dates can change the annual conclusion before pursuing more data.",
+      "value": 12,
+      "chance_percent": {
+        "low": 60,
+        "estimate": 75,
+        "high": 85
+      },
+      "cost": {
+        "review_minutes": 4,
+        "instrument_minutes": 0,
+        "gpu_seconds": 0,
+        "tokens": 1400,
+        "cpu_seconds": 60,
+        "bytes": 0
+      },
+      "targets": [
+        {
+          "repo": "seankd3/science-engine",
+          "kind": "next",
+          "id": "wave-peaks",
+          "sha256": "9dc2f54469f0216679f42fc8410a016ee1809c90b2cdde7c61b7936f4824767e"
+        },
+        {
+          "repo": "seankd3/science-engine",
+          "kind": "series",
+          "id": "monterey-2022",
+          "sha256": "4408c1f69f81a71a3bb466065a6b2d8345035e256a6390b80caf612f841c79fb"
+        }
+      ]
+    },
+    "voyage-log": {
+      "decision": "encounter-location",
+      "why": "An independent position could change whether the event belongs in the regional list. Search one collection.",
+      "value": 10,
+      "chance_percent": {
+        "low": 30,
+        "estimate": 50,
+        "high": 65
+      },
+      "cost": {
+        "review_minutes": 6,
+        "instrument_minutes": 0,
+        "gpu_seconds": 0,
+        "tokens": 2200,
+        "cpu_seconds": 120,
+        "bytes": 2000000
+      },
+      "targets": [
+        {
+          "repo": "seankd3/science-engine",
+          "kind": "next",
+          "id": "canary-squid",
+          "sha256": "5121b899f321a596d084a8240f632fa1011c3032e1f36d0d07c56c99e5f7b17f"
+        }
+      ]
+    },
+    "wave-comparison": {
+      "decision": "repeat-forecast-test",
+      "why": "Both remaining station batches together would finish the planned comparison. Check each task and the combined result.",
+      "value": 15,
+      "chance_percent": {
+        "low": 70,
+        "estimate": 80,
+        "high": 90
+      },
+      "cost": {
+        "review_minutes": 8,
+        "instrument_minutes": 0,
+        "gpu_seconds": 0,
+        "tokens": 1000,
+        "cpu_seconds": 300,
+        "bytes": 0
+      },
+      "targets": [
+        {
+          "repo": "seankd3/science-engine",
+          "kind": "work",
+          "id": "wave-2024",
+          "sha256": "ae8526a44d52ce79a6cf0a815098e82b99d2f6b4df60d6b12a37ad1310c733c1",
+          "report": "ac9505dc2993b58e37e0941357d3f044451072a3927a72a355f19f5bcb23e78e"
+        },
+        {
+          "repo": "seankd3/science-engine",
+          "kind": "work",
+          "id": "wave-2024",
+          "sha256": "e54f57a248aed3846b756462204fea841914c33f74042cfb2e7599206a0b577c",
+          "report": "ac9505dc2993b58e37e0941357d3f044451072a3927a72a355f19f5bcb23e78e"
+        }
+      ]
+    },
+    "source-fit": {
+      "decision": "xray-association",
+      "why": "Distinguish blending from a single bright source before comparing fluxes. Requires instrument-specific image analysis.",
+      "value": 25,
+      "chance_percent": {
+        "low": 25,
+        "estimate": 50,
+        "high": 80
+      },
+      "cost": {
+        "review_minutes": 9,
+        "instrument_minutes": 0,
+        "gpu_seconds": 60,
+        "tokens": 3000,
+        "cpu_seconds": 900,
+        "bytes": 20000000
+      },
+      "targets": [
+        {
+          "repo": "seankd3/science-engine",
+          "kind": "next",
+          "id": "xray-audit",
+          "sha256": "2c1061bfd5207083a8df1f14c80b196264bee66f8eb3fd7f7b32293f4363f525"
+        }
+      ]
+    }
+  }
+}

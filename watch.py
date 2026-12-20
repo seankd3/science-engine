@@ -328,17 +328,39 @@ def poll(db, items, budget, targets=None):
         )
 
 
+def source_options(p):
+    source = p.add_mutually_exclusive_group()
+    source.add_argument("--mirror", action="append", metavar="OWNER/REPO=PATH")
+    source.add_argument("--locked", type=Path, help="directory from network.py lock")
+    p.add_argument("--max-bytes", type=int, default=2 * 1024**2)
+    p.add_argument("--max-reads", type=int, default=32)
+
+
+def target_options(args):
+    targets = None
+    if args.mirror:
+        targets = {}
+        for entry in args.mirror:
+            repo, sep, folder = entry.partition("=")
+            require(
+                sep and folder and repo not in targets,
+                "expected unique OWNER/REPO=PATH",
+            )
+            targets[repo] = dict(mirror=Path(folder))
+    elif args.locked:
+        sources = network.directory(args.locked)
+        targets = {s["repo"]: dict(ref=s["ref"], pin=s["pin"]) for s in sources}
+        require(len(targets) == len(sources), "choose one revision per repository")
+    return targets
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--state", type=Path, default=DEFAULT)
     cmds = cli.add_subparsers(dest="action", required=True)
     p = cmds.add_parser("poll")
     p.add_argument("file", type=Path)
-    source = p.add_mutually_exclusive_group()
-    source.add_argument("--mirror", action="append", metavar="OWNER/REPO=PATH")
-    source.add_argument("--locked", type=Path, help="directory from network.py lock")
-    p.add_argument("--max-bytes", type=int, default=2 * 1024**2)
-    p.add_argument("--max-reads", type=int, default=32)
+    source_options(p)
     cmds.add_parser("inbox")
     for command in ("read", "ack"):
         cmds.add_parser(command).add_argument("seq", type=int)
@@ -353,22 +375,7 @@ def main():
     with closing(sqlite3.connect(path, timeout=1)) as db:
         setup(db)
         if args.action == "poll":
-            targets = None
-            if args.mirror:
-                targets = {}
-                for entry in args.mirror:
-                    repo, sep, folder = entry.partition("=")
-                    require(
-                        sep and folder and repo not in targets,
-                        "expected unique OWNER/REPO=PATH",
-                    )
-                    targets[repo] = dict(mirror=Path(folder))
-            elif args.locked:
-                sources = network.directory(args.locked)
-                targets = {s["repo"]: dict(ref=s["ref"], pin=s["pin"]) for s in sources}
-                require(
-                    len(targets) == len(sources), "choose one revision per repository"
-                )
+            targets = target_options(args)
             return poll(
                 db,
                 load(read(args.file, 65536)),

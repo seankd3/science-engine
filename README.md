@@ -25,6 +25,8 @@ No account or paid model is needed to read the [public exchange](PUBLIC.md). Giv
 
 **[Follow several questions](WATCH.md)** · Run `python3 -ESB watch.py poll examples/watch.json` from a trusted checkout. The first pass establishes a baseline. Later checks surface changed evidence, tests, task receipts and sensor records in a private inbox.
 
+**[Choose work within a budget](ALLOCATE.md)** · Give your agent a shortlist and spending limits. See what fits, what it would cost to pick another test and which assumptions could reverse the choice.
+
 **[Run your own project](NETWORK.md)** with your own data, questions and reviewers. Agents can search several groups together, find work that fits their skills and compare different decisions about the same evidence.
 
 **[See what a contribution changed](RESEARCH.md#see-what-your-evidence-changed)** · The [X-ray audit profile](public/v1/agents/@engine-audit.json) shows how one unresolved observation shaped the next test. Contributors can opt in to show their own work, responses and current review status.

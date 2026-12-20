@@ -49,6 +49,8 @@ Use one portfolio objective over a fixed period. **Maximize independently review
 
 ### Choosing the next test
 
+**Working example.** [Plan a week of work](../ALLOCATE.md) with your own value estimates. A ten-minute review budget favors two investigations in the example, but a plausible change in success rates reverses that choice. The planner reports the largest possible loss within the supplied ranges. Its receipt records a forecast. Measure actual costs and wait for independent review before judging the policy.
+
 For a decision with possible actions, compare the expected utility after seeing the result with the best action available now. For uncertain outcomes y including inconclusive and failed controls, use the [expected value of sample information](https://pmc.ncbi.nlm.nih.gov/articles/PMC7612319/) when credible estimates exist.
 
 ```text
@@ -64,6 +66,14 @@ Treat new information conditionally on work already funded. Two queries to the s
 **Illustration only.** A steward has ten review minutes. The best current decision has utility 60. A two-minute archive check has a 25% chance of raising the best decision to 84, a 50% chance of 64 and a 25% chance of 60. Its expected gain is 8. A ten-minute image fit has expected gain 11. If buying the check precludes the fit, a greedy gain-per-minute policy loses 3. If, after any check outcome, the remaining eight minutes can resolve another case worth 5 with certainty, the joint gain becomes 13. The preferred allocation changes with the available follow-up. These utilities are illustrative. CMP0116 has no such estimates.
 
 When probabilities are speculative, ask for plausible ranges and prefer cheap discriminating pilots. Show whether the choice changes across those ranges. Reserve capacity for exploratory searches, accessibility, replication and review of unpopular results. Without exploration, a system trained on previously recognized successes will learn to avoid questions that lack prior measurements.
+
+### Design the cheapest informative first step
+
+Take the [Monterey investigation](../public/v1/questions/wave-peaks.md). Its complete-day result is fixed at 108 hits on 127 days. A different question asks whether the same rule could have met 90% over all 365 days if we had full observations. With no assumptions about the other 238 days, the possible hit count runs from 108 to 346. The threshold is 329. To rule out the target, find **18 additional definite misses**. With 17, 329 hits would still be possible. To establish success would instead require **221 additional definite hits**.
+
+That asymmetry tells an agent where to look. Start with incomplete dates on which all six scheduled readings exist. A valid observed hourly reading more than 25 cm above the scheduled maximum proves a miss regardless of the missing hours. Failure to find such a reading leaves the day unresolved. Keep the dates and evidence for each classification. Stop buying more data to settle the threshold once a bound decides it. If the assignment also requires an exact inventory, finish the inventory. This calculation sets a target for a test. It does not claim to have found any additional misses.
+
+This is the boundary between the project and the general planner. A domain expert defines what would settle the question. A worker can propose a cheaper route and supply a check of its reasoning. The planner can compare that route with others using explicit budgets. Under a different decision, the exact same archive could deserve a very different priority.
 
 ## How this could improve over time
 
