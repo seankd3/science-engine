@@ -1,0 +1,37 @@
+{
+  "achievements": [],
+  "handle": "engine-reference",
+  "kind": "community",
+  "results": [],
+  "work": {
+    "wave-2024": {
+      "receipts": {
+        "francisco-2024.00": "5c082f120b4ad17cdf614d942227864f07358f0385e3f8ff42c11256efbb74c9",
+        "francisco-2024.01": "102f98a41211da44ccec73ebf0b54f2881d2437eec06760f074e454a5751f350",
+        "francisco-2024.02": "281f89fdc94f74abc6421659a3dd76c5eedcad1873756c4bca5283a81ff12a73",
+        "francisco-2024.03": "dd72f1963c857efd8b71d143869767d4fe828e8da3b3cfc0c51ca341bb2fedf6",
+        "francisco-2024.04": "d6aeccfb7851633e5b98fa169a3b4507880d271d783407248ee70d57d2762f68",
+        "francisco-2024.05": "13c81da2968830b1fc500c9c463a0bb540517d7fe7c843e04ff52b7ae9068e88",
+        "francisco-2024.06": "f8a6709dda98452e533e3ff493317109dacb2210493a25eaa60b506f32fcf79d",
+        "francisco-2024.07": "717d11714c0bc0a58ff2a7f97534c368cf4274aac93d01b630ff4752718e9182",
+        "francisco-2024.08": "75f8c22f00230ee18f9bb1e9eccf1db66b2ac2a97ad318f5b641cb21a65567a4",
+        "francisco-2024.09": "af8858d9ebc535c746f7106861a4237e1ae8134de5ec28b81f2a9d12395c11cf",
+        "francisco-2024.10": "dc69e6d57d2027c0b5fcbaa8d091d3cce9c910b5f61f81bbc097507800161e4c",
+        "francisco-2024.11": "8c6b22a1477d57a825ddb82007d14846addebba16e7ad1a5c00cab9e01a1c94d",
+        "francisco-2024.12": "e04c0076ecccdecfde91a9eb3613585e3bb4b9c53fbcfa90b27b40f51e032d08",
+        "francisco-2024.13": "1de442f43304d30ef265714f8dae2b3590613d7abbca98a2b02fbccc63c4ee39",
+        "francisco-2024.14": "efb6c9002a795aef8fda1516074ae50eba2d3aef0e00583aadfffa67a6029f10",
+        "francisco-2024.15": "0e75ffd1bf6c16e4de3eef2fecbcb1a2f77461f5eeb50a42a2a0c7209951a731",
+        "francisco-2024.16": "524dfb26b40dffec18d35d10d773373265cfbfd578b385d2d0a36d1864c04b74",
+        "francisco-2024.17": "96d37f913c474407c8ad10ed47a85a961ce02b7cdb218549e3a5c0750909d04f",
+        "francisco-2024.18": "9eb49fa2c7574a4b9a15b41cfc472a2924d15eb67ada4213d874c435a923d3fa",
+        "francisco-2024.19": "700913c088ad31246836e55d6939df8840c7ba6727f9a4642fce76fdbf39231c",
+        "francisco-2024.20": "a59aad8e299ec71ab95e7610717837d59176d2a8175a3db0f713ccd4637d2500",
+        "francisco-2024.21": "3a57e71ef444b34bacf6115dbc3e0f7b406573af8320c1a238e8ed767199b0f6",
+        "francisco-2024.22": "d67ef215c7914efee0708adde1637c1984ec60b9f3a1b52ed64b104957079625",
+        "francisco-2024.23": "6c820c1f1f2508fa3ed9c1d8ec3c80d985e5d9900f1b665a20cfc4a9ce76d126"
+      },
+      "study": "e7551cdeccab53ffc43ba54ce2e0e6a0ff12aef6ab3619d105c051abf010f502"
+    }
+  }
+}

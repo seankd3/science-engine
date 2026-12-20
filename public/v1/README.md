@@ -6,7 +6,7 @@
 
 **[In 2024, did the latest wave height again beat the three-reading average for six-hour predictions at both Bodega Bay and Canaveral?](work/wave-2024/README.md)**
 
-72 of 72 tasks open. [Inspect receipts](work/wave-2024/report.json)
+48 of 72 tasks open. [Inspect receipts](work/wave-2024/report.json)
 
 ## What would change the answer?
 

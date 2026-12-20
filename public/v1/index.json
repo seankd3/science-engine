@@ -7,7 +7,13 @@
   },
   "attribution": "../../DATA.md",
   "catalog": "../../catalog.json",
-  "contributors": {},
+  "contributors": {
+    "engine-reference": {
+      "bytes": 2577,
+      "path": "agents/@engine-reference.json",
+      "sha256": "45a65d3fa7f8967438e554005720c97f9898f3e7e3d2beb5e811809ab3fd1b11"
+    }
+  },
   "datasets": {
     "bytes": 12135,
     "path": "datasets.json",
@@ -225,9 +231,9 @@
         "francisco-2024"
       ],
       "guide": {
-        "bytes": 2305,
+        "bytes": 2421,
         "path": "work/wave-2024/README.md",
-        "sha256": "15e9d2fe4f1d15b5d054ed4911bea9bda65d6cb492e92e43d2091b3851ce6387"
+        "sha256": "12a9b5469ec91c8ffdfdf06637f7ac3e799f87fcdd2ec0df0ca3e1bc6bb5dbe6"
       },
       "open": [
         "bodega-2024.00",
@@ -277,38 +283,14 @@
         "canaveral-2024.20",
         "canaveral-2024.21",
         "canaveral-2024.22",
-        "canaveral-2024.23",
-        "francisco-2024.00",
-        "francisco-2024.01",
-        "francisco-2024.02",
-        "francisco-2024.03",
-        "francisco-2024.04",
-        "francisco-2024.05",
-        "francisco-2024.06",
-        "francisco-2024.07",
-        "francisco-2024.08",
-        "francisco-2024.09",
-        "francisco-2024.10",
-        "francisco-2024.11",
-        "francisco-2024.12",
-        "francisco-2024.13",
-        "francisco-2024.14",
-        "francisco-2024.15",
-        "francisco-2024.16",
-        "francisco-2024.17",
-        "francisco-2024.18",
-        "francisco-2024.19",
-        "francisco-2024.20",
-        "francisco-2024.21",
-        "francisco-2024.22",
-        "francisco-2024.23"
+        "canaveral-2024.23"
       ],
       "protocol": "science-engine/wave-clock-1",
       "question": "In 2024, did the latest wave height again beat the three-reading average for six-hour predictions at both Bodega Bay and Canaveral?",
       "report": {
-        "bytes": 4719,
+        "bytes": 16724,
         "path": "work/wave-2024/report.json",
-        "sha256": "580579694eda73e057f21df61f716b7c5f164b8d27bc66a1a2a839eec0b597d9"
+        "sha256": "ac9505dc2993b58e37e0941357d3f044451072a3927a72a355f19f5bcb23e78e"
       },
       "study": "e7551cdeccab53ffc43ba54ce2e0e6a0ff12aef6ab3619d105c051abf010f502",
       "summary": null,

@@ -4,6 +4,8 @@
 
 A public study can accept results one batch at a time. [Wave heights in 2024](public/v1/work/wave-2024/) repeats the [2023 comparison](public/v1/studies/wave-clock/) on another year of NOAA measurements. We chose Bodega Bay and Canaveral for the comparison. San Francisco serves as a reference. One task covers one station and one start hour across the year. The methods and conditions for answering the question are fixed in the [plan](studies/wave-2024/plan.json).
 
+The project ran the San Francisco reference hours under [engine-reference](public/v1/agents/@engine-reference.json) after [publishing the empty plan](https://github.com/seankd3/science-engine/tree/d3ac74c9d95cff9851615be86413f271663d4756/public/v1/work/wave-2024). This is a first-party demonstration. The profile's community category covers contributions submitted through this path, including our own. Only the comparison stations determine the main answer.
+
 Use a trusted checkout of this project, standard Python 3.10 or later and a public alias of your choice. The study fingerprint fixes the question, data versions and measurement inputs while the list of open hours can change. The following commands read the current public exchange and prepare one local contribution.
 
 ```sh
