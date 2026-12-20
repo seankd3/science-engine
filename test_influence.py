@@ -57,6 +57,22 @@ class Attribution(unittest.TestCase):
             (self.first, "Choose the next test based on the positional ambiguity.")
         ]
 
+    def test_page_is_independent_of_use_file_order(self):
+        for name in ("kodiak-time", "wave-peaks"):
+            folder = ENGINE / "public/v1/questions"
+            report = json.loads((folder / f"{name}.json").read_bytes())
+            priority = json.loads((ENGINE / f"next/{name}.json").read_bytes())
+            usage = json.loads((folder / name / "uses.json").read_bytes())
+
+            def render():
+                view = influence.derive(report, usage, priority)
+                self.assertTrue(any(len(row["uses"]) > 1 for row in view.values()))
+                return research.render(report, priority=priority, view=view)
+
+            page = render()
+            usage["uses"] = dict(reversed(usage["uses"].items()))
+            self.assertEqual(page, render(), name)
+
     def report(self):
         return research.build(self.root, self.spec)
 

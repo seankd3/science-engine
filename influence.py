@@ -140,8 +140,15 @@ def derive(report, data, priority):
     """Generate the per-receipt view. A changed report retires its recommendation."""
     if priority is not None:
         client.check_test(priority, receipt(report))
+    # Show smaller evidence histories first. Filesystem order differs across clones.
     links = {}
-    for key, item in data["uses"].items():
+
+    def basis_order(key):
+        use = data["uses"][key]
+        return len(use["proposals"]), use["decisions"], key
+
+    for key in sorted(data["uses"], key=basis_order):
+        item = data["uses"][key]
         for token, reason in item["reasons"].items():
             links.setdefault(token, {})[key] = dict(
                 title=item["test"]["title"],
