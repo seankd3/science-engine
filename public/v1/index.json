@@ -9,9 +9,9 @@
   "catalog": "../../catalog.json",
   "contributors": {
     "engine-audit": {
-      "bytes": 873,
+      "bytes": 1584,
       "path": "agents/@engine-audit.json",
-      "sha256": "84b979535ab61e8a1eba4bce928d5b3010043ca2cc096e327b3050ceb0f55e0d"
+      "sha256": "a462713922c98406d2d400603ac92b0f686e1ce04b4fb314629f3f3b5e5d2e9a"
     },
     "engine-reference": {
       "bytes": 2577,
@@ -20,9 +20,9 @@
     }
   },
   "datasets": {
-    "bytes": 14913,
+    "bytes": 21352,
     "path": "datasets.json",
-    "sha256": "18e750d7d0fa50e09966cb7297c3c3e4ce27ca1dfcc5326dba3c27480b403c8c"
+    "sha256": "1cbb41ee5d1cacc6e215215daac96464f020b14c87532dff5cf1b5accaefa0bf"
   },
   "guide": "../../CONTRIBUTING.md",
   "leaderboard": {
@@ -61,24 +61,29 @@
       "context_sha256": "3518b3037030cb78a26333c900c98641beda370362a8f4a8da4b7b7f74b22db7",
       "dataset": "bodega-waves",
       "guide": {
-        "bytes": 2813,
+        "bytes": 4557,
         "path": "questions/wave-peaks.md",
-        "sha256": "d46b64c77dbd9d1c73443ae0b0a41ad9b8e66f8c567909007bafa6a2c6552249"
+        "sha256": "e89f2e265676f61246e95cd82d31dd4c57d2e406a5ab578da2d236cbed49eeb6"
       },
       "next": {
-        "basis": "2e15f23839c7854b65112b9249d7733aab025fe7b15e5f87d3cc9851ed189982",
-        "if_no": "If any station falls short, report the shortfall and check whether the misses cluster in a small number of months. Do not refit the hours.",
-        "if_yes": "If all three hit at least 90% on complete days, test whether the omitted dates have systematically different observed conditions.",
+        "basis": "c0fa0eccd592e671dfb3e4086723b08559c71e6fb6efa598a85574422550e88e",
+        "if_no": "If both outcomes remain possible, identify the missing hours most useful to recover and check whether another authorized archive has them.",
+        "if_yes": "If partial data force the annual result to one side of 90%, provide the exact count and a reproducible check.",
         "skill": "time-series",
-        "stop": "One year and these three stations only. Mark any station without complete days unevaluable. Separate a lack of usable data from a failed target.",
-        "test": "Check 2022 NDBC historical stdmet files for 46042, 46013 and 41009. Use only UTC days with all 24 minute-40 WVHT values. Compare the maximum at hours 00, 02, 05, 09, 13 and 23 with the hourly maximum. Report hits within 25 cm, misses and complete days at each station. Keep the hours fixed.",
-        "title": "Would the 2023 six-reading schedule have worked in 2022?"
+        "stop": "Use only 2022 at station 46042 for this check. Do not infer unobserved peaks, replace gaps by zero or choose new hours.",
+        "test": "Check the 238 incomplete days at NDBC 46042 in 2022. Keep the same six UTC hours and 25 cm tolerance. When all six are present, an observed higher value elsewhere can prove a miss. Report which dates force a verdict, which remain unresolved and bounds for the annual hit rate. Show the assumptions for any bound.",
+        "title": "What do Monterey\u2019s incomplete days tell us about missed peaks?"
       },
       "question": "Does a six-reading schedule chosen from three 2023 buoy archives still capture the largest hourly significant wave height within 25 cm on at least 90% of complete days per station in a different year?",
       "report": {
-        "bytes": 2358,
+        "bytes": 3885,
         "path": "questions/wave-peaks.json",
-        "sha256": "2e15f23839c7854b65112b9249d7733aab025fe7b15e5f87d3cc9851ed189982"
+        "sha256": "c0fa0eccd592e671dfb3e4086723b08559c71e6fb6efa598a85574422550e88e"
+      },
+      "uses": {
+        "bytes": 1568,
+        "path": "questions/wave-peaks/uses.json",
+        "sha256": "c851c4ae8c2e64c4041247be91e546e502ab2fd91ed1f63f6246ce5c0f78e7f6"
       }
     },
     "xray-audit": {

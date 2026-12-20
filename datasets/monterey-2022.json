@@ -1,0 +1,11 @@
+{
+  "title": "NDBC buoy 46042 · 2022 standard meteorology",
+  "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2022.txt.gz",
+  "format": "ndbc-stdmet-gzip-v1",
+  "units": "UTC. Significant wave height (WVHT) in metres. Analysis uses integer centimetres.",
+  "rights": "Public domain US government observations. Unofficial derived analysis. No endorsement implied.",
+  "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46042.",
+  "notes": "Original 2022 historical archive for the fixed six-reading test. See audits/wave-peaks. The generic catalog coverage report is for a separate practice selection.",
+  "sha256": "3c23a2d7589c439bfdde380f3ca747225067159ce29c06c7bcb74d18b11cf33c",
+  "bytes": 613602
+}

@@ -37,3 +37,35 @@ class WavePeaks(unittest.TestCase):
             [v["qualifying"] for v in result["search"].values()], [0, 0, 18]
         )
         self.assertEqual(result["search"]["6"]["first"]["hours"], (0, 2, 5, 9, 13, 23))
+
+    def test_transfer_threshold_and_missing_days(self):
+        hours = [0, 2, 5, 9, 13, 23]
+        hit = [0, 25] + [0] * 22
+        miss = [0, 26] + [0] * 22
+        unknown = ["absent"] * 24
+        result = wavepeaks.fixed_schedule(hit * 9 + miss + unknown, hours, 25)
+        self.assertTrue(result["meets_target"])
+        self.assertEqual(result["excluded"], 1)
+        self.assertEqual(result["misses"], [dict(utc_date="2022-01-10", loss_ticks=26)])
+        self.assertEqual(
+            result["months"]["2022-01"], dict(complete=10, misses=1, excluded=1)
+        )
+        self.assertFalse(
+            wavepeaks.fixed_schedule(hit * 8 + miss, hours, 25)["meets_target"]
+        )
+        self.assertIsNone(wavepeaks.fixed_schedule(unknown, hours, 25)["meets_target"])
+        with self.assertRaises(ValueError):
+            wavepeaks.fixed_schedule(hit, hours[:-1] + [13], 25)
+
+    def test_frozen_transfer(self):
+        root = ROOT / "audits/wave-peaks"
+        baseline = json.loads((root / "result.json").read_bytes())
+        plan = json.loads((root / "plan.json").read_bytes())
+        api = public_client.Exchange(mirror=ROOT)
+        measured = wavepeaks.transfer(api, plan, baseline)
+        self.assertEqual(measured, json.loads((root / "transfer.json").read_bytes()))
+        with self.assertRaisesRegex(ValueError, "baseline"):
+            wavepeaks.transfer(api, dict(plan, tolerance_ticks=26), baseline)
+        baseline["search"]["6"]["first"]["hours"][0] = 1
+        with self.assertRaisesRegex(ValueError, "baseline"):
+            wavepeaks.transfer(api, plan, baseline)

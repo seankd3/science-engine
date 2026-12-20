@@ -4,6 +4,7 @@ Anyone can ask what a result rests on. Anyone can point out a mistake. A reader 
 
 | Investigation | A useful next contribution |
 |---|---|
+| [Wave sampling](public/v1/questions/wave-peaks.md) | Bound the effect of missing readings on the [2022 comparison](audits/wave-peaks/). |
 | [Canary Islands giant squid](public/v1/questions/canary-squid.md) | Find an independent observation or test whether the offshore encounter belongs in the regional list. |
 | [X-ray brightness changes](public/v1/questions/xray-audit.md) | Check the [CMP0116 calculation](audits/cmp0116/) independently. Test whether the hard X-ray detection can be separated from nearby emission. |
 

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from datetime import date, timedelta
 from fractions import Fraction
 from itertools import combinations
 from math import comb
@@ -99,6 +100,87 @@ def evaluate(api, plan):
     return dict(plan=receipt(plan), stations=records, **search(inputs))
 
 
+def fixed_schedule(slots, hours, tolerance):
+    """Compare to the full reference on complete days with the schedule fixed."""
+    require(
+        type(hours) is list
+        and all(type(h) is int and 0 <= h < 24 for h in hours)
+        and len(hours) == 6
+        and sorted(set(hours)) == hours
+        and len(slots) % 24 == 0,
+        "expected six distinct UTC hours and whole days",
+    )
+    hits = complete = 0
+    misses = []
+    months = {}
+    for index in range(0, len(slots), 24):
+        at = date(2022, 1, 1) + timedelta(days=index // 24)
+        month = months.setdefault(
+            at.strftime("%Y-%m"), dict(complete=0, misses=0, excluded=0)
+        )
+        day = slots[index : index + 24]
+        if any(type(value) is not int for value in day):
+            month["excluded"] += 1
+            continue
+        complete += 1
+        month["complete"] += 1
+        loss = max(day) - max(day[h] for h in hours)
+        if loss <= tolerance:
+            hits += 1
+        else:
+            month["misses"] += 1
+            misses.append(dict(utc_date=at.isoformat(), loss_ticks=loss))
+    return dict(
+        complete=complete,
+        excluded=len(slots) // 24 - complete,
+        hits=hits,
+        meets_target=10 * hits >= 9 * complete if complete else None,
+        months=months,
+        misses=misses,
+    )
+
+
+def transfer(api, plan, baseline):
+    # Exact search output from the public pre-transfer release 8455676.
+    require(
+        receipt(baseline)
+        == "37b31eacb8847b90ea3de87b855d9e70d20b2fed3fd2b2e19df3540dff909f7e"
+        and receipt(plan) == baseline["plan"],
+        "baseline plan changed",
+    )
+    selected = baseline["search"]["6"]["first"]["hours"]
+    require(selected == [0, 2, 5, 9, 13, 23], "unexpected frozen schedule")
+    records = {}
+    for station, key in (
+        ("46013", "bodega-2022"),
+        ("46042", "monterey-2022"),
+        ("41009", "canaveral-2022"),
+    ):
+        info, slots = series.replay(api, key)
+        spec = info["definition"]
+        require(
+            spec["instrument"] == "NDBC station " + station
+            and spec["start"] == "2022-01-01T00:40:00Z"
+            and spec["end"] == "2023-01-01T00:40:00Z"
+            and spec["quantity"] == "significant-wave-height"
+            and spec["unit"] == "m"
+            and spec["places"] == 2
+            and spec["step_seconds"] == 3600,
+            "unexpected station, time or units",
+        )
+        records[key] = dict(
+            series=receipt(info),
+            coverage=info["coverage"],
+            **fixed_schedule(slots, selected, plan["tolerance_ticks"]),
+        )
+    return dict(
+        baseline=receipt(baseline),
+        hours=selected,
+        tolerance_ticks=plan["tolerance_ticks"],
+        stations=records,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mirror", type=Path, default=ROOT)
@@ -107,11 +189,21 @@ def main():
         action="store_true",
         help="print results without comparing the saved file",
     )
+    parser.add_argument(
+        "--transfer", action="store_true", help="apply the fixed 2023 schedule to 2022"
+    )
     args = parser.parse_args()
     plan = json.loads((BASE / "plan.json").read_bytes())
-    result = evaluate(client.Exchange(mirror=args.mirror), plan)
+    api = client.Exchange(mirror=args.mirror)
+    baseline = BASE / "result.json"
+    target = baseline
+    if args.transfer:
+        result = transfer(api, plan, json.loads(baseline.read_bytes()))
+        target = BASE / "transfer.json"
+    else:
+        result = evaluate(api, plan)
     if not args.calculate:
-        saved = json.loads((BASE / "result.json").read_bytes())
+        saved = json.loads(target.read_bytes())
         require(encode(result) == encode(saved), "saved result differs")
     print(json.dumps(result, indent=2, sort_keys=True))
 

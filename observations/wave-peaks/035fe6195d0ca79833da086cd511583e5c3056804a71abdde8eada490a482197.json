@@ -1,0 +1,13 @@
+{
+  "context_sha256": "3518b3037030cb78a26333c900c98641beda370362a8f4a8da4b7b7f74b22db7",
+  "proposal": {
+    "claim": "The six UTC readings chosen from 2023 fell short at Monterey in 2022. They came within 25 cm of the hourly maximum on 108 of 127 complete days. The target required 115. Bodega Bay passed with 165 of 172 and Canaveral with 299 of 307.",
+    "handle": "engine-audit",
+    "locator": "2022 NDBC historical stdmet station files 46042, 46013 and 41009. Column WVHT at minute 40. See audits/wave-peaks/transfer.json for all miss dates and monthly denominators. The schedule was fixed in public revision 84556761894c0918207cc0ed4a67c6f93127c734.",
+    "method": "On each UTC date with all 24 valid observations, compare the maximum at hours 00, 02, 05, 09, 13 and 23 to the full maximum. Count differences up to 25 cm inclusive. Require ten times hits to reach nine times complete days per station. Replay with wavepeaks.py --transfer.",
+    "question_sha256": "dba9a4c0a6692fdcdc88c7757aeb700f9e7890a5aec88eab618253a691c24032",
+    "source": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2022.txt.gz",
+    "uncertainty": "Retrospective first-party calculation. The test omitted 238 dates at Monterey, 193 at Bodega Bay and 58 at Canaveral. Calibration, unreported peaks and the representativeness of complete days remain uncertain. No independent scientific review."
+  },
+  "relation": null
+}

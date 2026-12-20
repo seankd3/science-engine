@@ -1,0 +1,368 @@
+{
+  "dataset": "monterey-2022",
+  "days": 365,
+  "excluded": {
+    "2022-01-02": {
+      "03:40": "missing WVHT"
+    },
+    "2022-01-14": {
+      "01:40": "missing WVHT"
+    },
+    "2022-01-31": {
+      "04:40": "missing WVHT"
+    },
+    "2022-02-05": {
+      "03:40": "missing WVHT",
+      "05:40": "missing WVHT"
+    },
+    "2022-02-08": {
+      "00:40": "missing WVHT",
+      "02:40": "missing WVHT",
+      "11:40": "missing WVHT"
+    },
+    "2022-02-10": {
+      "05:40": "missing WVHT"
+    },
+    "2022-02-11": {
+      "02:40": "missing WVHT"
+    },
+    "2022-02-16": {
+      "00:40": "missing WVHT"
+    },
+    "2022-02-19": {
+      "03:40": "missing WVHT"
+    },
+    "2022-02-20": {
+      "11:40": "missing WVHT"
+    },
+    "2022-02-24": {
+      "03:40": "missing WVHT"
+    },
+    "2022-02-25": {
+      "11:40": "missing WVHT"
+    },
+    "2022-02-26": {
+      "04:40": "missing WVHT"
+    },
+    "2022-02-28": {
+      "01:40": "missing WVHT"
+    },
+    "2022-03-05": {
+      "05:40": "missing WVHT"
+    },
+    "2022-03-06": {
+      "04:40": "missing WVHT"
+    },
+    "2022-03-09": {
+      "11:40": "missing WVHT"
+    },
+    "2022-03-10": {
+      "01:40": "missing WVHT"
+    },
+    "2022-03-12": {
+      "01:40": "missing WVHT"
+    },
+    "2022-03-15": {
+      "02:40": "missing WVHT"
+    },
+    "2022-03-16": {
+      "11:40": "missing WVHT"
+    },
+    "2022-03-19": {
+      "05:40": "missing WVHT"
+    },
+    "2022-03-25": {
+      "02:40": "missing WVHT"
+    },
+    "2022-03-26": {
+      "03:40": "missing WVHT"
+    },
+    "2022-03-27": {
+      "03:40": "missing WVHT"
+    },
+    "2022-03-28": {
+      "05:40": "missing WVHT"
+    },
+    "2022-03-31": {
+      "11:40": "missing WVHT"
+    },
+    "2022-04-01": {
+      "01:40": "missing WVHT"
+    },
+    "2022-04-04": {
+      "03:40": "missing WVHT"
+    },
+    "2022-04-06": {
+      "02:40": "missing WVHT"
+    },
+    "2022-04-08": {
+      "05:40": "missing WVHT"
+    },
+    "2022-04-09": {
+      "00:40": "missing WVHT"
+    },
+    "2022-04-12": {
+      "05:40": "missing WVHT"
+    },
+    "2022-04-17": {
+      "11:40": "missing WVHT"
+    },
+    "2022-04-21": {
+      "01:40": "missing WVHT"
+    },
+    "2022-04-28": {
+      "00:40": "missing WVHT"
+    },
+    "2022-05-01": {
+      "05:40": "missing WVHT"
+    },
+    "2022-05-07": {
+      "11:40": "missing WVHT"
+    },
+    "2022-05-11": {
+      "03:40": "missing WVHT"
+    },
+    "2022-05-12": {
+      "03:40": "missing WVHT"
+    },
+    "2022-05-13": {
+      "00:40": "missing WVHT",
+      "02:40": "missing WVHT"
+    },
+    "2022-05-16": {
+      "11:40": "missing WVHT"
+    },
+    "2022-05-21": {
+      "11:40": "missing WVHT"
+    },
+    "2022-05-25": {
+      "03:40": "missing WVHT"
+    },
+    "2022-05-26": {
+      "03:40": "missing WVHT"
+    },
+    "2022-05-30": {
+      "00:40": "missing WVHT"
+    },
+    "2022-06-01": {
+      "01:40": "missing WVHT"
+    },
+    "2022-06-05": {
+      "04:40": "missing WVHT"
+    },
+    "2022-06-09": {
+      "01:40": "missing WVHT"
+    },
+    "2022-06-11": {
+      "00:40": "missing WVHT"
+    },
+    "2022-06-14": {
+      "00:40": "missing WVHT"
+    },
+    "2022-06-15": {
+      "05:40": "missing WVHT"
+    },
+    "2022-06-18": {
+      "00:40": "missing WVHT"
+    },
+    "2022-06-23": {
+      "11:40": "missing WVHT"
+    },
+    "2022-06-24": {
+      "02:40": "missing WVHT"
+    },
+    "2022-06-29": {
+      "03:40": "missing WVHT"
+    },
+    "2022-07-03": {
+      "05:40": "missing WVHT"
+    },
+    "2022-07-10": {
+      "04:40": "missing WVHT"
+    },
+    "2022-07-11": {
+      "04:40": "missing WVHT"
+    },
+    "2022-07-15": {
+      "02:40": "missing WVHT",
+      "11:40": "missing WVHT"
+    },
+    "2022-07-18": {
+      "02:40": "missing WVHT"
+    },
+    "2022-07-20": {
+      "00:40": "missing WVHT"
+    },
+    "2022-07-22": {
+      "11:40": "missing WVHT"
+    },
+    "2022-07-25": {
+      "02:40": "missing WVHT"
+    },
+    "2022-07-28": {
+      "01:40": "missing WVHT"
+    },
+    "2022-08-04": {
+      "11:40": "missing WVHT"
+    },
+    "2022-08-08": {
+      "11:40": "missing WVHT"
+    },
+    "2022-08-09": {
+      "05:40": "missing WVHT"
+    },
+    "2022-08-10": {
+      "01:40": "missing WVHT",
+      "03:40": "missing WVHT",
+      "04:40": "missing WVHT"
+    },
+    "2022-08-11": {
+      "11:40": "missing WVHT"
+    },
+    "2022-08-13": {
+      "00:40": "missing WVHT",
+      "01:40": "missing WVHT",
+      "03:40": "missing WVHT",
+      "04:40": "missing WVHT",
+      "05:40": "missing WVHT"
+    },
+    "2022-08-14": {
+      "01:40": "missing WVHT",
+      "04:40": "missing WVHT"
+    },
+    "2022-08-15": {
+      "04:40": "missing WVHT"
+    },
+    "2022-08-16": {
+      "03:40": "missing WVHT",
+      "05:40": "missing WVHT",
+      "11:40": "missing WVHT"
+    },
+    "2022-08-19": {
+      "01:40": "missing WVHT"
+    },
+    "2022-08-25": {
+      "11:40": "missing WVHT"
+    },
+    "2022-09-01": {
+      "02:40": "missing WVHT"
+    },
+    "2022-09-02": {
+      "01:40": "missing WVHT",
+      "03:40": "missing WVHT",
+      "11:40": "missing WVHT"
+    },
+    "2022-09-04": {
+      "03:40": "missing WVHT",
+      "04:40": "missing WVHT"
+    },
+    "2022-09-05": {
+      "03:40": "missing WVHT"
+    },
+    "2022-09-08": {
+      "02:40": "missing WVHT"
+    },
+    "2022-09-13": {
+      "05:40": "missing WVHT"
+    },
+    "2022-09-20": {
+      "04:40": "missing WVHT"
+    },
+    "2022-09-22": {
+      "00:40": "missing WVHT"
+    },
+    "2022-09-23": {
+      "11:40": "missing WVHT"
+    },
+    "2022-10-05": {
+      "05:40": "missing WVHT"
+    },
+    "2022-10-07": {
+      "00:40": "missing WVHT"
+    },
+    "2022-10-17": {
+      "00:40": "missing WVHT"
+    },
+    "2022-10-19": {
+      "03:40": "missing WVHT"
+    },
+    "2022-10-30": {
+      "02:40": "missing WVHT"
+    },
+    "2022-10-31": {
+      "05:40": "missing WVHT"
+    },
+    "2022-11-01": {
+      "03:40": "missing WVHT"
+    },
+    "2022-11-03": {
+      "11:40": "missing WVHT"
+    },
+    "2022-11-09": {
+      "02:40": "missing WVHT",
+      "05:40": "missing WVHT"
+    },
+    "2022-11-11": {
+      "01:40": "missing WVHT",
+      "04:40": "missing WVHT"
+    },
+    "2022-11-12": {
+      "02:40": "missing WVHT"
+    },
+    "2022-11-20": {
+      "00:40": "missing WVHT",
+      "01:40": "missing WVHT"
+    },
+    "2022-11-26": {
+      "04:40": "missing WVHT"
+    },
+    "2022-11-29": {
+      "03:40": "missing WVHT",
+      "05:40": "missing WVHT"
+    },
+    "2022-12-01": {
+      "01:40": "missing WVHT"
+    },
+    "2022-12-02": {
+      "05:40": "missing WVHT"
+    },
+    "2022-12-07": {
+      "02:40": "missing WVHT"
+    },
+    "2022-12-11": {
+      "05:40": "missing WVHT"
+    },
+    "2022-12-14": {
+      "03:40": "missing WVHT"
+    },
+    "2022-12-15": {
+      "05:40": "missing WVHT"
+    },
+    "2022-12-21": {
+      "02:40": "missing WVHT",
+      "11:40": "missing WVHT"
+    },
+    "2022-12-22": {
+      "00:40": "missing WVHT",
+      "01:40": "missing WVHT"
+    },
+    "2022-12-25": {
+      "03:40": "missing WVHT"
+    },
+    "2022-12-26": {
+      "01:40": "missing WVHT"
+    },
+    "2022-12-27": {
+      "05:40": "missing WVHT"
+    },
+    "2022-12-28": {
+      "01:40": "missing WVHT"
+    }
+  },
+  "included": 254,
+  "missing_wvht": 43535,
+  "rows": 52529,
+  "sha256": "3c23a2d7589c439bfdde380f3ca747225067159ce29c06c7bcb74d18b11cf33c",
+  "station": "46042",
+  "year": 2022
+}

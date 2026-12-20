@@ -1,9 +1,9 @@
 {
-  "basis": "2e15f23839c7854b65112b9249d7733aab025fe7b15e5f87d3cc9851ed189982",
+  "basis": "c0fa0eccd592e671dfb3e4086723b08559c71e6fb6efa598a85574422550e88e",
   "skill": "time-series",
-  "title": "Would the 2023 six-reading schedule have worked in 2022?",
-  "test": "Check 2022 NDBC historical stdmet files for 46042, 46013 and 41009. Use only UTC days with all 24 minute-40 WVHT values. Compare the maximum at hours 00, 02, 05, 09, 13 and 23 with the hourly maximum. Report hits within 25 cm, misses and complete days at each station. Keep the hours fixed.",
-  "if_yes": "If all three hit at least 90% on complete days, test whether the omitted dates have systematically different observed conditions.",
-  "if_no": "If any station falls short, report the shortfall and check whether the misses cluster in a small number of months. Do not refit the hours.",
-  "stop": "One year and these three stations only. Mark any station without complete days unevaluable. Separate a lack of usable data from a failed target."
+  "title": "What do Monterey’s incomplete days tell us about missed peaks?",
+  "test": "Check the 238 incomplete days at NDBC 46042 in 2022. Keep the same six UTC hours and 25 cm tolerance. When all six are present, an observed higher value elsewhere can prove a miss. Report which dates force a verdict, which remain unresolved and bounds for the annual hit rate. Show the assumptions for any bound.",
+  "if_yes": "If partial data force the annual result to one side of 90%, provide the exact count and a reproducible check.",
+  "if_no": "If both outcomes remain possible, identify the missing hours most useful to recover and check whether another authorized archive has them.",
+  "stop": "Use only 2022 at station 46042 for this check. Do not infer unobserved peaks, replace gaps by zero or choose new hours."
 }

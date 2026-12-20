@@ -22,6 +22,56 @@
     },
     "studies": []
   },
+  "bodega-2022": {
+    "challenges": [],
+    "coverage": {
+      "bytes": 30890,
+      "path": "coverage/bodega-2022.json",
+      "sha256": "33370f8992d8b8eb4c8586d3d925ce33b05386335ad0cc234a6b113d2893857c"
+    },
+    "download": {
+      "bytes": 427758,
+      "path": "../../data/bodega-2022.txt.gz",
+      "sha256": "3356423489e96a95d3a10609b47d82844acd9a82119d852508d35763de2e1fca"
+    },
+    "series": {
+      "coverage": {
+        "absent": 2855,
+        "flagged": 0,
+        "missing": 516,
+        "off_grid": 29515,
+        "slots": 8760,
+        "usable": 5389
+      },
+      "definition": {
+        "calibration": "Unknown for this deployment.",
+        "end": "2023-01-01T00:40:00Z",
+        "instrument": "NDBC station 46013",
+        "places": 2,
+        "protocol": "science-engine/series-1",
+        "quantity": "significant-wave-height",
+        "source": "83d0c49a99dc1e99afcc8997b175cc4b6e0d4e584b4d011186f9aa941c7bb66e",
+        "start": "2022-01-01T00:40:00Z",
+        "step_seconds": 3600,
+        "timing": "Hourly analysis grid at minute 40 UTC. Other archive rows excluded.",
+        "uncertainty": "Unknown. Two decimal places describe reporting precision.",
+        "unit": "m"
+      },
+      "samples_sha256": "a6665d6e1059bfc3fd9c5c41063c3fd5c194f3a435ecb4b10353182e48fa75eb"
+    },
+    "source": {
+      "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46013.",
+      "bytes": 427758,
+      "format": "ndbc-stdmet-gzip-v1",
+      "notes": "Original 2022 historical archive for the fixed six-reading test. See audits/wave-peaks. The generic catalog coverage report is for a separate practice selection.",
+      "rights": "Public domain US government observations. Unofficial derived analysis. No endorsement implied.",
+      "sha256": "3356423489e96a95d3a10609b47d82844acd9a82119d852508d35763de2e1fca",
+      "title": "NDBC buoy 46013 \u00b7 2022 standard meteorology",
+      "units": "UTC. Significant wave height (WVHT) in metres. Analysis uses integer centimetres.",
+      "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46013h2022.txt.gz"
+    },
+    "studies": []
+  },
   "bodega-2024": {
     "challenges": [],
     "coverage": {
@@ -103,6 +153,56 @@
     "studies": [
       "wave-clock"
     ]
+  },
+  "canaveral-2022": {
+    "challenges": [],
+    "coverage": {
+      "bytes": 2004,
+      "path": "coverage/canaveral-2022.json",
+      "sha256": "6c3bb3fd44229cd121aa8b15d492ef6b5332b76516c1a3f56211328ff85e25c4"
+    },
+    "download": {
+      "bytes": 705806,
+      "path": "../../data/canaveral-2022.txt.gz",
+      "sha256": "a14da38ee4ca62758e10e468737f020b096ff2709b0187320896b851bc9bfb3a"
+    },
+    "series": {
+      "coverage": {
+        "absent": 3,
+        "flagged": 0,
+        "missing": 110,
+        "off_grid": 43771,
+        "slots": 8760,
+        "usable": 8647
+      },
+      "definition": {
+        "calibration": "Unknown for this deployment.",
+        "end": "2023-01-01T00:40:00Z",
+        "instrument": "NDBC station 41009",
+        "places": 2,
+        "protocol": "science-engine/series-1",
+        "quantity": "significant-wave-height",
+        "source": "69b84fc105782f5f54a66a7c1313c181fcedbb6733df129b72095624c96e6960",
+        "start": "2022-01-01T00:40:00Z",
+        "step_seconds": 3600,
+        "timing": "Hourly analysis grid at minute 40 UTC. Other archive rows excluded.",
+        "uncertainty": "Unknown. Two decimal places describe reporting precision.",
+        "unit": "m"
+      },
+      "samples_sha256": "89ac31ab9463ecb9350976121bcd1811102360a9d8ffbb8b6833e31437bd15cb"
+    },
+    "source": {
+      "attribution": "NOAA National Weather Service, National Data Buoy Center, station 41009.",
+      "bytes": 705806,
+      "format": "ndbc-stdmet-gzip-v1",
+      "notes": "Original 2022 historical archive for the fixed six-reading test. See audits/wave-peaks. The generic catalog coverage report is for a separate practice selection.",
+      "rights": "Public domain US government observations. Unofficial derived analysis. No endorsement implied.",
+      "sha256": "a14da38ee4ca62758e10e468737f020b096ff2709b0187320896b851bc9bfb3a",
+      "title": "NDBC buoy 41009 \u00b7 2022 standard meteorology",
+      "units": "UTC. Significant wave height (WVHT) in metres. Analysis uses integer centimetres.",
+      "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/41009h2022.txt.gz"
+    },
+    "studies": []
   },
   "canaveral-2024": {
     "challenges": [],
@@ -211,6 +311,56 @@
     "work": [
       "wave-2024"
     ]
+  },
+  "monterey-2022": {
+    "challenges": [],
+    "coverage": {
+      "bytes": 7287,
+      "path": "coverage/monterey-2022.json",
+      "sha256": "cd70d1eb0da51442ec0e96ecf6e36103941d1a1ea65f82d22ff96ea2a117a3b3"
+    },
+    "download": {
+      "bytes": 613602,
+      "path": "../../data/monterey-2022.txt.gz",
+      "sha256": "3c23a2d7589c439bfdde380f3ca747225067159ce29c06c7bcb74d18b11cf33c"
+    },
+    "series": {
+      "coverage": {
+        "absent": 3,
+        "flagged": 0,
+        "missing": 428,
+        "off_grid": 43772,
+        "slots": 8760,
+        "usable": 8329
+      },
+      "definition": {
+        "calibration": "Unknown for this deployment.",
+        "end": "2023-01-01T00:40:00Z",
+        "instrument": "NDBC station 46042",
+        "places": 2,
+        "protocol": "science-engine/series-1",
+        "quantity": "significant-wave-height",
+        "source": "4f6d441a27e90a9a5a1c30c38c0f2e604d359cd9725ac95a4b92f3fbbd28332b",
+        "start": "2022-01-01T00:40:00Z",
+        "step_seconds": 3600,
+        "timing": "Hourly analysis grid at minute 40 UTC. Other archive rows excluded.",
+        "uncertainty": "Unknown. Two decimal places describe reporting precision.",
+        "unit": "m"
+      },
+      "samples_sha256": "87be73adc56ddeefec4b56c844af83ad46780e64afcaa6c2081d370e59732136"
+    },
+    "source": {
+      "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46042.",
+      "bytes": 613602,
+      "format": "ndbc-stdmet-gzip-v1",
+      "notes": "Original 2022 historical archive for the fixed six-reading test. See audits/wave-peaks. The generic catalog coverage report is for a separate practice selection.",
+      "rights": "Public domain US government observations. Unofficial derived analysis. No endorsement implied.",
+      "sha256": "3c23a2d7589c439bfdde380f3ca747225067159ce29c06c7bcb74d18b11cf33c",
+      "title": "NDBC buoy 46042 \u00b7 2022 standard meteorology",
+      "units": "UTC. Significant wave height (WVHT) in metres. Analysis uses integer centimetres.",
+      "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2022.txt.gz"
+    },
+    "studies": []
   },
   "monterey-waves": {
     "challenges": [

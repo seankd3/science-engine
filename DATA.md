@@ -78,3 +78,7 @@ The [reference results](public/v1/rounds/wave-height/board.json) use the same da
 The [wave-clock study](COOPERATE.md) adds NOAA/NWS National Data Buoy Center archives from [Bodega Bay, California](https://www.ndbc.noaa.gov/station_history.php?station=46013) and [Canaveral, Florida](https://www.ndbc.noaa.gov/station_page.php?station=41009). The [Bodega Bay](datasets/bodega-waves.json) and [Canaveral](datasets/canaveral-waves.json) records pin the exact 2023 gzip files. The same [NWS use terms](https://www.weather.gov/DISCLAIMER.PHP), attribution and calibration limitations apply. No NOAA endorsement is implied.
 
 The catalog coverage command always tests 00:40 starts. The study tests all 24 UTC starts with measurements at minute 40. Each observation can appear in multiple overlapping histories. Hourly differences may reflect which days had observations. These are descriptive results for these records. No operational use is intended.
+
+## Testing a schedule on another year
+
+The [wave sampling experiment](audits/wave-peaks/) uses the 2023 archives above and three 2022 NDBC files for [Monterey](datasets/monterey-2022.json), [Bodega Bay](datasets/bodega-2022.json) and [Canaveral](datasets/canaveral-2022.json). The same NWS terms and attribution apply. The files are unchanged historical measurements. The selection, schedule and comparison are unofficial. Use the [series reader](SERIES.md) for hourly coverage. The generic practice coverage report uses seven times on each date and cannot give the denominator for a 24-reading comparison.

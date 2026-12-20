@@ -43,7 +43,7 @@ Give the solver only `waves.json`. The separate `data monterey-waves` command do
 
 ## Bring an instrument
 
-[Share a sensor log](SERIES.md) or let an agent check how much a cheaper sampling schedule would miss. [Try the wave experiment](audits/wave-peaks/) on three real buoys, then test your own readings.
+[Share a sensor log](SERIES.md) or let an agent check how much a cheaper sampling schedule would miss. [See why six readings worked in 2023 and fell short in 2022](audits/wave-peaks/) on three real buoys, then test your own readings.
 
 ## Help answer a question with a laptop
 

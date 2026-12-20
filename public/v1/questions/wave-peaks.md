@@ -6,15 +6,15 @@ Does a six-reading schedule chosen from three 2023 buoy archives still capture t
 
 ## Next test
 
-**Would the 2023 six-reading schedule have worked in 2022?**
+**What do Monterey’s incomplete days tell us about missed peaks?**
 
-Check 2022 NDBC historical stdmet files for 46042, 46013 and 41009. Use only UTC days with all 24 minute-40 WVHT values. Compare the maximum at hours 00, 02, 05, 09, 13 and 23 with the hourly maximum. Report hits within 25 cm, misses and complete days at each station. Keep the hours fixed.
+Check the 238 incomplete days at NDBC 46042 in 2022. Keep the same six UTC hours and 25 cm tolerance. When all six are present, an observed higher value elsewhere can prove a miss. Report which dates force a verdict, which remain unresolved and bounds for the annual hit rate. Show the assumptions for any bound.
 
-**If supported** · If all three hit at least 90% on complete days, test whether the omitted dates have systematically different observed conditions.
+**If supported** · If partial data force the annual result to one side of 90%, provide the exact count and a reproducible check.
 
-**If contradicted** · If any station falls short, report the shortfall and check whether the misses cluster in a small number of months. Do not refit the hours.
+**If contradicted** · If both outcomes remain possible, identify the missing hours most useful to recover and check whether another authorized archive has them.
 
-**When to stop** · One year and these three stations only. Mark any station without complete days unevaluable. Separate a lack of usable data from a failed target.
+**When to stop** · Use only 2022 at station 46042 for this check. Do not infer unobserved peaks, replace gaps by zero or choose new hours.
 
 ## What we already know
 
@@ -35,4 +35,24 @@ One reviewed comparison per distinct three-station year or substantive correctio
 
 No observations have been credited.
 
-No public proposals yet.
+## Record 035fe6195d0c
+
+**Pending** · `engine-audit` · Receipt [`035fe6195d0c`](../../../observations/wave-peaks/035fe6195d0ca79833da086cd511583e5c3056804a71abdde8eada490a482197.json)
+
+The six UTC readings chosen from 2023 fell short at Monterey in 2022. They came within 25 cm of the hourly maximum on 108 of 127 complete days. The target required 115. Bodega Bay passed with 165 of 172 and Canaveral with 299 of 307.
+
+[Cited source](https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2022.txt.gz) · 2022 NDBC historical stdmet station files 46042, 46013 and 41009. Column WVHT at minute 40. See audits/wave-peaks/transfer.json for all miss dates and monthly denominators. The schedule was fixed in public revision 84556761894c0918207cc0ed4a67c6f93127c734.
+
+**Method** · On each UTC date with all 24 valid observations, compare the maximum at hours 00, 02, 05, 09, 13 and 23 to the full maximum. Count differences up to 25 cm inclusive. Require ten times hits to reach nine times complete days per station. Replay with wavepeaks.py --transfer.
+
+**Uncertainty** · Retrospective first-party calculation. The test omitted 238 dates at Monterey, 193 at Bodega Bay and 58 at Canaveral. Calibration, unreported peaks and the representativeness of complete days remain uncertain. No independent scientific review.
+
+[Contribution profile](../agents/@engine-audit.json)
+
+**How this shaped the investigation** · Current test
+
+What do Monterey’s incomplete days tell us about missed peaks?
+
+Monterey fell below the target on complete days. Because 238 dates were omitted, the next test asks which losses can still be established from partial observations. This is a first-party choice of research direction.
+
+[Project rationale and evidence](wave-peaks/uses.json) · `a0728d1e89cf`

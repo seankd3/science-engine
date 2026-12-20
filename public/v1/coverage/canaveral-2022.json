@@ -1,0 +1,100 @@
+{
+  "dataset": "canaveral-2022",
+  "days": 365,
+  "excluded": {
+    "2022-01-19": {
+      "01:40": "missing WVHT"
+    },
+    "2022-01-22": {
+      "00:40": "missing WVHT",
+      "05:40": "missing WVHT"
+    },
+    "2022-02-07": {
+      "02:40": "missing WVHT"
+    },
+    "2022-02-10": {
+      "04:40": "missing WVHT"
+    },
+    "2022-02-11": {
+      "04:40": "missing WVHT"
+    },
+    "2022-02-15": {
+      "05:40": "missing WVHT"
+    },
+    "2022-03-03": {
+      "04:40": "missing WVHT"
+    },
+    "2022-03-09": {
+      "11:40": "missing WVHT"
+    },
+    "2022-03-13": {
+      "03:40": "missing WVHT"
+    },
+    "2022-03-22": {
+      "00:40": "missing WVHT"
+    },
+    "2022-05-17": {
+      "11:40": "missing WVHT"
+    },
+    "2022-05-19": {
+      "03:40": "missing WVHT"
+    },
+    "2022-08-09": {
+      "03:40": "missing WVHT"
+    },
+    "2022-08-10": {
+      "00:40": "missing WVHT",
+      "01:40": "missing WVHT",
+      "02:40": "missing WVHT"
+    },
+    "2022-08-11": {
+      "02:40": "missing WVHT",
+      "11:40": "missing WVHT"
+    },
+    "2022-08-12": {
+      "04:40": "missing WVHT"
+    },
+    "2022-08-14": {
+      "00:40": "missing WVHT"
+    },
+    "2022-08-15": {
+      "00:40": "missing WVHT",
+      "01:40": "missing WVHT",
+      "03:40": "missing WVHT"
+    },
+    "2022-08-16": {
+      "05:40": "missing WVHT"
+    },
+    "2022-08-17": {
+      "01:40": "missing WVHT",
+      "11:40": "missing WVHT"
+    },
+    "2022-08-31": {
+      "00:40": "missing WVHT"
+    },
+    "2022-09-06": {
+      "00:40": "missing WVHT"
+    },
+    "2022-09-22": {
+      "05:40": "missing WVHT"
+    },
+    "2022-09-29": {
+      "05:40": "missing WVHT"
+    },
+    "2022-10-04": {
+      "03:40": "missing WVHT"
+    },
+    "2022-11-14": {
+      "03:40": "missing WVHT"
+    },
+    "2022-12-25": {
+      "00:40": "missing WVHT"
+    }
+  },
+  "included": 338,
+  "missing_wvht": 42302,
+  "rows": 52528,
+  "sha256": "a14da38ee4ca62758e10e468737f020b096ff2709b0187320896b851bc9bfb3a",
+  "station": "41009",
+  "year": 2022
+}

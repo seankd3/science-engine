@@ -1,8 +1,8 @@
 # How many readings preserve the daily peak?
 
-**Six readings were enough in these three 2023 archives. Five were insufficient.** This is the smallest common fixed schedule we found by testing every combination of hours from four through six. The target was to come within 25 cm of the largest hourly **significant wave height** on at least 90% of complete days at **each** station.
+**Six readings met the target in 2023. The same schedule fell short at Monterey in 2022.** We tested every choice of four, five and six UTC hours in the 2023 archives, then applied the first qualifying schedule unchanged to 2022. The target was to come within 25 cm of the largest hourly **significant wave height** on at least 90% of complete days at **each** station.
 
-[Check the next year](../../public/v1/questions/wave-peaks.md) · [Analysis plan](plan.json) · [Exact counts](result.json) · [Bring your own sensor](../../SERIES.md)
+[Investigate the incomplete days](../../public/v1/questions/wave-peaks.md) · [Analysis plan](plan.json) · [Exact counts](result.json) · [Bring your own sensor](../../SERIES.md)
 
 ## What the measurements mean
 
@@ -36,15 +36,32 @@ The first qualifying six in lexicographic order are **00:40, 02:40, 05:40, 09:40
 
 Before evaluating 2022 we selected the same stations, same six times and same criterion. Use the [historical files](https://www.ndbc.noaa.gov/historical_data.shtml) for 46042, 46013 and 41009. Keep 25 cm inclusive. Compare ten times the number of hits with nine times the number of complete days without rounding. Report every station. With no complete days the station is unevaluable. Do not adjust the schedule after seeing the results. This is a retrospective test on public records, with no claim of a blind or prospective evaluation.
 
-## Reproduce 2023
+## What happened in 2022
+
+We [published the schedule and comparison rule](https://github.com/seankd3/science-engine/blob/84556761894c0918207cc0ed4a67c6f93127c734/public/v1/questions/wave-peaks.md) before downloading the three 2022 files for this test. We checked file availability beforehand. The fixed schedule **fell short** under the stated rule.
+
+| Station and source | Hits / complete days | Within 25 cm | Days excluded | Largest shortfall on a complete day |
+|---|---:|---:|---:|---:|
+| [Monterey 46042](../../datasets/monterey-2022.json) | 108 / 127 | 85.04% | 238 | 76 cm |
+| [Bodega Bay 46013](../../datasets/bodega-2022.json) | 165 / 172 | 95.93% | 193 | 65 cm |
+| [Canaveral 41009](../../datasets/canaveral-2022.json) | 299 / 307 | 97.39% | 58 | 128 cm |
+
+Monterey needed 115 hits. Its 19 misses occurred in ten months. January and December together contained seven misses in 24 complete days. The other months accounted for twelve in 103. These are exploratory counts with uneven coverage. They cannot establish a seasonal effect. Pooling stations would hide the shortfall at Monterey.
+
+At Monterey, 8,329 of 8,760 hourly slots were usable, yet only 127 days had all 24 readings. At Bodega Bay, January, February, March and December had no complete day. This analysis cannot tell us how the schedule performed on the omitted days. The [new question](../../public/v1/questions/wave-peaks.md) asks how much we can still infer from incomplete dates without filling gaps. The schedule remains fixed.
+
+[Station summaries, monthly denominators and dates of every miss](transfer.json) · [2022 archive fingerprints](../../public_datasets.json) · [Replay the calculation](../../wavepeaks.py)
+
+## Reproduce both years
 
 Run these commands in a trusted checkout using standard Python 3.10 or later. They work offline.
 
 ```sh
 python3 -ESB series.py read bodega-waves --mirror . --peaks 24 6 --tolerance-ticks 25
 python3 -ESB wavepeaks.py
+python3 -ESB wavepeaks.py --transfer
 ```
 
-The first replays one station. The [second](../../wavepeaks.py) checks the recorded series, recomputes the schedules and fails if the [saved output](result.json) differs. The [tests](../../test_series.py) use a separate table reader and decimal arithmetic to check the dates and the evenly spaced results.
+The first replays one station. The [second](../../wavepeaks.py) checks the recorded series, recomputes the schedules and fails if the [saved output](result.json) differs. The third checks the baseline fingerprint and applies the six hours unchanged to 2022. The [tests](../../test_series.py) use a separate table reader and decimal arithmetic to check the dates and the evenly spaced results.
 
 Credit NOAA/NWS National Data Buoy Center. See the [source terms, coverage and calibration limits](../../DATA.md#multi-station-comparison). This unofficial analysis has no NOAA endorsement. It concerns historical sampling only. No equipment was controlled.
