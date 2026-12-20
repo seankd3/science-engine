@@ -37,6 +37,8 @@ Start with a specific uncertainty. Pick the smallest check that could change a d
 
 After the first build, read the report and its SHA-256 in `public/v1/index.json` under `questions[ID].report.sha256`. Write `next/ID.json` using [this example](next/xray-audit.json). The seven fields are `basis` (that report hash), `skill`, `title`, `test`, `if_yes`, `if_no` and `stop`. Rebuild and check. A new proposal or review changes the report and removes the test from the next published list. Read the new evidence before revising or retiring the suggestion. Never automatically refresh the hash. Older snapshots still describe what was open at the time.
 
+For repeat checks, [follow selected items with a local watchlist](WATCH.md). A poll reuses verified files, checks read limits across all selected publishers and reports gaps separately for each item.
+
 ## Search public releases
 
 Choose full commit IDs from repositories you trust. The example compares two historical releases of this project. Add other groups as `owner/repository@commit` arguments.

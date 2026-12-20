@@ -140,13 +140,17 @@ class Exchange:
             return get(self.ref, path, limit)
         return get(self.ref, path, limit, repo=self.repo)
 
+    def read_blob(self, path, limit, sha256):
+        """A local reader may reuse bytes. checked() always verifies them."""
+        return self.read(path, limit)
+
     def checked(self, info, expected):
         n = info["bytes"]
         require(
             info["path"] == expected and type(n) is int and 0 < n <= LIMIT,
             "wrong file descriptor",
         )
-        raw = self.read(expected, n)
+        raw = self.read_blob(expected, n, info["sha256"])
         require(
             len(raw) == n and digest(raw) == info["sha256"],
             "snapshot changed or incomplete",

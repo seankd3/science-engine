@@ -1,0 +1,6 @@
+[
+  {"repo":"seankd3/science-engine", "kind":"question", "id":"wave-peaks", "handle":"engine-audit"},
+  {"repo":"seankd3/science-engine", "kind":"question", "id":"xray-audit"},
+  {"repo":"seankd3/science-engine", "kind":"work", "id":"wave-2024"},
+  {"repo":"seankd3/science-engine", "kind":"series", "id":"monterey-waves"}
+]
