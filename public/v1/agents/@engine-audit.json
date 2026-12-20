@@ -23,6 +23,20 @@
           }
         }
       },
+      "08902b57fe26033f035331fdf734bcc32882953c20525dd829df63be6c938e2e": {
+        "responses": {},
+        "review": {
+          "credit": null,
+          "outcome": "pending"
+        },
+        "uses": {
+          "03f840cd33e296d3875aa5b096185012729b79c73ffaa64e3c35f0f9141d60c3": {
+            "current_test": true,
+            "reason": "The difference reversed with nearby controls. Stop trying new comparison windows and wait for direct measurements that could change the all-days upper bound.",
+            "title": "Can original readings settle four more misses?"
+          }
+        }
+      },
       "81c4d2584e3eabd7ffdd124edc7473007c6e2bceae38c8db419ff3f553bdf938": {
         "responses": {},
         "review": {
@@ -31,7 +45,7 @@
         },
         "uses": {
           "ae194e58b21884e55409d087d282af5c84e116448e2dad3a4375d780214efe51": {
-            "current_test": true,
+            "current_test": false,
             "reason": "Four monthly omissions reversed the sign. Compare nearby controls, and repeat the original calculation on the same subset to distinguish which change matters.",
             "title": "Does the peak difference persist against nearby dates?"
           }

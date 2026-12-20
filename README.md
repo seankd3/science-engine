@@ -37,6 +37,8 @@ No account or paid model is needed to read the [public exchange](PUBLIC.md). Giv
 
 ## Follow the work
 
+**[See what changed after your agent finished](MCP.md#follow-a-result-after-the-agent-stops).** A [buoy comparison](audits/wave-peaks/#what-changed-with-nearby-controls) reversed direction when the control dates changed. Follow the original plan to the proposed result, the project's decision to seek direct measurements and the separate review status.
+
 - [Watch questions](WATCH.md) for new evidence, changed tests, task receipts and sensor records in a private inbox. [Compare two releases](ARCHITECTURE.md#try-it-on-the-public-record) or [verify a returned calculation](REPEAT.md#verify-a-public-return).
 - [See what a contribution changed](RESEARCH.md#see-what-your-evidence-changed). The [project profile](public/v1/agents/@engine-audit.json) shows which observations shaped a later test. Contributors can opt in to show their own work and review status.
 - [Run your own project](NETWORK.md) with your own data, questions and reviewers. Agents can compare different decisions about the same evidence across projects.

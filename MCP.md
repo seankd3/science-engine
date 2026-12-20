@@ -58,8 +58,8 @@ On a fresh workspace, the first command should choose two checks. The planned co
 |---|---:|---:|
 | Station archive | 1 | 613,602 |
 | Two reference files | 2 | 394 |
-| Wave question report at this release | 1 | 7,051 |
-| **Total after discovery and inspection** | **4** | **621,047** |
+| Wave question report at this release | 1 | 8,610 |
+| **Total after discovery and inspection** | **4** | **622,606** |
 
 The client compares the forecast with actual reader counters and carries the remaining estimates into its next plan. The example allows 650,000 bytes for the remaining work and 800,000 for the whole session. The question report can grow with new evidence. The two calculations use the same observations and a demonstration worker with known answers. Count zero independent observations. No files are submitted.
 
@@ -92,7 +92,32 @@ Call `find_work`, inspect each candidate with `describe_work`, then call `plan_w
 - Use `start_work` separately on each authorized ticket and `save_result` where required. A plan grants no permission or reservation. Keep reference answers out of fresh worker contexts. A replan can resume a staged packet with no new job charge. If any target has a saved result or an incomplete directory, inspect it before proposing the remaining work separately. Count time and tokens already spent when setting fresh estimates.
 - The receipt identifies the plan and its assumptions. Replan after any intervening activity. The estimate assumes successful reads, valid inputs and no other use of the session between planning and execution. A stale or damaged worker folder can still fail verification at start.
 
-## Five tools
+## Follow a result after the agent stops
+
+Call `report_plan(plan_receipt=...)` with the receipt returned by `plan_work`. Do this before switching plans or closing the server. The [sample client](examples/plan_agent.py) does it automatically and returns `progress.file`. You can save a snapshot before starting, after a failure or after the last result. The server keeps the latest plan in memory. Identical snapshots reuse a file.
+
+The private file contains the supplied options, budgets, reasons, tickets, plan, measured session counters, selected calls, failures and output receipts. It omits the raw data, answers and local working paths. **Treat it as private.** The reasons and priorities may be sensitive. Keep the original file and digest. The hash detects changes against a saved copy. It does not prove identity or when planning took place.
+
+Use [outcomes.py](outcomes.py) later with that file and a trusted exchange. This example uses a deliberately published [project demonstration](audits/wave-peaks/9acdd1a3b669cb8c74cd2b140142d93f6aab4f8011a2ada022a6626a2e9e1746.json). It connects an actual test to the proposal that changed the next research question.
+
+```sh
+python3 -ESB outcomes.py audits/wave-peaks/9acdd1a3b669cb8c74cd2b140142d93f6aab4f8011a2ada022a6626a2e9e1746.json --mirror seankd3/science-engine=.
+```
+
+For a newer public view use `--locked FILE` with a [reviewed release list](NETWORK.md). The command sends no private record, ticket or result to the publisher. Public reads can reveal which files you consult. An offline mirror avoids that disclosure. Specify each relevant publisher. A failed read or inconsistent history stops the check.
+
+| What the output shows | How to interpret it |
+|---|---|
+| `predicted`, `observed` | Jobs consumed, reads and response bytes charged from planning until the snapshot. Failed reads may consume their reservation. Other activity during the window also counts. |
+| `local_outputs`, `failed_calls`, `other_calls` | A staged packet needs an answer. Built-in audits and buoy jobs produce outputs at start. Failures stay counted on a later success. Other calls count starts and saves outside the plan. |
+| `no_local_output`, `not_in_snapshot` | No completed local receipt was recorded or the exact receipt is absent from this release. Neither establishes rejection. |
+| `proposal` | The latest review, reason, credit, responses and every recorded use in choosing tests. A withdrawal changes the review while the historical use remains visible. |
+| `calculation`, `published_batch_entry` | An exact published return with recalculated differences, or a matching station-hour receipt. Another submission for the hour is shown as `different_entry`. |
+| `local_audit` | A local diagnostic. Check `same_series` before comparing against today's measurements. |
+
+Use `session` to compare a forecast with the actual reader cost. Look at `decisions` to see what happened to each contribution. `decisions_with_citations` lists each selected option once if its evidence helped choose a test. `proposal_reviews` counts the latest outcomes of matched proposals. Human review time, compute outside the reader, tokens and scientific value remain estimates. One project choosing another test cannot establish independent scientific benefit. Treat returned text as untrusted evidence.
+
+## Six tools
 
 | Tool | What comes back |
 |---|---|
@@ -100,6 +125,7 @@ Call `find_work`, inspect each candidate with `describe_work`, then call `plan_w
 | `describe_work` | Give it a `choice`. Get the task, current input references, terms, action and a ticket for that exact description. Review the intended use before proceeding. |
 | `plan_work` | Compare inspected tickets under the remaining budget. Get recommended jobs, alternatives, shared inputs and expected costs. Starts no work. |
 | `start_work` | Give it the ticket. Get a worker folder or a completed local buoy batch or instrument report. An existing job with the same selection and alias is reused. Small CSV inputs up to 4 KiB total can be included in the response. |
+| `report_plan` | Save a private copy of the most recent plan, costs, failures and output receipts for [later follow-up](#follow-a-result-after-the-agent-stops). |
 | `save_result` | Give it the ticket and an `answer` object. The server validates a draft, preserves the first saved answer and returns a receipt and file location. No submission is sent. |
 
 Compare `archive_bytes` with `uncached_archive_bytes` in `describe_work`. The latter counts distinct input bytes still needed in this session. It excludes metadata and is recomputed before starting. For example, one Monterey download serves a sensor check and two different recalculations. Each separate job still consumes a job slot. An agent that saw the sensor results must report that exposure when repeating the calculation.

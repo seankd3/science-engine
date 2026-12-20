@@ -8,6 +8,7 @@ import allocate
 import catalog
 import gaps
 import network
+import outcomes
 import repeat
 import research
 import returns
@@ -18,19 +19,19 @@ from roundcheck import MAX_ANSWER, MAX_PACKET, encode, fields, read, receipt, te
 from verify import load, require, sha
 
 
-def save(path, value):
+def save(path, value, limit=MAX_ANSWER):
     """Publish complete bytes once even when two local agents race."""
     import os
 
     raw = encode(value)
-    require(len(raw) <= MAX_ANSWER, "record too large")
+    require(len(raw) <= limit, "record too large")
     with tempfile.NamedTemporaryFile(dir=path.parent) as staged:
         staged.write(raw)
         staged.flush()
         try:
             os.link(staged.name, path)
         except FileExistsError:
-            require(read(path, MAX_ANSWER) == raw, "a different return already exists")
+            require(read(path, limit) == raw, "a different return already exists")
 
 
 class Desk:
@@ -51,6 +52,7 @@ class Desk:
         self.unavailable = []
         self.sources = sources
         self.loaded = False
+        self.attempt = None
 
     def discover(self):
         if self.loaded:
@@ -315,19 +317,43 @@ class Desk:
             for task in row["targets"]:
                 for digest in inputs[task["ticket"]]:
                     shared.setdefault(digest, []).append(task["ticket"])
+        priorities = dict(budget=budget, skills=skills, options=options)
         body = dict(
             protocol="science-engine/session-plan-1",
-            priorities=receipt(dict(budget=budget, skills=skills, options=options)),
+            priorities=receipt(priorities),
             limits=limits,
             shared_inputs={k: v for k, v in shared.items() if len(v) > 1},
             **result,
         )
-        return dict(
+        forecast = dict(
             plan=body,
             receipt=receipt(body),
             **self.status(),
             scope="Forecast only. Check each ticket and terms before starting. Shared data may share errors. Keep fresh workers isolated from prior results.",
         )
+
+        if (
+            self.attempt is None
+            or self.attempt.forecast["receipt"] != forecast["receipt"]
+        ):
+            self.attempt = outcomes.Attempt(forecast, priorities)
+        return forecast
+
+    def report(self, plan_receipt):
+        require(
+            self.attempt is not None
+            and self.attempt.forecast["receipt"] == plan_receipt,
+            "report the latest plan before replanning",
+        )
+        data = self.attempt.snapshot(self.status())
+        summary = outcomes.check(data)
+        folder = self.folder / "outcomes"
+        folder.mkdir(mode=0o700, exist_ok=True)
+        require(not folder.is_symlink(), "unsafe outcomes folder")
+        key = receipt(data)
+        file = folder / (key + ".json")
+        save(file, data, MAX_PACKET)
+        return dict(file=str(file), receipt=key, plan_receipt=plan_receipt, **summary)
 
     def stage(self, api, kind, pin, item, size, folder):
         name = item["id"]
@@ -365,6 +391,11 @@ class Desk:
         save(folder / "ready.json", origin)
 
     def start(self, ticket):
+        if self.attempt is not None:
+            return self.attempt.record(ticket, self._start)
+        return self._start(ticket)
+
+    def _start(self, ticket):
         api, kind, pin, item, size = self.selected(ticket)
         folder = self.folder / item["job"]
         state = self.state(item["job"])
@@ -480,6 +511,11 @@ class Desk:
         return record, inline
 
     def finish(self, ticket, answer):
+        if self.attempt is not None:
+            return self.attempt.record(ticket, self._finish, answer)
+        return self._finish(ticket, answer)
+
+    def _finish(self, ticket, answer):
         api, kind, pin, item, size = self.selected(ticket)
         require(
             kind not in ("work", "series"), "this task already produces a checked file"

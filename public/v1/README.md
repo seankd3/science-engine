@@ -27,9 +27,9 @@ Find one independently recorded ship position or dated navigational entry for th
 
 For EX2306 on 2023-08-24 use the ROVHD low-resolution clip labeled 21&#58;04&#58;59 UTC. Include all eight ROVHD JPG labels from 21&#58;04&#58;59 inclusive to 21&#58;09&#58;59 exclusive. Lock predictions using only pixels, then compare to filename seconds relative to 21&#58;04&#58;59. Can at least seven match within two seconds? Provide all errors and the 56 wrong-label comparisons. See audits/kodiak/README.md for packet, costs and scoring.
 
-**[Does the peak difference persist against nearby dates?](questions/wave-peaks.md)**
+**[Can original readings settle four more misses?](questions/wave-peaks.md)**
 
-For the same 133 Monterey 2022 dates with exactly one missing minute-40 WVHT reading, take the nearest complete UTC date before and after, both within seven calendar days in 2022. Hide the same hour on both. Subtract their mean maximum from the observed peak. Is the equally weighted mean over matched dates negative? Report eligible and excluded counts, control reuse and the original same-month comparison on exactly the matched subset.
+If a new archive is available, check the 98 unresolved one-gap dates in audits/wave-peaks/bounds.json against original 2022 WVHT observations at station 46042, UTC minute 40. Can at least four distinct dates be proved misses for the six-hour selection? Report the source, quality flags, exact timestamps, units, and counts searched, usable, conflicting and decisive. Compare each valid reading with its inclusive hit threshold.
 
 **[Could the XMM slew separate the proposed source from its neighbors?](questions/xray-audit.md)**
 

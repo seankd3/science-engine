@@ -77,6 +77,8 @@ This is the boundary between the project and the general planner. A domain exper
 
 ## How this could improve over time
 
+The [session record](../MCP.md#follow-a-result-after-the-agent-stops) now follows the original forecast through measured reader costs, exact public receipts, withdrawals and documented uses. The [Monterey example](../audits/wave-peaks/#what-changed-with-nearby-controls) shows a first-party change of direction with review still pending at publication. Keep these records separate from independently evaluated outcomes.
+
 The learning target is a useful decision upheld at follow-up. A click, a badge, a strong anomaly and an agent's self-reported certainty are weak proxies. The proposed scheduler should record the eligible alternatives, selection reason, forecasts, resource ceilings, policy revision and eventual outcomes before it can learn from them.
 
 | Pilot | Comparison | Evidence that would change our choice |

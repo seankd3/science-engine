@@ -119,6 +119,7 @@ async def run(args):
                 measures=result["comparison"]["measures"],
                 differences=result["comparison"]["differences"],
             )
+        report = await call("report_plan", plan_receipt=forecast["receipt"])
         # Keep the promised review/compute allowance for the work we just chose.
         # The server independently tracks its response bytes, reads and job slots.
         request["budget"] = {k: plan["remaining"][k] for k in request["budget"]}
@@ -132,9 +133,12 @@ async def run(args):
             reads=plan["planned"]["reads"],
             bytes=plan["planned"]["response_bytes"],
         )
-        if actual != predicted:
+        if actual != predicted or report["observed"] != dict(
+            jobs=actual["jobs"], reads=actual["reads"], response_bytes=actual["bytes"]
+        ):
             raise ValueError(f"usage differed from plan {actual} vs {predicted}")
         return dict(
+            progress=report,
             plan_receipt=forecast["receipt"],
             selected=list(plan["selected"]),
             skipped=plan["skipped"],

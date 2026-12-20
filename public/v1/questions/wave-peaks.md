@@ -6,15 +6,15 @@ Does a six-reading schedule chosen from three 2023 buoy archives still capture t
 
 ## Next test
 
-**Does the peak difference persist against nearby dates?**
+**Can original readings settle four more misses?**
 
-For the same 133 Monterey 2022 dates with exactly one missing minute-40 WVHT reading, take the nearest complete UTC date before and after, both within seven calendar days in 2022. Hide the same hour on both. Subtract their mean maximum from the observed peak. Is the equally weighted mean over matched dates negative? Report eligible and excluded counts, control reuse and the original same-month comparison on exactly the matched subset.
+If a new archive is available, check the 98 unresolved one-gap dates in audits/wave-peaks/bounds.json against original 2022 WVHT observations at station 46042, UTC minute 40. Can at least four distinct dates be proved misses for the six-hour selection? Report the source, quality flags, exact timestamps, units, and counts searched, usable, conflicting and decisive. Compare each valid reading with its inclusive hit threshold.
 
-**If supported** · Report both differences and whether their signs agree on that subset. Check how much the result depends on repeated use of individual controls.
+**If supported** · Replay the updated upper bound. Four new definite misses would lower it from 332 to at most 328 of 365 dates, below the required 329.
 
-**If contradicted** · Separate changes from restricting the dates and from replacing the monthly controls. Report ties or no eligible dates explicitly.
+**If contradicted** · Report the remaining bounds and gaps. An unavailable archive or an incomplete search leaves this question open.
 
-**When to stop** · Fix the seven-day window and require both sides. Allow month boundaries but no other station or year. No imputation, changes to the schedule or causal interpretation.
+**When to stop** · Wait for a source beyond the checked NDBC text and NetCDF copies. No proxies, imputation or changes to the six selected times. Withhold conflicting readings. Stop at four verified misses or after checking the available targets.
 
 ## What we already know
 
@@ -65,6 +65,28 @@ The 127 complete dates supply the control observations for this comparison. Matc
 
 [Project rationale and evidence](wave-peaks/uses.json) · `2b5872705d1c`
 
+## Record 08902b57fe26
+
+**Pending** · `engine-audit` · Receipt [`08902b57fe26`](../../../observations/wave-peaks/08902b57fe26033f035331fdf734bcc32882953c20525dd829df63be6c938e2e.json)
+
+The negative difference did not persist. Of 133 one-gap Monterey dates in 2022, 114 had complete dates on both sides within seven days. The mean observed peak difference was &#43;0.41 cm against those neighbors and -4.27 cm against monthly controls on the same 114 dates. The full monthly comparison was -1.51 cm.
+
+[Cited source](https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2022.txt.gz) · Station 46042, 2022 UTC WVHT at minute 40. See audits/wave-peaks/nearby.json and the test in next/wave-peaks.json at b57c7f97c7bd992cd71d57e685259c804f42bfc6.
+
+**Method** · Mask the same missing hour on the nearest complete day before and after, both within seven days in 2022. Subtract their mean peak from each observed peak. Repeat with the complete dates in the same calendar month. Give each eligible date equal weight in both comparisons.
+
+**Uncertainty** · First-party sensitivity check using the same archive. Eight dates lacked an earlier control and eleven lacked a later control. The 228 control slots used 97 dates, one ten times. This does not establish random loss or recover the missing readings. The all-days schedule result remains unresolved.
+
+[Contribution profile](../agents/@engine-audit.json)
+
+**How this shaped the investigation** · Current test
+
+Can original readings settle four more misses?
+
+The difference reversed with nearby controls. Stop trying new comparison windows and wait for direct measurements that could change the all-days upper bound.
+
+[Project rationale and evidence](wave-peaks/uses.json) · `03f840cd33e2`
+
 ## Record 5abee4ca6fad
 
 **Pending** · `engine-audit` · Receipt [`5abee4ca6fad`](../../../observations/wave-peaks/5abee4ca6fadb8cda6039e557f2ddfe4ef83240ab211f77c8b1497e39c9003bb.json)
@@ -99,7 +121,7 @@ At Monterey in 2022 all 133 dates missing one hourly observation had same-month 
 
 [Contribution profile](../agents/@engine-audit.json)
 
-**How this shaped the investigation** · Current test
+**How this shaped the investigation** · Earlier test
 
 Does the peak difference persist against nearby dates?
 

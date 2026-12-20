@@ -61,6 +61,11 @@ def server(workspace):
         """Save one private draft. For repeat give method, exposure (seen/unseen/unknown), results (exact integers keyed by measure), limitations. For next give claim, method, source (permanent HTTPS), locator, uncertainty and relation (null or an object with kind supports/challenges/corrects and full receipt). Work and series already produce files. No upload."""
         return run(workspace.finish, ticket, answer)
 
+    @mcp.tool(annotations=local_write)
+    def report_plan(plan_receipt: str) -> dict[str, Any]:
+        """Save a private progress record for the latest plan before replanning. Includes options, forecast, failures, output receipts and session counters. No uploads or public review."""
+        return run(workspace.report, plan_receipt)
+
     return mcp
 
 

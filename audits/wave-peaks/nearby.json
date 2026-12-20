@@ -1,0 +1,1599 @@
+{
+  "dates": {
+    "2022-01-02": {
+      "after": "2022-01-04",
+      "before": null,
+      "hour": 3,
+      "observed": 189
+    },
+    "2022-01-06": {
+      "after": "2022-01-10",
+      "before": "2022-01-05",
+      "control_peaks": [
+        434,
+        123
+      ],
+      "hour": 13,
+      "monthly_cm": "-151/7",
+      "nearby_cm": "-49/2",
+      "observed": 254
+    },
+    "2022-01-07": {
+      "after": "2022-01-10",
+      "before": "2022-01-05",
+      "control_peaks": [
+        434,
+        123
+      ],
+      "hour": 20,
+      "monthly_cm": "-711/7",
+      "nearby_cm": "-209/2",
+      "observed": 174
+    },
+    "2022-01-08": {
+      "after": "2022-01-10",
+      "before": "2022-01-05",
+      "control_peaks": [
+        434,
+        123
+      ],
+      "hour": 19,
+      "monthly_cm": "-158/7",
+      "nearby_cm": "-51/2",
+      "observed": 253
+    },
+    "2022-01-09": {
+      "after": "2022-01-10",
+      "before": "2022-01-05",
+      "control_peaks": [
+        434,
+        123
+      ],
+      "hour": 8,
+      "monthly_cm": "-284/7",
+      "nearby_cm": "-87/2",
+      "observed": 235
+    },
+    "2022-01-14": {
+      "after": "2022-01-18",
+      "before": "2022-01-13",
+      "control_peaks": [
+        335,
+        226
+      ],
+      "hour": 1,
+      "monthly_cm": "104",
+      "nearby_cm": "193/2",
+      "observed": 377
+    },
+    "2022-01-15": {
+      "after": "2022-01-18",
+      "before": "2022-01-13",
+      "control_peaks": [
+        335,
+        226
+      ],
+      "hour": 23,
+      "monthly_cm": "346/7",
+      "nearby_cm": "89/2",
+      "observed": 325
+    },
+    "2022-01-16": {
+      "after": "2022-01-18",
+      "before": "2022-01-13",
+      "control_peaks": [
+        335,
+        226
+      ],
+      "hour": 20,
+      "monthly_cm": "360/7",
+      "nearby_cm": "93/2",
+      "observed": 327
+    },
+    "2022-01-17": {
+      "after": "2022-01-18",
+      "before": "2022-01-13",
+      "control_peaks": [
+        335,
+        226
+      ],
+      "hour": 17,
+      "monthly_cm": "324/7",
+      "nearby_cm": "81/2",
+      "observed": 321
+    },
+    "2022-01-20": {
+      "after": "2022-01-21",
+      "before": "2022-01-19",
+      "control_peaks": [
+        216,
+        244
+      ],
+      "hour": 7,
+      "monthly_cm": "-995/14",
+      "nearby_cm": "-26",
+      "observed": 204
+    },
+    "2022-01-25": {
+      "after": "2022-01-26",
+      "before": "2022-01-24",
+      "control_peaks": [
+        272,
+        270
+      ],
+      "hour": 15,
+      "monthly_cm": "-18/7",
+      "nearby_cm": "2",
+      "observed": 273
+    },
+    "2022-01-29": {
+      "after": "2022-02-02",
+      "before": "2022-01-28",
+      "control_peaks": [
+        170,
+        416
+      ],
+      "hour": 19,
+      "monthly_cm": "-816/7",
+      "nearby_cm": "-134",
+      "observed": 159
+    },
+    "2022-01-30": {
+      "after": "2022-02-02",
+      "before": "2022-01-28",
+      "control_peaks": [
+        170,
+        416
+      ],
+      "hour": 22,
+      "monthly_cm": "-467/7",
+      "nearby_cm": "-86",
+      "observed": 207
+    },
+    "2022-02-01": {
+      "after": "2022-02-02",
+      "before": "2022-01-28",
+      "control_peaks": [
+        170,
+        412
+      ],
+      "hour": 8,
+      "monthly_cm": "1167/10",
+      "nearby_cm": "119",
+      "observed": 410
+    },
+    "2022-02-03": {
+      "after": "2022-02-04",
+      "before": "2022-02-02",
+      "control_peaks": [
+        416,
+        252
+      ],
+      "hour": 13,
+      "monthly_cm": "63/5",
+      "nearby_cm": "-29",
+      "observed": 305
+    },
+    "2022-02-10": {
+      "after": "2022-02-13",
+      "before": "2022-02-09",
+      "control_peaks": [
+        237,
+        140
+      ],
+      "hour": 5,
+      "monthly_cm": "-247/10",
+      "nearby_cm": "161/2",
+      "observed": 269
+    },
+    "2022-02-11": {
+      "after": "2022-02-13",
+      "before": "2022-02-09",
+      "control_peaks": [
+        237,
+        140
+      ],
+      "hour": 2,
+      "monthly_cm": "-487/10",
+      "nearby_cm": "113/2",
+      "observed": 245
+    },
+    "2022-02-16": {
+      "after": "2022-02-17",
+      "before": "2022-02-15",
+      "control_peaks": [
+        372,
+        402
+      ],
+      "hour": 0,
+      "monthly_cm": "199/2",
+      "nearby_cm": "5",
+      "observed": 392
+    },
+    "2022-02-18": {
+      "after": "2022-02-22",
+      "before": "2022-02-17",
+      "control_peaks": [
+        402,
+        323
+      ],
+      "hour": 15,
+      "monthly_cm": "-397/10",
+      "nearby_cm": "-217/2",
+      "observed": 254
+    },
+    "2022-02-19": {
+      "after": "2022-02-22",
+      "before": "2022-02-17",
+      "control_peaks": [
+        402,
+        323
+      ],
+      "hour": 3,
+      "monthly_cm": "-751/10",
+      "nearby_cm": "-291/2",
+      "observed": 217
+    },
+    "2022-02-24": {
+      "after": "2022-02-27",
+      "before": "2022-02-23",
+      "control_peaks": [
+        286,
+        350
+      ],
+      "hour": 3,
+      "monthly_cm": "-311/10",
+      "nearby_cm": "-57",
+      "observed": 261
+    },
+    "2022-02-25": {
+      "after": "2022-02-27",
+      "before": "2022-02-23",
+      "control_peaks": [
+        286,
+        350
+      ],
+      "hour": 11,
+      "monthly_cm": "-1587/10",
+      "nearby_cm": "-183",
+      "observed": 135
+    },
+    "2022-02-26": {
+      "after": "2022-02-27",
+      "before": "2022-02-23",
+      "control_peaks": [
+        286,
+        350
+      ],
+      "hour": 4,
+      "monthly_cm": "-1057/10",
+      "nearby_cm": "-130",
+      "observed": 188
+    },
+    "2022-02-28": {
+      "after": "2022-03-01",
+      "before": "2022-02-27",
+      "control_peaks": [
+        350,
+        299
+      ],
+      "hour": 1,
+      "monthly_cm": "253/10",
+      "nearby_cm": "-11/2",
+      "observed": 319
+    },
+    "2022-03-06": {
+      "after": "2022-03-07",
+      "before": "2022-03-04",
+      "control_peaks": [
+        499,
+        284
+      ],
+      "hour": 4,
+      "monthly_cm": "123/2",
+      "nearby_cm": "-33/2",
+      "observed": 375
+    },
+    "2022-03-11": {
+      "after": "2022-03-13",
+      "before": "2022-03-08",
+      "control_peaks": [
+        159,
+        194
+      ],
+      "hour": 10,
+      "monthly_cm": "-179/2",
+      "nearby_cm": "89/2",
+      "observed": 221
+    },
+    "2022-03-12": {
+      "after": "2022-03-13",
+      "before": "2022-03-08",
+      "control_peaks": [
+        159,
+        194
+      ],
+      "hour": 1,
+      "monthly_cm": "-701/4",
+      "nearby_cm": "-79/2",
+      "observed": 137
+    },
+    "2022-03-17": {
+      "after": "2022-03-20",
+      "before": "2022-03-14",
+      "control_peaks": [
+        384,
+        448
+      ],
+      "hour": 12,
+      "monthly_cm": "63/2",
+      "nearby_cm": "-71",
+      "observed": 345
+    },
+    "2022-03-18": {
+      "after": "2022-03-20",
+      "before": "2022-03-14",
+      "control_peaks": [
+        348,
+        448
+      ],
+      "hour": 10,
+      "monthly_cm": "-169/2",
+      "nearby_cm": "-172",
+      "observed": 226
+    },
+    "2022-03-23": {
+      "after": "2022-03-30",
+      "before": "2022-03-22",
+      "control_peaks": [
+        284,
+        231
+      ],
+      "hour": 8,
+      "monthly_cm": "-113/2",
+      "nearby_cm": "-1/2",
+      "observed": 257
+    },
+    "2022-03-25": {
+      "after": "2022-03-30",
+      "before": "2022-03-22",
+      "control_peaks": [
+        284,
+        231
+      ],
+      "hour": 2,
+      "monthly_cm": "-163/2",
+      "nearby_cm": "-51/2",
+      "observed": 232
+    },
+    "2022-03-29": {
+      "after": "2022-03-30",
+      "before": "2022-03-22",
+      "control_peaks": [
+        284,
+        231
+      ],
+      "hour": 19,
+      "monthly_cm": "-227/6",
+      "nearby_cm": "33/2",
+      "observed": 274
+    },
+    "2022-03-31": {
+      "after": "2022-04-03",
+      "before": "2022-03-30",
+      "control_peaks": [
+        231,
+        310
+      ],
+      "hour": 11,
+      "monthly_cm": "69/2",
+      "nearby_cm": "155/2",
+      "observed": 348
+    },
+    "2022-04-01": {
+      "after": "2022-04-03",
+      "before": "2022-03-30",
+      "control_peaks": [
+        227,
+        310
+      ],
+      "hour": 1,
+      "monthly_cm": "148/3",
+      "nearby_cm": "181/2",
+      "observed": 359
+    },
+    "2022-04-02": {
+      "after": "2022-04-03",
+      "before": "2022-03-30",
+      "control_peaks": [
+        231,
+        310
+      ],
+      "hour": 12,
+      "monthly_cm": "101/9",
+      "nearby_cm": "109/2",
+      "observed": 325
+    },
+    "2022-04-10": {
+      "after": "2022-04-15",
+      "before": "2022-04-07",
+      "control_peaks": [
+        258,
+        135
+      ],
+      "hour": 6,
+      "monthly_cm": "1901/9",
+      "nearby_cm": "657/2",
+      "observed": 525
+    },
+    "2022-04-12": {
+      "after": "2022-04-15",
+      "before": "2022-04-07",
+      "control_peaks": [
+        258,
+        135
+      ],
+      "hour": 5,
+      "monthly_cm": "731/9",
+      "nearby_cm": "397/2",
+      "observed": 395
+    },
+    "2022-04-14": {
+      "after": "2022-04-15",
+      "before": "2022-04-07",
+      "control_peaks": [
+        258,
+        135
+      ],
+      "hour": 13,
+      "monthly_cm": "-1474/9",
+      "nearby_cm": "-93/2",
+      "observed": 150
+    },
+    "2022-04-19": {
+      "after": "2022-04-22",
+      "before": "2022-04-16",
+      "control_peaks": [
+        229,
+        538
+      ],
+      "hour": 14,
+      "monthly_cm": "-1385/9",
+      "nearby_cm": "-449/2",
+      "observed": 159
+    },
+    "2022-04-20": {
+      "after": "2022-04-22",
+      "before": "2022-04-16",
+      "control_peaks": [
+        229,
+        546
+      ],
+      "hour": 23,
+      "monthly_cm": "-769/9",
+      "nearby_cm": "-323/2",
+      "observed": 226
+    },
+    "2022-04-25": {
+      "after": "2022-04-26",
+      "before": "2022-04-24",
+      "control_peaks": [
+        349,
+        323
+      ],
+      "hour": 14,
+      "monthly_cm": "406/9",
+      "nearby_cm": "22",
+      "observed": 358
+    },
+    "2022-04-27": {
+      "after": "2022-04-30",
+      "before": "2022-04-26",
+      "control_peaks": [
+        323,
+        201
+      ],
+      "hour": 19,
+      "monthly_cm": "178/3",
+      "nearby_cm": "110",
+      "observed": 372
+    },
+    "2022-04-28": {
+      "after": "2022-04-30",
+      "before": "2022-04-26",
+      "control_peaks": [
+        323,
+        196
+      ],
+      "hour": 0,
+      "monthly_cm": "-281/9",
+      "nearby_cm": "45/2",
+      "observed": 282
+    },
+    "2022-04-29": {
+      "after": "2022-04-30",
+      "before": "2022-04-26",
+      "control_peaks": [
+        323,
+        201
+      ],
+      "hour": 8,
+      "monthly_cm": "-853/9",
+      "nearby_cm": "-43",
+      "observed": 219
+    },
+    "2022-05-01": {
+      "after": "2022-05-02",
+      "before": "2022-04-30",
+      "control_peaks": [
+        201,
+        336
+      ],
+      "hour": 5,
+      "monthly_cm": "-71/10",
+      "nearby_cm": "107/2",
+      "observed": 322
+    },
+    "2022-05-05": {
+      "after": "2022-05-06",
+      "before": "2022-05-04",
+      "control_peaks": [
+        280,
+        359
+      ],
+      "hour": 18,
+      "monthly_cm": "-67/2",
+      "nearby_cm": "-47/2",
+      "observed": 296
+    },
+    "2022-05-07": {
+      "after": null,
+      "before": "2022-05-06",
+      "hour": 11,
+      "observed": 310
+    },
+    "2022-05-08": {
+      "after": null,
+      "before": "2022-05-06",
+      "hour": 7,
+      "observed": 466
+    },
+    "2022-05-09": {
+      "after": null,
+      "before": "2022-05-06",
+      "hour": 12,
+      "observed": 406
+    },
+    "2022-05-10": {
+      "after": null,
+      "before": "2022-05-06",
+      "hour": 21,
+      "observed": 275
+    },
+    "2022-05-12": {
+      "after": null,
+      "before": "2022-05-06",
+      "hour": 3,
+      "observed": 213
+    },
+    "2022-05-14": {
+      "after": "2022-05-20",
+      "before": null,
+      "hour": 10,
+      "observed": 206
+    },
+    "2022-05-17": {
+      "after": "2022-05-20",
+      "before": null,
+      "hour": 6,
+      "observed": 311
+    },
+    "2022-05-18": {
+      "after": "2022-05-20",
+      "before": null,
+      "hour": 6,
+      "observed": 325
+    },
+    "2022-05-19": {
+      "after": "2022-05-20",
+      "before": null,
+      "hour": 17,
+      "observed": 342
+    },
+    "2022-05-22": {
+      "after": "2022-05-23",
+      "before": "2022-05-20",
+      "control_peaks": [
+        547,
+        274
+      ],
+      "hour": 13,
+      "monthly_cm": "-131/2",
+      "nearby_cm": "-293/2",
+      "observed": 264
+    },
+    "2022-05-25": {
+      "after": "2022-05-27",
+      "before": "2022-05-24",
+      "control_peaks": [
+        294,
+        120
+      ],
+      "hour": 3,
+      "monthly_cm": "-659/10",
+      "nearby_cm": "55",
+      "observed": 262
+    },
+    "2022-05-26": {
+      "after": "2022-05-27",
+      "before": "2022-05-24",
+      "control_peaks": [
+        294,
+        120
+      ],
+      "hour": 3,
+      "monthly_cm": "-1719/10",
+      "nearby_cm": "-51",
+      "observed": 156
+    },
+    "2022-05-28": {
+      "after": "2022-05-29",
+      "before": "2022-05-27",
+      "control_peaks": [
+        120,
+        342
+      ],
+      "hour": 18,
+      "monthly_cm": "-427/2",
+      "nearby_cm": "-115",
+      "observed": 116
+    },
+    "2022-05-30": {
+      "after": "2022-05-31",
+      "before": "2022-05-29",
+      "control_peaks": [
+        342,
+        371
+      ],
+      "hour": 0,
+      "monthly_cm": "145/2",
+      "nearby_cm": "91/2",
+      "observed": 402
+    },
+    "2022-06-08": {
+      "after": "2022-06-12",
+      "before": "2022-06-07",
+      "control_peaks": [
+        210,
+        194
+      ],
+      "hour": 12,
+      "monthly_cm": "-75/2",
+      "nearby_cm": "-32",
+      "observed": 170
+    },
+    "2022-06-09": {
+      "after": "2022-06-12",
+      "before": "2022-06-07",
+      "control_peaks": [
+        210,
+        192
+      ],
+      "hour": 1,
+      "monthly_cm": "318/7",
+      "nearby_cm": "52",
+      "observed": 253
+    },
+    "2022-06-10": {
+      "after": "2022-06-12",
+      "before": "2022-06-07",
+      "control_peaks": [
+        210,
+        194
+      ],
+      "hour": 13,
+      "monthly_cm": "278/7",
+      "nearby_cm": "46",
+      "observed": 248
+    },
+    "2022-06-15": {
+      "after": "2022-06-16",
+      "before": "2022-06-13",
+      "control_peaks": [
+        351,
+        197
+      ],
+      "hour": 5,
+      "monthly_cm": "475/14",
+      "nearby_cm": "-32",
+      "observed": 242
+    },
+    "2022-06-21": {
+      "after": "2022-06-25",
+      "before": "2022-06-20",
+      "control_peaks": [
+        271,
+        204
+      ],
+      "hour": 8,
+      "monthly_cm": "208/7",
+      "nearby_cm": "1/2",
+      "observed": 238
+    },
+    "2022-06-30": {
+      "after": "2022-07-05",
+      "before": "2022-06-28",
+      "control_peaks": [
+        181,
+        111
+      ],
+      "hour": 10,
+      "monthly_cm": "-135/7",
+      "nearby_cm": "42",
+      "observed": 188
+    },
+    "2022-07-01": {
+      "after": "2022-07-05",
+      "before": "2022-06-28",
+      "control_peaks": [
+        181,
+        111
+      ],
+      "hour": 8,
+      "monthly_cm": "139/2",
+      "nearby_cm": "65",
+      "observed": 211
+    },
+    "2022-07-02": {
+      "after": "2022-07-05",
+      "before": "2022-06-28",
+      "control_peaks": [
+        181,
+        111
+      ],
+      "hour": 16,
+      "monthly_cm": "111/2",
+      "nearby_cm": "51",
+      "observed": 197
+    },
+    "2022-07-03": {
+      "after": "2022-07-05",
+      "before": "2022-06-28",
+      "control_peaks": [
+        181,
+        111
+      ],
+      "hour": 5,
+      "monthly_cm": "27/2",
+      "nearby_cm": "9",
+      "observed": 155
+    },
+    "2022-07-04": {
+      "after": "2022-07-05",
+      "before": "2022-06-28",
+      "control_peaks": [
+        181,
+        111
+      ],
+      "hour": 7,
+      "monthly_cm": "-97/2",
+      "nearby_cm": "-53",
+      "observed": 93
+    },
+    "2022-07-07": {
+      "after": "2022-07-08",
+      "before": "2022-07-05",
+      "control_peaks": [
+        111,
+        153
+      ],
+      "hour": 8,
+      "monthly_cm": "15/2",
+      "nearby_cm": "17",
+      "observed": 149
+    },
+    "2022-07-10": {
+      "after": null,
+      "before": "2022-07-09",
+      "hour": 4,
+      "observed": 163
+    },
+    "2022-07-11": {
+      "after": null,
+      "before": "2022-07-09",
+      "hour": 4,
+      "observed": 164
+    },
+    "2022-07-12": {
+      "after": null,
+      "before": "2022-07-09",
+      "hour": 15,
+      "observed": 161
+    },
+    "2022-07-13": {
+      "after": null,
+      "before": "2022-07-09",
+      "hour": 16,
+      "observed": 214
+    },
+    "2022-07-14": {
+      "after": null,
+      "before": "2022-07-09",
+      "hour": 19,
+      "observed": 281
+    },
+    "2022-07-19": {
+      "after": "2022-07-23",
+      "before": null,
+      "hour": 22,
+      "observed": 218
+    },
+    "2022-07-21": {
+      "after": "2022-07-23",
+      "before": null,
+      "hour": 20,
+      "observed": 183
+    },
+    "2022-07-22": {
+      "after": "2022-07-23",
+      "before": null,
+      "hour": 11,
+      "observed": 214
+    },
+    "2022-07-24": {
+      "after": "2022-07-26",
+      "before": "2022-07-23",
+      "control_peaks": [
+        229,
+        126
+      ],
+      "hour": 22,
+      "monthly_cm": "131/2",
+      "nearby_cm": "59/2",
+      "observed": 207
+    },
+    "2022-07-25": {
+      "after": "2022-07-26",
+      "before": "2022-07-23",
+      "control_peaks": [
+        229,
+        126
+      ],
+      "hour": 2,
+      "monthly_cm": "175/4",
+      "nearby_cm": "15/2",
+      "observed": 185
+    },
+    "2022-07-30": {
+      "after": "2022-07-31",
+      "before": "2022-07-29",
+      "control_peaks": [
+        142,
+        120
+      ],
+      "hour": 6,
+      "monthly_cm": "-13/2",
+      "nearby_cm": "4",
+      "observed": 135
+    },
+    "2022-08-03": {
+      "after": "2022-08-07",
+      "before": "2022-08-02",
+      "control_peaks": [
+        185,
+        135
+      ],
+      "hour": 6,
+      "monthly_cm": "52/3",
+      "nearby_cm": "18",
+      "observed": 178
+    },
+    "2022-08-04": {
+      "after": "2022-08-07",
+      "before": "2022-08-02",
+      "control_peaks": [
+        185,
+        135
+      ],
+      "hour": 11,
+      "monthly_cm": "19/3",
+      "nearby_cm": "7",
+      "observed": 167
+    },
+    "2022-08-05": {
+      "after": "2022-08-07",
+      "before": "2022-08-02",
+      "control_peaks": [
+        185,
+        135
+      ],
+      "hour": 18,
+      "monthly_cm": "16/3",
+      "nearby_cm": "6",
+      "observed": 166
+    },
+    "2022-08-06": {
+      "after": "2022-08-07",
+      "before": "2022-08-02",
+      "control_peaks": [
+        185,
+        135
+      ],
+      "hour": 6,
+      "monthly_cm": "-50/3",
+      "nearby_cm": "-16",
+      "observed": 144
+    },
+    "2022-08-20": {
+      "after": "2022-08-23",
+      "before": "2022-08-18",
+      "control_peaks": [
+        153,
+        230
+      ],
+      "hour": 17,
+      "monthly_cm": "262/3",
+      "nearby_cm": "113/2",
+      "observed": 248
+    },
+    "2022-08-21": {
+      "after": "2022-08-23",
+      "before": "2022-08-18",
+      "control_peaks": [
+        153,
+        230
+      ],
+      "hour": 6,
+      "monthly_cm": "112/3",
+      "nearby_cm": "13/2",
+      "observed": 198
+    },
+    "2022-08-22": {
+      "after": "2022-08-23",
+      "before": "2022-08-18",
+      "control_peaks": [
+        153,
+        230
+      ],
+      "hour": 21,
+      "monthly_cm": "-65/3",
+      "nearby_cm": "-105/2",
+      "observed": 139
+    },
+    "2022-08-24": {
+      "after": "2022-08-31",
+      "before": "2022-08-23",
+      "control_peaks": [
+        230,
+        131
+      ],
+      "hour": 20,
+      "monthly_cm": "211/3",
+      "nearby_cm": "101/2",
+      "observed": 231
+    },
+    "2022-08-25": {
+      "after": "2022-08-31",
+      "before": "2022-08-23",
+      "control_peaks": [
+        230,
+        131
+      ],
+      "hour": 11,
+      "monthly_cm": "133/3",
+      "nearby_cm": "49/2",
+      "observed": 205
+    },
+    "2022-08-26": {
+      "after": "2022-08-31",
+      "before": "2022-08-23",
+      "control_peaks": [
+        230,
+        131
+      ],
+      "hour": 6,
+      "monthly_cm": "109/3",
+      "nearby_cm": "33/2",
+      "observed": 197
+    },
+    "2022-08-27": {
+      "after": "2022-08-31",
+      "before": "2022-08-23",
+      "control_peaks": [
+        230,
+        131
+      ],
+      "hour": 7,
+      "monthly_cm": "85/3",
+      "nearby_cm": "17/2",
+      "observed": 189
+    },
+    "2022-08-28": {
+      "after": "2022-08-31",
+      "before": "2022-08-23",
+      "control_peaks": [
+        230,
+        131
+      ],
+      "hour": 18,
+      "monthly_cm": "124/3",
+      "nearby_cm": "43/2",
+      "observed": 202
+    },
+    "2022-08-29": {
+      "after": "2022-08-31",
+      "before": "2022-08-23",
+      "control_peaks": [
+        230,
+        131
+      ],
+      "hour": 13,
+      "monthly_cm": "61/3",
+      "nearby_cm": "1/2",
+      "observed": 181
+    },
+    "2022-08-30": {
+      "after": "2022-08-31",
+      "before": "2022-08-23",
+      "control_peaks": [
+        230,
+        131
+      ],
+      "hour": 18,
+      "monthly_cm": "-95/3",
+      "nearby_cm": "-103/2",
+      "observed": 129
+    },
+    "2022-09-01": {
+      "after": "2022-09-06",
+      "before": "2022-08-31",
+      "control_peaks": [
+        131,
+        233
+      ],
+      "hour": 2,
+      "monthly_cm": "150/13",
+      "nearby_cm": "23",
+      "observed": 205
+    },
+    "2022-09-07": {
+      "after": "2022-09-10",
+      "before": "2022-09-06",
+      "control_peaks": [
+        233,
+        222
+      ],
+      "hour": 18,
+      "monthly_cm": "254/13",
+      "nearby_cm": "-29/2",
+      "observed": 213
+    },
+    "2022-09-09": {
+      "after": "2022-09-10",
+      "before": "2022-09-06",
+      "control_peaks": [
+        233,
+        222
+      ],
+      "hour": 19,
+      "monthly_cm": "927/13",
+      "nearby_cm": "75/2",
+      "observed": 265
+    },
+    "2022-09-15": {
+      "after": "2022-09-17",
+      "before": "2022-09-14",
+      "control_peaks": [
+        132,
+        225
+      ],
+      "hour": 14,
+      "monthly_cm": "-659/13",
+      "nearby_cm": "-71/2",
+      "observed": 143
+    },
+    "2022-09-23": {
+      "after": "2022-09-24",
+      "before": "2022-09-21",
+      "control_peaks": [
+        184,
+        151
+      ],
+      "hour": 11,
+      "monthly_cm": "-165/13",
+      "nearby_cm": "27/2",
+      "observed": 181
+    },
+    "2022-09-26": {
+      "after": "2022-09-27",
+      "before": "2022-09-25",
+      "control_peaks": [
+        158,
+        163
+      ],
+      "hour": 18,
+      "monthly_cm": "-305/13",
+      "nearby_cm": "19/2",
+      "observed": 170
+    },
+    "2022-09-29": {
+      "after": "2022-09-30",
+      "before": "2022-09-28",
+      "control_peaks": [
+        165,
+        264
+      ],
+      "hour": 8,
+      "monthly_cm": "1200/13",
+      "nearby_cm": "143/2",
+      "observed": 286
+    },
+    "2022-10-01": {
+      "after": "2022-10-04",
+      "before": "2022-09-30",
+      "control_peaks": [
+        264,
+        195
+      ],
+      "hour": 16,
+      "monthly_cm": "-379/13",
+      "nearby_cm": "-55/2",
+      "observed": 202
+    },
+    "2022-10-03": {
+      "after": "2022-10-04",
+      "before": "2022-09-30",
+      "control_peaks": [
+        264,
+        183
+      ],
+      "hour": 23,
+      "monthly_cm": "-1098/13",
+      "nearby_cm": "-157/2",
+      "observed": 145
+    },
+    "2022-10-08": {
+      "after": "2022-10-10",
+      "before": "2022-10-06",
+      "control_peaks": [
+        192,
+        166
+      ],
+      "hour": 20,
+      "monthly_cm": "-236/13",
+      "nearby_cm": "34",
+      "observed": 213
+    },
+    "2022-10-09": {
+      "after": "2022-10-10",
+      "before": "2022-10-06",
+      "control_peaks": [
+        192,
+        166
+      ],
+      "hour": 7,
+      "monthly_cm": "-366/13",
+      "nearby_cm": "24",
+      "observed": 203
+    },
+    "2022-10-11": {
+      "after": "2022-10-13",
+      "before": "2022-10-10",
+      "control_peaks": [
+        166,
+        150
+      ],
+      "hour": 15,
+      "monthly_cm": "-314/13",
+      "nearby_cm": "49",
+      "observed": 207
+    },
+    "2022-10-12": {
+      "after": "2022-10-13",
+      "before": "2022-10-10",
+      "control_peaks": [
+        166,
+        150
+      ],
+      "hour": 9,
+      "monthly_cm": "-405/13",
+      "nearby_cm": "42",
+      "observed": 200
+    },
+    "2022-10-14": {
+      "after": "2022-10-15",
+      "before": "2022-10-13",
+      "control_peaks": [
+        150,
+        130
+      ],
+      "hour": 16,
+      "monthly_cm": "-964/13",
+      "nearby_cm": "17",
+      "observed": 157
+    },
+    "2022-10-23": {
+      "after": "2022-10-24",
+      "before": "2022-10-22",
+      "control_peaks": [
+        306,
+        319
+      ],
+      "hour": 18,
+      "monthly_cm": "3443/13",
+      "nearby_cm": "367/2",
+      "observed": 496
+    },
+    "2022-10-28": {
+      "after": "2022-10-29",
+      "before": "2022-10-27",
+      "control_peaks": [
+        266,
+        332
+      ],
+      "hour": 17,
+      "monthly_cm": "-548/13",
+      "nearby_cm": "-110",
+      "observed": 189
+    },
+    "2022-10-31": {
+      "after": "2022-11-05",
+      "before": "2022-10-29",
+      "control_peaks": [
+        332,
+        183
+      ],
+      "hour": 5,
+      "monthly_cm": "2131/13",
+      "nearby_cm": "273/2",
+      "observed": 394
+    },
+    "2022-11-04": {
+      "after": "2022-11-05",
+      "before": "2022-10-29",
+      "control_peaks": [
+        332,
+        183
+      ],
+      "hour": 12,
+      "monthly_cm": "199/8",
+      "nearby_cm": "9/2",
+      "observed": 262
+    },
+    "2022-11-08": {
+      "after": "2022-11-14",
+      "before": "2022-11-06",
+      "control_peaks": [
+        276,
+        276
+      ],
+      "hour": 14,
+      "monthly_cm": "1631/8",
+      "nearby_cm": "165",
+      "observed": 441
+    },
+    "2022-11-12": {
+      "after": "2022-11-14",
+      "before": "2022-11-06",
+      "control_peaks": [
+        276,
+        276
+      ],
+      "hour": 2,
+      "monthly_cm": "-769/8",
+      "nearby_cm": "-135",
+      "observed": 141
+    },
+    "2022-11-13": {
+      "after": "2022-11-14",
+      "before": "2022-11-06",
+      "control_peaks": [
+        276,
+        276
+      ],
+      "hour": 13,
+      "monthly_cm": "-169/8",
+      "nearby_cm": "-60",
+      "observed": 216
+    },
+    "2022-11-16": {
+      "after": "2022-11-17",
+      "before": "2022-11-15",
+      "control_peaks": [
+        281,
+        179
+      ],
+      "hour": 14,
+      "monthly_cm": "-465/8",
+      "nearby_cm": "-51",
+      "observed": 179
+    },
+    "2022-11-18": {
+      "after": "2022-11-19",
+      "before": "2022-11-17",
+      "control_peaks": [
+        179,
+        217
+      ],
+      "hour": 16,
+      "monthly_cm": "7/8",
+      "nearby_cm": "40",
+      "observed": 238
+    },
+    "2022-11-21": {
+      "after": "2022-11-23",
+      "before": "2022-11-19",
+      "control_peaks": [
+        217,
+        228
+      ],
+      "hour": 9,
+      "monthly_cm": "-849/8",
+      "nearby_cm": "-183/2",
+      "observed": 131
+    },
+    "2022-11-22": {
+      "after": "2022-11-23",
+      "before": "2022-11-19",
+      "control_peaks": [
+        217,
+        228
+      ],
+      "hour": 19,
+      "monthly_cm": "-481/8",
+      "nearby_cm": "-91/2",
+      "observed": 177
+    },
+    "2022-11-25": {
+      "after": "2022-11-30",
+      "before": "2022-11-23",
+      "control_peaks": [
+        228,
+        257
+      ],
+      "hour": 12,
+      "monthly_cm": "1551/8",
+      "nearby_cm": "377/2",
+      "observed": 431
+    },
+    "2022-11-27": {
+      "after": "2022-11-30",
+      "before": "2022-11-23",
+      "control_peaks": [
+        228,
+        257
+      ],
+      "hour": 21,
+      "monthly_cm": "903/8",
+      "nearby_cm": "215/2",
+      "observed": 350
+    },
+    "2022-11-28": {
+      "after": "2022-11-30",
+      "before": "2022-11-23",
+      "control_peaks": [
+        228,
+        257
+      ],
+      "hour": 8,
+      "monthly_cm": "551/8",
+      "nearby_cm": "127/2",
+      "observed": 306
+    },
+    "2022-12-01": {
+      "after": "2022-12-04",
+      "before": "2022-11-30",
+      "control_peaks": [
+        245,
+        345
+      ],
+      "hour": 1,
+      "monthly_cm": "183/10",
+      "nearby_cm": "15",
+      "observed": 310
+    },
+    "2022-12-07": {
+      "after": "2022-12-08",
+      "before": "2022-12-04",
+      "control_peaks": [
+        345,
+        149
+      ],
+      "hour": 2,
+      "monthly_cm": "-1751/10",
+      "nearby_cm": "-132",
+      "observed": 115
+    },
+    "2022-12-11": {
+      "after": "2022-12-12",
+      "before": "2022-12-10",
+      "control_peaks": [
+        381,
+        541
+      ],
+      "hour": 5,
+      "monthly_cm": "2137/10",
+      "nearby_cm": "45",
+      "observed": 506
+    },
+    "2022-12-14": {
+      "after": "2022-12-18",
+      "before": "2022-12-13",
+      "control_peaks": [
+        410,
+        97
+      ],
+      "hour": 3,
+      "monthly_cm": "-274/5",
+      "nearby_cm": "-33/2",
+      "observed": 237
+    },
+    "2022-12-17": {
+      "after": "2022-12-18",
+      "before": "2022-12-13",
+      "control_peaks": [
+        410,
+        99
+      ],
+      "hour": 22,
+      "monthly_cm": "-315/2",
+      "nearby_cm": "-249/2",
+      "observed": 130
+    },
+    "2022-12-23": {
+      "after": "2022-12-29",
+      "before": "2022-12-20",
+      "control_peaks": [
+        82,
+        458
+      ],
+      "hour": 9,
+      "monthly_cm": "-633/10",
+      "nearby_cm": "-41",
+      "observed": 229
+    },
+    "2022-12-24": {
+      "after": "2022-12-29",
+      "before": "2022-12-20",
+      "control_peaks": [
+        82,
+        458
+      ],
+      "hour": 12,
+      "monthly_cm": "-483/10",
+      "nearby_cm": "-26",
+      "observed": 244
+    },
+    "2022-12-26": {
+      "after": "2022-12-29",
+      "before": "2022-12-20",
+      "control_peaks": [
+        82,
+        458
+      ],
+      "hour": 1,
+      "monthly_cm": "703/10",
+      "nearby_cm": "92",
+      "observed": 362
+    },
+    "2022-12-30": {
+      "after": null,
+      "before": "2022-12-29",
+      "hour": 9,
+      "observed": 299
+    }
+  },
+  "distinct_controls": 97,
+  "eligible": 114,
+  "excluded": 19,
+  "missing_sides": {
+    "after": 11,
+    "before": 8
+  },
+  "monthly_all_cm": "-1097183/726180",
+  "monthly_subset_cm": "-279841/65520",
+  "nearby_cm": "31/76",
+  "one_gap": 133,
+  "series": "4408c1f69f81a71a3bb466065a6b2d8345035e256a6390b80caf612f841c79fb",
+  "test": "dc4c489bbe6a32a331198bf22cc1fb7b690ec4866f0afc125ad1702cbae5d6ce",
+  "uses": {
+    "2022-01-05": 4,
+    "2022-01-10": 4,
+    "2022-01-13": 4,
+    "2022-01-18": 4,
+    "2022-01-19": 1,
+    "2022-01-21": 1,
+    "2022-01-24": 1,
+    "2022-01-26": 1,
+    "2022-01-28": 3,
+    "2022-02-02": 4,
+    "2022-02-04": 1,
+    "2022-02-09": 2,
+    "2022-02-13": 2,
+    "2022-02-15": 1,
+    "2022-02-17": 3,
+    "2022-02-22": 2,
+    "2022-02-23": 3,
+    "2022-02-27": 4,
+    "2022-03-01": 1,
+    "2022-03-04": 1,
+    "2022-03-07": 1,
+    "2022-03-08": 2,
+    "2022-03-13": 2,
+    "2022-03-14": 2,
+    "2022-03-20": 2,
+    "2022-03-22": 3,
+    "2022-03-30": 6,
+    "2022-04-03": 3,
+    "2022-04-07": 3,
+    "2022-04-15": 3,
+    "2022-04-16": 2,
+    "2022-04-22": 2,
+    "2022-04-24": 1,
+    "2022-04-26": 4,
+    "2022-04-30": 4,
+    "2022-05-02": 1,
+    "2022-05-04": 1,
+    "2022-05-06": 1,
+    "2022-05-20": 1,
+    "2022-05-23": 1,
+    "2022-05-24": 2,
+    "2022-05-27": 3,
+    "2022-05-29": 2,
+    "2022-05-31": 1,
+    "2022-06-07": 3,
+    "2022-06-12": 3,
+    "2022-06-13": 1,
+    "2022-06-16": 1,
+    "2022-06-20": 1,
+    "2022-06-25": 1,
+    "2022-06-28": 5,
+    "2022-07-05": 6,
+    "2022-07-08": 1,
+    "2022-07-23": 2,
+    "2022-07-26": 2,
+    "2022-07-29": 1,
+    "2022-07-31": 1,
+    "2022-08-02": 4,
+    "2022-08-07": 4,
+    "2022-08-18": 3,
+    "2022-08-23": 10,
+    "2022-08-31": 8,
+    "2022-09-06": 3,
+    "2022-09-10": 2,
+    "2022-09-14": 1,
+    "2022-09-17": 1,
+    "2022-09-21": 1,
+    "2022-09-24": 1,
+    "2022-09-25": 1,
+    "2022-09-27": 1,
+    "2022-09-28": 1,
+    "2022-09-30": 3,
+    "2022-10-04": 2,
+    "2022-10-06": 2,
+    "2022-10-10": 4,
+    "2022-10-13": 3,
+    "2022-10-15": 1,
+    "2022-10-22": 1,
+    "2022-10-24": 1,
+    "2022-10-27": 1,
+    "2022-10-29": 3,
+    "2022-11-05": 2,
+    "2022-11-06": 3,
+    "2022-11-14": 3,
+    "2022-11-15": 1,
+    "2022-11-17": 2,
+    "2022-11-19": 3,
+    "2022-11-23": 5,
+    "2022-11-30": 4,
+    "2022-12-04": 2,
+    "2022-12-08": 1,
+    "2022-12-10": 1,
+    "2022-12-12": 1,
+    "2022-12-13": 2,
+    "2022-12-18": 2,
+    "2022-12-20": 3,
+    "2022-12-29": 3
+  },
+  "without_control_cm": {}
+}

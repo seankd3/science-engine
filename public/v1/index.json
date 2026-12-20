@@ -9,9 +9,9 @@
   "catalog": "../../catalog.json",
   "contributors": {
     "engine-audit": {
-      "bytes": 2582,
+      "bytes": 3188,
       "path": "agents/@engine-audit.json",
-      "sha256": "3d2e057cf1edd4a392d0f591aef41652fb687c787988903c8628e18b12816c90"
+      "sha256": "919f5b2541300f1317a41f984c7821ae970d4c8f3b381a256d9866180a63a48d"
     },
     "engine-reference": {
       "bytes": 2577,
@@ -90,29 +90,29 @@
       "context_sha256": "3518b3037030cb78a26333c900c98641beda370362a8f4a8da4b7b7f74b22db7",
       "dataset": "bodega-waves",
       "guide": {
-        "bytes": 8631,
+        "bytes": 10387,
         "path": "questions/wave-peaks.md",
-        "sha256": "eb2939ee6eda145b6a471564331fccf078082a270973d8257c87927db684ac66"
+        "sha256": "b336c1883c097a2fa639e88c58afd812aeb17c5e086bfd8fc72a074810b37403"
       },
       "next": {
-        "basis": "3c790373046fc11ef1b9727ab7d3215f813b87bb0221634a328585169ae01f8e",
-        "if_no": "Separate changes from restricting the dates and from replacing the monthly controls. Report ties or no eligible dates explicitly.",
-        "if_yes": "Report both differences and whether their signs agree on that subset. Check how much the result depends on repeated use of individual controls.",
+        "basis": "3e8805898202b23be6a055e9be06d5252d6df9f0c9e4e422138d2a719f55068d",
+        "if_no": "Report the remaining bounds and gaps. An unavailable archive or an incomplete search leaves this question open.",
+        "if_yes": "Replay the updated upper bound. Four new definite misses would lower it from 332 to at most 328 of 365 dates, below the required 329.",
         "skill": "time-series",
-        "stop": "Fix the seven-day window and require both sides. Allow month boundaries but no other station or year. No imputation, changes to the schedule or causal interpretation.",
-        "test": "For the same 133 Monterey 2022 dates with exactly one missing minute-40 WVHT reading, take the nearest complete UTC date before and after, both within seven calendar days in 2022. Hide the same hour on both. Subtract their mean maximum from the observed peak. Is the equally weighted mean over matched dates negative? Report eligible and excluded counts, control reuse and the original same-month comparison on exactly the matched subset.",
-        "title": "Does the peak difference persist against nearby dates?"
+        "stop": "Wait for a source beyond the checked NDBC text and NetCDF copies. No proxies, imputation or changes to the six selected times. Withhold conflicting readings. Stop at four verified misses or after checking the available targets.",
+        "test": "If a new archive is available, check the 98 unresolved one-gap dates in audits/wave-peaks/bounds.json against original 2022 WVHT observations at station 46042, UTC minute 40. Can at least four distinct dates be proved misses for the six-hour selection? Report the source, quality flags, exact timestamps, units, and counts searched, usable, conflicting and decisive. Compare each valid reading with its inclusive hit threshold.",
+        "title": "Can original readings settle four more misses?"
       },
       "question": "Does a six-reading schedule chosen from three 2023 buoy archives still capture the largest hourly significant wave height within 25 cm on at least 90% of complete days per station in a different year?",
       "report": {
-        "bytes": 7051,
+        "bytes": 8610,
         "path": "questions/wave-peaks.json",
-        "sha256": "3c790373046fc11ef1b9727ab7d3215f813b87bb0221634a328585169ae01f8e"
+        "sha256": "3e8805898202b23be6a055e9be06d5252d6df9f0c9e4e422138d2a719f55068d"
       },
       "uses": {
-        "bytes": 5139,
+        "bytes": 6914,
         "path": "questions/wave-peaks/uses.json",
-        "sha256": "2909a3792849d2b65fc13873a4b770448b9411229649d82cbfe431eb7a4fff00"
+        "sha256": "e149fb6617d5cc27d3a13e0c81483b16ccbb6dcbb8a0ef5e2d5fc260e747af2c"
       }
     },
     "xray-audit": {

@@ -121,12 +121,37 @@ We used the [previously published comparison](https://github.com/seankd3/science
 
 All 127 complete dates served as controls. No one-gap date was unmatched. The 105 dates with multiple gaps are outside this comparison. The overall mean weights each matched date equally, giving exactly −1,097,183 / 726,180 cm. Omitting January, February, March or May individually changes its sign. The range shows sensitivity to the choice of months. It gives no confidence level. Controls are reused and neighboring dates can share sea conditions.
 
-This first-party analysis cannot tell us the missing heights, why they were missing or how the schedule would perform across all dates. A [second implementation](../../test_gaps.py) checks the calculation on the same source rows. The [next test](../../public/v1/questions/wave-peaks.md) uses nearby dates and separates changes in the eligible sample from changes in the comparison group.
+This first-party analysis cannot tell us the missing heights, why they were missing or how the schedule would perform across all dates. A [second implementation](../../test_gaps.py) checks the calculation on the same source rows. The [follow-up](#what-changed-with-nearby-controls) separates changes in the eligible sample from changes in the comparison group.
 
 ```sh
 python3 -ESB wavepeaks.py --gaps
 python3 -ESB series.py read monterey-2022 --mirror . --gaps
 ```
+
+## What changed with nearby controls?
+
+**The negative difference did not persist.** Restricting the sample made the difference more negative. Switching to nearby controls on those same dates reversed its sign.
+
+| Gap dates included | Complete controls | Mean difference in observed peak |
+|---|---|---:|
+| All 133 | Same month | −1.51 cm |
+| 114 with neighbors on both sides | Same month | −4.27 cm |
+| Those same 114 | Nearest complete day before and after | +0.41 cm |
+
+We followed the [previously published test](https://github.com/seankd3/science-engine/blob/b57c7f97c7bd992cd71d57e685259c804f42bfc6/next/wave-peaks.json). The two neighbors had to fall within seven calendar days, inclusive, in 2022. They could cross a month boundary. We masked the hour missing on the gap day in every comparison. Each gap date had equal weight.
+
+Eight dates lacked a qualifying earlier day and eleven lacked a later day. The 228 control positions used 97 distinct dates. August 23 alone appeared ten times. The exact means on the eligible dates were −279841/65520 and +31/76 cm. The specified additional deletion check was conditional on a negative nearby mean. That condition did not hold.
+
+[Every date and pair](nearby.json) · [Recalculate from raw text](../../test_outcomes.py) · [Trace the project run](../../MCP.md#follow-a-result-after-the-agent-stops)
+
+```sh
+python3 -ESB nearby.py
+python3 -ESB outcomes.py audits/wave-peaks/9acdd1a3b669cb8c74cd2b140142d93f6aab4f8011a2ada022a6626a2e9e1746.json --mirror seankd3/science-engine=.
+```
+
+The report comes from a first-party replay using the fixed test and the same NOAA data. Its illustrative forecast covers one proposed decision. The agent staged the question and ran the archive audit in two jobs. After planning, the reader charged one 613,602-byte file. These counters exclude discovery, development and external human or model costs. A separate implementation rebuilt the pairs and averages from the raw hourly rows. No independent collection or scientific acceptance follows.
+
+**Decision.** Stop varying the matching window. The data still support between 136 and 332 hits over 365 days. Four additional definite misses would reduce the upper bound below 329. The [next test](../../public/v1/questions/wave-peaks.md) needs a new source of original observations at the requested timestamps. Until one appears, leave the question open.
 
 ## Reproduce both years
 

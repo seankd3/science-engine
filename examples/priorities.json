@@ -15,8 +15,8 @@
   ],
   "options": {
     "missing-days": {
-      "decision": "single-gap-comparison",
-      "why": "Check whether the difference persists when each gap date is compared with two nearby complete dates using the same 23 hours.",
+      "decision": "recover-missing-readings",
+      "why": "Given an additional local archive, check original missing readings against the 98 thresholds. Without a new source, omit this option.",
       "value": 12,
       "chance_percent": {
         "low": 60,
@@ -36,7 +36,7 @@
           "repo": "seankd3/science-engine",
           "kind": "next",
           "id": "wave-peaks",
-          "sha256": "dc4c489bbe6a32a331198bf22cc1fb7b690ec4866f0afc125ad1702cbae5d6ce"
+          "sha256": "bde47c8ec6368aecf6c45747b2534062ee265002ac35d2a3d8b92ceef618bd12"
         },
         {
           "repo": "seankd3/science-engine",

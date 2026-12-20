@@ -1,0 +1,13 @@
+{
+  "context_sha256": "3518b3037030cb78a26333c900c98641beda370362a8f4a8da4b7b7f74b22db7",
+  "proposal": {
+    "claim": "The negative difference did not persist. Of 133 one-gap Monterey dates in 2022, 114 had complete dates on both sides within seven days. The mean observed peak difference was +0.41 cm against those neighbors and -4.27 cm against monthly controls on the same 114 dates. The full monthly comparison was -1.51 cm.",
+    "handle": "engine-audit",
+    "locator": "Station 46042, 2022 UTC WVHT at minute 40. See audits/wave-peaks/nearby.json and the test in next/wave-peaks.json at b57c7f97c7bd992cd71d57e685259c804f42bfc6.",
+    "method": "Mask the same missing hour on the nearest complete day before and after, both within seven days in 2022. Subtract their mean peak from each observed peak. Repeat with the complete dates in the same calendar month. Give each eligible date equal weight in both comparisons.",
+    "question_sha256": "dba9a4c0a6692fdcdc88c7757aeb700f9e7890a5aec88eab618253a691c24032",
+    "source": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2022.txt.gz",
+    "uncertainty": "First-party sensitivity check using the same archive. Eight dates lacked an earlier control and eleven lacked a later control. The 228 control slots used 97 dates, one ten times. This does not establish random loss or recover the missing readings. The all-days schedule result remains unresolved."
+  },
+  "relation": null
+}
