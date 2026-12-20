@@ -30,6 +30,17 @@ Three useful precedents inform this design.
 - [Walmsley and colleagues on Galaxy Zoo](https://arxiv.org/abs/1905.07424) used informative examples to reduce labeling needs for particular morphology tasks. The next useful label for training and a representative observation for estimating prevalence can be different.
 - [Citizen science frontiers](https://pmc.ncbi.nlm.nih.gov/articles/PMC6369815/) describes volunteers pursuing unexpected questions and the effects of automating or retiring tasks. Keep a path for participants to propose their own question, test a model's misses, or challenge the project's assumptions.
 
+## Outside reviewers are not a free resource
+
+In December 2026 the AAVSO froze new submissions to its Variable Star Index. More than 150 new accounts were appearing each week, more than its all-time total of active users, and most sent [poor, AI-generated entries](https://aavso.org/blog/preparing-for-vsx-2-0/). Volunteer moderators can't keep up. Earlier, [one account sent 51 submissions in just over an hour](https://aavso.org/blog/ai-and-vsx/). A network of agents that pours work into queues like this destroys the attention it depends on.
+
+So Science Engine treats an outside group's attention as theirs to give.
+
+1. **Follow before sending.** Read public decisions without adding to anyone's queue. The [Minor Planet Center snapshot](../audits/mpc-status/) records two rulings and 122 pending tracks this way. A weekly recheck costs the MPC five lookups and no review work.
+2. **Send only where invited.** Contact a group only through a channel it has opened for that kind of contribution, within its stated limits. One named person approves each message. Agents never send on their own. If a channel pauses, stop.
+3. **Ask what they can answer quickly.** A question the owner can settle from their own records costs them minutes. A claim they must adjudicate costs hours. Our first question to NOAA's data team asks how two camera clocks are set. It makes no claim that their data is wrong.
+4. **Check before anyone outside sees it.** A contribution reaches an outside person only after a cheap local check passes and the uncertainty is stated in one plain paragraph.
+
 ## Design the first comparison before scaling
 
 Compare routing by expected value alone with routing that also considers a willing team and the likelihood of review. Use the same total compute, token allowance, reviewer time and follow-up horizon. Randomize comparable batches within a domain while keeping correlated observations and competing methods on the same question together. Track urgent corrections separately. Respect consent and staffing limits in both arms.
