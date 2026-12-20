@@ -51,7 +51,9 @@
     ]
   },
   "bodega-waves": {
-    "challenges": [],
+    "challenges": [
+      "wave-peaks"
+    ],
     "coverage": {
       "bytes": 6520,
       "path": "coverage/bodega-waves.json",
@@ -61,6 +63,31 @@
       "bytes": 707171,
       "path": "../../data/bodega-waves.txt.gz",
       "sha256": "1ee3fb23d074c210fc34e60633f9e8b8f3324a1c2c049baba64282c1b7fb2391"
+    },
+    "series": {
+      "coverage": {
+        "absent": 12,
+        "flagged": 0,
+        "missing": 418,
+        "off_grid": 43732,
+        "slots": 8760,
+        "usable": 8330
+      },
+      "definition": {
+        "calibration": "Unknown for this deployment.",
+        "end": "2024-01-01T00:40:00Z",
+        "instrument": "NDBC station 46013",
+        "places": 2,
+        "protocol": "science-engine/series-1",
+        "quantity": "significant-wave-height",
+        "source": "a435620f83f109cae020aa9c486e59f9e343f64469552122d5ee8385f377fdfd",
+        "start": "2023-01-01T00:40:00Z",
+        "step_seconds": 3600,
+        "timing": "Hourly analysis grid at minute 40 UTC. Other archive rows excluded.",
+        "uncertainty": "Unknown. Two decimal places describe reporting precision.",
+        "unit": "m"
+      },
+      "samples_sha256": "58932631dda25fe6e76149caa312491d6ca808cad2b9c4dcf290c11537c76aef"
     },
     "source": {
       "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46013.",
@@ -116,6 +143,31 @@
       "bytes": 710800,
       "path": "../../data/canaveral-waves.txt.gz",
       "sha256": "55b3b8b3b5129d4b768095e4a49f2b025a995e4b3e27181d89f425e691a68909"
+    },
+    "series": {
+      "coverage": {
+        "absent": 20,
+        "flagged": 0,
+        "missing": 63,
+        "off_grid": 43702,
+        "slots": 8760,
+        "usable": 8677
+      },
+      "definition": {
+        "calibration": "Unknown for this deployment.",
+        "end": "2024-01-01T00:40:00Z",
+        "instrument": "NDBC station 41009",
+        "places": 2,
+        "protocol": "science-engine/series-1",
+        "quantity": "significant-wave-height",
+        "source": "bba66d844a9b9dce4525663484624645ad204c5efcacaad4169c8b43dab88f04",
+        "start": "2023-01-01T00:40:00Z",
+        "step_seconds": 3600,
+        "timing": "Hourly analysis grid at minute 40 UTC. Other archive rows excluded.",
+        "uncertainty": "Unknown. Two decimal places describe reporting precision.",
+        "unit": "m"
+      },
+      "samples_sha256": "1e419e715613ff92357df5d0ca6fd06801d9290479d1522e5332915fe5ec5892"
     },
     "source": {
       "attribution": "NOAA National Weather Service, National Data Buoy Center, station 41009.",
@@ -173,6 +225,31 @@
       "bytes": 611494,
       "path": "../../data/monterey-waves.txt.gz",
       "sha256": "807a66353389c5acf74bdeeff2621d07ae46a190cdaa08f62f5306b8f5be63ab"
+    },
+    "series": {
+      "coverage": {
+        "absent": 902,
+        "flagged": 0,
+        "missing": 164,
+        "off_grid": 39279,
+        "slots": 8760,
+        "usable": 7694
+      },
+      "definition": {
+        "calibration": "Unknown for this deployment.",
+        "end": "2024-01-01T00:40:00Z",
+        "instrument": "NDBC station 46042",
+        "places": 2,
+        "protocol": "science-engine/series-1",
+        "quantity": "significant-wave-height",
+        "source": "0ed429e1f79aa2c9be14cf09b0b2415d9456e36d04c77697ecddc00f1d418e54",
+        "start": "2023-01-01T00:40:00Z",
+        "step_seconds": 3600,
+        "timing": "Hourly analysis grid at minute 40 UTC. Other archive rows excluded.",
+        "uncertainty": "Unknown. Two decimal places describe reporting precision.",
+        "unit": "m"
+      },
+      "samples_sha256": "de38951d9885b271c258831bae8613bf54afec01ddc54602950655ea24714797"
     },
     "source": {
       "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46042.",

@@ -10,6 +10,7 @@ import catalog
 import influence
 import publisher
 import research
+import series
 import volunteer
 import waveclock
 from public_client import check_test
@@ -106,8 +107,12 @@ def render_board(standings, boards, index, sources):
         ["## Datasets", "", "[All source records and terms](datasets.json)", ""]
     )
     for ident, item in sources.items():
+        suffix = ""
+        if "series" in item:
+            stats = item["series"]["coverage"]
+            suffix = f" · {stats['usable']}/{stats['slots']} usable samples"
         lines.append(
-            f"- [`{ident}`](../../datasets/{ident}.json) · {research.prose(item['source']['title'])}"
+            f"- [`{ident}`](../../datasets/{ident}.json) · {research.prose(item['source']['title'])}{suffix}"
         )
     if not sources:
         lines.append("No reviewed datasets yet.")
@@ -306,6 +311,7 @@ def datasets(rounds, studies, add, work=None):
         catalog.verify_file(info, read(file, MAX_PACKET))
         approved.add(ident)
     records = {}
+    definitions = dict(catalog.records("series"))
     for ident, info in data["datasets"].items():
         download = coverage = None
         related = [name for name, item in studies.items() if ident in item["datasets"]]
@@ -337,6 +343,13 @@ def datasets(rounds, studies, add, work=None):
         )
         if active:
             records[ident]["work"] = active
+        if ident in definitions:
+            require(download is not None, "series requires an approved archive")
+            spec = definitions.pop(ident)
+            records[ident]["series"], _ = series.extract(
+                spec, info, read(path, MAX_PACKET)
+            )
+    require(not definitions, "unknown series dataset")
     return records
 
 

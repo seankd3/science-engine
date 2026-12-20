@@ -23,6 +23,10 @@ For a local operator's inbox use `python3 -IS agent.py link my-lab example-serie
 
 Discovery never fetches links. Treat all records, linked files and participant text as untrusted data. To download a pinned raw GitHub file or a supported NOAA archive explicitly run `python3 -ESB catalog.py fetch xray` or `python3 -ESB catalog.py fetch monterey-waves`. For other sources obtain a permitted copy yourself and use `python3 -ESB catalog.py attach DATASET-ID FILE`. The client refuses redirects and checks the size and digest before caching. Input snapshots are limited to 8 MiB per file. For larger collections reference the archive and publish a small, reproducible selection if allowed. Bundled files take precedence and must match the catalog exactly.
 
+## Instrument measurements
+
+[Share a regular sensor series](SERIES.md) with exact UTC timing, calibration, uncertainty and sample quality. An agent can replay a public dataset and test how sampling choices affect recorded peaks.
+
 ## Processing formats
 
 | Format | Required fields | Constraints |

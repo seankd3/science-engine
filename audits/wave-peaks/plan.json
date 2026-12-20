@@ -1,0 +1,15 @@
+{
+  "question": "Would four equally spaced readings per day preserve the highest hourly significant wave height within 25 cm on at least 90% of complete days at all three stations in 2023?",
+  "datasets": [
+    "monterey-waves",
+    "bodega-waves",
+    "canaveral-waves"
+  ],
+  "grid": "Hourly at minute 40 UTC, January through December. A complete day has 24 valid readings.",
+  "block": 24,
+  "stride": 6,
+  "tolerance_ticks": 25,
+  "rule": "For each common start offset 0 through 5, report every station separately. Count ties at 25 cm as within tolerance. A schedule qualifies if every station has at least one complete day and no more than one tenth of its complete days exceed tolerance. Never round before comparing. Report all six offsets. With zero complete days, a station is unevaluable.",
+  "limits": "Exploratory description of these archives. The historical series were already public and used for other tasks. The tolerance and 90 percent target are illustrative design choices. No claim about unobserved peaks, gaps or future years.",
+  "exploratory_extension": "After checking equal spacing, search all choices of four fixed UTC hours. Rank by highest minimum fraction of complete days within tolerance across stations, then most hits in total, then earliest tuple. If no choice qualifies, try sizes 5 through 8, stopping after evaluating the first successful size. Report the number qualifying and the first qualifying tuple in lexicographic order. This search uses the evaluation data."
+}

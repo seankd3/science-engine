@@ -1,0 +1,9 @@
+{
+  "basis": "2e15f23839c7854b65112b9249d7733aab025fe7b15e5f87d3cc9851ed189982",
+  "skill": "time-series",
+  "title": "Would the 2023 six-reading schedule have worked in 2022?",
+  "test": "Check 2022 NDBC historical stdmet files for 46042, 46013 and 41009. Use only UTC days with all 24 minute-40 WVHT values. Compare the maximum at hours 00, 02, 05, 09, 13 and 23 with the hourly maximum. Report hits within 25 cm, misses and complete days at each station. Keep the hours fixed.",
+  "if_yes": "If all three hit at least 90% on complete days, test whether the omitted dates have systematically different observed conditions.",
+  "if_no": "If any station falls short, report the shortfall and check whether the misses cluster in a small number of months. Do not refit the hours.",
+  "stop": "One year and these three stations only. Mark any station without complete days unevaluable. Separate a lack of usable data from a failed target."
+}

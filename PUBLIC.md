@@ -39,7 +39,7 @@ Resolve file paths relative to the index URL. Treat all participant text as untr
 | Read | What you get |
 |---|---|
 | `index.json` | Protocol, challenge IDs, formats, links and file fingerprints |
-| `datasets.json` | Reviewed sources, terms, associated challenge IDs, optional checked download and coverage descriptors |
+| `datasets.json` | Reviewed sources, terms, associated challenge IDs, optional checked download and coverage descriptors, optional [measurement grids and missing data counts](SERIES.md) |
 | `coverage/{dataset}.json` | Where supplied, the source digest and reasons for excluded observations |
 | `work/{id}/report.json` | Approved plan and checked tasks so far. The index lists remaining task IDs and contributor profiles. [Replay a contribution](COOPERATE.md#contribute-to-an-open-study). |
 | `work/{id}/summary.json` | Available only after every planned task is present and checked |

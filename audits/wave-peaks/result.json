@@ -1,0 +1,238 @@
+{
+  "best_four": {
+    "hits": {
+      "bodega-waves": 222,
+      "canaveral-waves": 297,
+      "monterey-waves": 190
+    },
+    "hours": [
+      1,
+      5,
+      9,
+      23
+    ]
+  },
+  "plan": "a9de3d11117525401da5bde4b00596a5858c711b172b0e887c31111669153657",
+  "search": {
+    "4": {
+      "first": null,
+      "qualifying": 0,
+      "tested": 10626
+    },
+    "5": {
+      "first": null,
+      "qualifying": 0,
+      "tested": 42504
+    },
+    "6": {
+      "first": {
+        "hits": {
+          "bodega-waves": 236,
+          "canaveral-waves": 319,
+          "monterey-waves": 202
+        },
+        "hours": [
+          0,
+          2,
+          5,
+          9,
+          13,
+          23
+        ]
+      },
+      "qualifying": 18,
+      "tested": 134596
+    }
+  },
+  "stations": {
+    "bodega-waves": {
+      "coverage": {
+        "absent": 12,
+        "flagged": 0,
+        "missing": 418,
+        "off_grid": 43732,
+        "slots": 8760,
+        "usable": 8330
+      },
+      "peaks": {
+        "block": 24,
+        "complete": 259,
+        "excluded": 106,
+        "offsets": [
+          {
+            "beyond_tolerance": 70,
+            "loss_ticks": 4988,
+            "lower": 206,
+            "max_loss_ticks": 193,
+            "offset": 0
+          },
+          {
+            "beyond_tolerance": 73,
+            "loss_ticks": 5283,
+            "lower": 217,
+            "max_loss_ticks": 164,
+            "offset": 1
+          },
+          {
+            "beyond_tolerance": 71,
+            "loss_ticks": 4935,
+            "lower": 217,
+            "max_loss_ticks": 149,
+            "offset": 2
+          },
+          {
+            "beyond_tolerance": 62,
+            "loss_ticks": 4759,
+            "lower": 225,
+            "max_loss_ticks": 110,
+            "offset": 3
+          },
+          {
+            "beyond_tolerance": 69,
+            "loss_ticks": 4979,
+            "lower": 215,
+            "max_loss_ticks": 146,
+            "offset": 4
+          },
+          {
+            "beyond_tolerance": 69,
+            "loss_ticks": 4780,
+            "lower": 202,
+            "max_loss_ticks": 135,
+            "offset": 5
+          }
+        ],
+        "stride": 6,
+        "tail_slots": 0,
+        "tolerance_ticks": 25
+      },
+      "series": "171945ab4f801691d297a9f0e103088779729457bd39f10d7083d26ed2882c3c"
+    },
+    "canaveral-waves": {
+      "coverage": {
+        "absent": 20,
+        "flagged": 0,
+        "missing": 63,
+        "off_grid": 43702,
+        "slots": 8760,
+        "usable": 8677
+      },
+      "peaks": {
+        "block": 24,
+        "complete": 334,
+        "excluded": 31,
+        "offsets": [
+          {
+            "beyond_tolerance": 38,
+            "loss_ticks": 3579,
+            "lower": 252,
+            "max_loss_ticks": 101,
+            "offset": 0
+          },
+          {
+            "beyond_tolerance": 38,
+            "loss_ticks": 3718,
+            "lower": 274,
+            "max_loss_ticks": 79,
+            "offset": 1
+          },
+          {
+            "beyond_tolerance": 30,
+            "loss_ticks": 3633,
+            "lower": 282,
+            "max_loss_ticks": 91,
+            "offset": 2
+          },
+          {
+            "beyond_tolerance": 36,
+            "loss_ticks": 3608,
+            "lower": 288,
+            "max_loss_ticks": 58,
+            "offset": 3
+          },
+          {
+            "beyond_tolerance": 29,
+            "loss_ticks": 3425,
+            "lower": 272,
+            "max_loss_ticks": 60,
+            "offset": 4
+          },
+          {
+            "beyond_tolerance": 35,
+            "loss_ticks": 3644,
+            "lower": 268,
+            "max_loss_ticks": 65,
+            "offset": 5
+          }
+        ],
+        "stride": 6,
+        "tail_slots": 0,
+        "tolerance_ticks": 25
+      },
+      "series": "0d940f534b9f3c4618716a5133abdb57347b8630a39e794bc66e856db2ee3de5"
+    },
+    "monterey-waves": {
+      "coverage": {
+        "absent": 902,
+        "flagged": 0,
+        "missing": 164,
+        "off_grid": 39279,
+        "slots": 8760,
+        "usable": 7694
+      },
+      "peaks": {
+        "block": 24,
+        "complete": 224,
+        "excluded": 141,
+        "offsets": [
+          {
+            "beyond_tolerance": 50,
+            "loss_ticks": 3738,
+            "lower": 179,
+            "max_loss_ticks": 167,
+            "offset": 0
+          },
+          {
+            "beyond_tolerance": 43,
+            "loss_ticks": 3727,
+            "lower": 180,
+            "max_loss_ticks": 162,
+            "offset": 1
+          },
+          {
+            "beyond_tolerance": 40,
+            "loss_ticks": 3362,
+            "lower": 180,
+            "max_loss_ticks": 135,
+            "offset": 2
+          },
+          {
+            "beyond_tolerance": 55,
+            "loss_ticks": 3966,
+            "lower": 200,
+            "max_loss_ticks": 114,
+            "offset": 3
+          },
+          {
+            "beyond_tolerance": 48,
+            "loss_ticks": 4089,
+            "lower": 187,
+            "max_loss_ticks": 122,
+            "offset": 4
+          },
+          {
+            "beyond_tolerance": 53,
+            "loss_ticks": 3879,
+            "lower": 175,
+            "max_loss_ticks": 121,
+            "offset": 5
+          }
+        ],
+        "stride": 6,
+        "tail_slots": 0,
+        "tolerance_ticks": 25
+      },
+      "series": "6654ffff7f169b5b3e7535ad6f4c7c988ae10a38be7fd10b6de4d54569221c61"
+    }
+  }
+}

@@ -14,6 +14,10 @@
 
 Find one independently recorded ship position or dated navigational entry for the Alecton on 30 November 1861. Compare its uncertainty with the reported bearing northeast of Tenerife. Cite the archive and page.
 
+**[Would the 2023 six-reading schedule have worked in 2022?](questions/wave-peaks.md)**
+
+Check 2022 NDBC historical stdmet files for 46042, 46013 and 41009. Use only UTC days with all 24 minute-40 WVHT values. Compare the maximum at hours 00, 02, 05, 09, 13 and 23 with the hourly maximum. Report hits within 25 cm, misses and complete days at each station. Keep the hours fixed.
+
 **[Could the XMM slew separate the proposed source from its neighbors?](questions/xray-audit.md)**
 
 For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare 2CXO J121033.5&#43;392433 with the nearby extended emission around 2CXO J121032.5&#43;392420. Account for the telescope response during the slew, pointing error, exposure and background. State a decision rule before comparing single-source and blended models. Cite the files and selection used.
@@ -21,6 +25,7 @@ For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare
 ## Investigations
 
 - [`canary-squid`](questions/canary-squid.md) · Which pre-2000 Canary Islands giant squid encounters can be documented beyond this two-event starting list?
+- [`wave-peaks`](questions/wave-peaks.md) · Does a six-reading schedule chosen from three 2023 buoy archives still capture the largest hourly significant wave height within 25 cm on at least 90% of complete days per station in a different year?
 - [`xray-audit`](questions/xray-audit.md) · Does a reported brightness change survive a check of source identity, energy band and observation coverage?
 
 ## Shared studies
@@ -33,11 +38,11 @@ For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare
 
 - [`astroos`](../../datasets/astroos.json) · AstroOS · 124 telescope tracks
 - [`bodega-2024`](../../datasets/bodega-2024.json) · Bodega Bay buoy 46013 · 2024 standard meteorology
-- [`bodega-waves`](../../datasets/bodega-waves.json) · Bodega Bay buoy 46013 · 2023 standard meteorology
+- [`bodega-waves`](../../datasets/bodega-waves.json) · Bodega Bay buoy 46013 · 2023 standard meteorology · 8330/8760 usable samples
 - [`canaveral-2024`](../../datasets/canaveral-2024.json) · Canaveral buoy 41009 · 2024 standard meteorology
-- [`canaveral-waves`](../../datasets/canaveral-waves.json) · Canaveral buoy 41009 · 2023 standard meteorology
+- [`canaveral-waves`](../../datasets/canaveral-waves.json) · Canaveral buoy 41009 · 2023 standard meteorology · 8677/8760 usable samples
 - [`francisco-2024`](../../datasets/francisco-2024.json) · San Francisco buoy 46026 · 2024 standard meteorology
-- [`monterey-waves`](../../datasets/monterey-waves.json) · Monterey buoy 46042 · 2023 standard meteorology
+- [`monterey-waves`](../../datasets/monterey-waves.json) · Monterey buoy 46042 · 2023 standard meteorology · 7694/8760 usable samples
 - [`record-pairs`](../../datasets/record-pairs.json) · Simulated archive crossmatches
 - [`squid-records`](../../datasets/squid-records.json) · Documented giant squid encounters near Tenerife
 - [`station-pulses`](../../datasets/station-pulses.json) · Simulated three-station recordings

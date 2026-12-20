@@ -20,9 +20,9 @@
     }
   },
   "datasets": {
-    "bytes": 12135,
+    "bytes": 14913,
     "path": "datasets.json",
-    "sha256": "88fc4fe4878f41a5f6681078354f4de690a3150fe1743c3e5dadcb788e06db36"
+    "sha256": "18e750d7d0fa50e09966cb7297c3c3e4ce27ca1dfcc5326dba3c27480b403c8c"
   },
   "guide": "../../CONTRIBUTING.md",
   "leaderboard": {
@@ -55,6 +55,30 @@
         "bytes": 4401,
         "path": "questions/canary-squid.json",
         "sha256": "deb8fd2b1ae97a92bb81d4a578230eab56d4d4207b808eceb9a04163e2a7f015"
+      }
+    },
+    "wave-peaks": {
+      "context_sha256": "3518b3037030cb78a26333c900c98641beda370362a8f4a8da4b7b7f74b22db7",
+      "dataset": "bodega-waves",
+      "guide": {
+        "bytes": 2813,
+        "path": "questions/wave-peaks.md",
+        "sha256": "d46b64c77dbd9d1c73443ae0b0a41ad9b8e66f8c567909007bafa6a2c6552249"
+      },
+      "next": {
+        "basis": "2e15f23839c7854b65112b9249d7733aab025fe7b15e5f87d3cc9851ed189982",
+        "if_no": "If any station falls short, report the shortfall and check whether the misses cluster in a small number of months. Do not refit the hours.",
+        "if_yes": "If all three hit at least 90% on complete days, test whether the omitted dates have systematically different observed conditions.",
+        "skill": "time-series",
+        "stop": "One year and these three stations only. Mark any station without complete days unevaluable. Separate a lack of usable data from a failed target.",
+        "test": "Check 2022 NDBC historical stdmet files for 46042, 46013 and 41009. Use only UTC days with all 24 minute-40 WVHT values. Compare the maximum at hours 00, 02, 05, 09, 13 and 23 with the hourly maximum. Report hits within 25 cm, misses and complete days at each station. Keep the hours fixed.",
+        "title": "Would the 2023 six-reading schedule have worked in 2022?"
+      },
+      "question": "Does a six-reading schedule chosen from three 2023 buoy archives still capture the largest hourly significant wave height within 25 cm on at least 90% of complete days per station in a different year?",
+      "report": {
+        "bytes": 2358,
+        "path": "questions/wave-peaks.json",
+        "sha256": "2e15f23839c7854b65112b9249d7733aab025fe7b15e5f87d3cc9851ed189982"
       }
     },
     "xray-audit": {

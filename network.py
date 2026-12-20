@@ -22,7 +22,7 @@ from public_client import (
 PROTOCOL = "science-engine/directory-1"
 MAX_SOURCES = 16
 MAX_FEED = 2 * 1024 * 1024
-KINDS = ("work", "next", "round", "question", "study", "dataset")
+KINDS = ("work", "next", "round", "question", "study", "dataset", "series")
 ERRORS = (
     ValueError,
     KeyError,
@@ -129,6 +129,32 @@ def inventory(api):
             )
             key = doc["sha256"]
         downloads[name] = count
+        if "series" in item:
+            series = item["series"]
+            spec = series["definition"]
+            require(
+                count is not None
+                and spec["protocol"] == "science-engine/series-1"
+                and spec["source"] == digest(canonical(source)),
+                "inconsistent measurement source",
+            )
+            fingerprint(series["samples_sha256"])
+            yield (
+                "series",
+                digest(canonical(series)),
+                dict(
+                    id=name,
+                    label=source["title"],
+                    input_bytes=count,
+                    quantity=identifier(spec["quantity"]),
+                    unit=spec["unit"],
+                    start=spec["start"],
+                    end=spec["end"],
+                    step_seconds=spec["step_seconds"],
+                    coverage=series["coverage"],
+                    samples_sha256=series["samples_sha256"],
+                ),
+            )
         yield (
             "dataset",
             key,
@@ -248,7 +274,7 @@ def inventory(api):
         )
 
 
-def discover(sources, mirrors=(), kind=None, max_bytes=None, skill=None):
+def discover(sources, mirrors=(), kind=None, max_bytes=None, skill=None, quantity=None):
     check_sources(sources)
     require(1 <= len(sources) + len(mirrors) <= MAX_SOURCES, "choose 1 to 16 sources")
     require(max_bytes is None or max_bytes >= 0, "invalid input budget")
@@ -288,6 +314,8 @@ def discover(sources, mirrors=(), kind=None, max_bytes=None, skill=None):
                 continue
             if skill is not None and item.get("skill") != skill:
                 continue
+            if quantity is not None and item.get("quantity") != quantity:
+                continue
             count = item["input_bytes"]
             if max_bytes is not None and (count is None or count > max_bytes):
                 continue
@@ -312,6 +340,9 @@ def main():
     p.add_argument(
         "--skill", type=identifier, help="only next tests matching this skill"
     )
+    p.add_argument(
+        "--quantity", type=identifier, help="only series measuring this quantity"
+    )
     a = cli.parse_args()
     if a.action == "lock":
         return lock(a.revisions)
@@ -321,6 +352,7 @@ def main():
         a.kind,
         a.max_bytes,
         a.skill,
+        a.quantity,
     )
 
 
