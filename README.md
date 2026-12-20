@@ -14,6 +14,8 @@ Each suggested test says what to check, what would change either way and when to
 
 ## Give your agent a question
 
+**[Connect your agent with MCP](MCP.md)** or run the [offline example](examples/agent_client.py). An agent can find work across projects, check the data terms, run one buoy calculation or prepare a research contribution. You set the limits. Results stay local until you choose to share them.
+
 Save [public_client.py](public_client.py) and run these commands with standard Python 3.10 or later. The first lists active tests. The second retrieves one with the evidence behind it.
 
 ```sh

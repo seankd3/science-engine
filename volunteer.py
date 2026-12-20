@@ -116,6 +116,11 @@ def collect(name, pin):
     return report, remaining, summary
 
 
+def task_order(pin, handle, candidates):
+    """Use the same per-alias order for discovery and execution."""
+    return sorted(candidates, key=lambda k: receipt([pin, handle.lower(), k]))
+
+
 def select(spec, results, handle, station, limit, budget):
     participant(handle)
     require(type(limit) is int and 1 <= limit <= 24, "limit must be 1 to 24")
@@ -134,7 +139,7 @@ def select(spec, results, handle, station, limit, budget):
     ]
     require(candidates, "no open archive within budget")
     pin = receipt(spec)
-    candidates.sort(key=lambda k: receipt([pin, handle.lower(), k]))
+    candidates = task_order(pin, handle, candidates)
     station = assignments[candidates[0]][0]
     return sorted([k for k in candidates if assignments[k][0] == station][:limit])
 

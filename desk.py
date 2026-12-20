@@ -1,0 +1,356 @@
+"""A bounded workspace for an agent, with no authority to submit or run publisher code."""
+
+import sqlite3
+import tempfile
+from pathlib import Path
+
+import allocate
+import catalog
+import network
+import repeat
+import research
+import returns
+import volunteer
+import watch
+from roundcheck import MAX_ANSWER, MAX_PACKET, encode, fields, read, receipt, text
+from verify import load, require, sha
+
+
+def save(path, value):
+    """Publish complete bytes once even when two local agents race."""
+    import os
+
+    raw = encode(value)
+    require(len(raw) <= MAX_ANSWER, "record too large")
+    with tempfile.NamedTemporaryFile(dir=path.parent) as staged:
+        staged.write(raw)
+        staged.flush()
+        try:
+            os.link(staged.name, path)
+        except FileExistsError:
+            require(read(path, MAX_ANSWER) == raw, "a different return already exists")
+
+
+class Desk:
+    def __init__(self, sources, folder, handle, budget, jobs):
+        volunteer.participant(handle)
+        require(1 <= jobs <= 64, "choose a limit of 1 to 64 jobs")
+        require(1 <= len(sources) <= network.MAX_SOURCES, "choose 1 to 16 projects")
+        self.handle = handle
+        self.folder = folder.resolve() / handle.lower()
+        self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+        require(not self.folder.is_symlink(), "unsafe workspace")
+        self.budget = budget
+        self.jobs = jobs
+        self.db = sqlite3.connect(":memory:", check_same_thread=False)
+        watch.setup(self.db)
+        self.choices = {}
+        self.previews = {}
+        self.unavailable = []
+        self.sources = sources
+        self.loaded = False
+
+    def discover(self):
+        if self.loaded:
+            return
+        for source in self.sources:
+            try:
+                api = watch.Reader(self.db, budget=self.budget, **source)
+                offers = {}
+                feed = load(api.datasets())
+                for kind, pin, item in network.inventory(api):
+                    if kind not in ("next", "work", "repeat"):
+                        continue
+                    text(item["label"])
+                    if kind == "work":
+                        item["skill"] = "wave-clock"
+                        pending = api.index["work"][item["id"]]["open"]
+                        item["task"] = volunteer.task_order(
+                            item["study"],
+                            self.handle,
+                            [k for k in pending if k.startswith(item["dataset"] + ".")],
+                        )[0]
+                        size = feed[item["dataset"]]["download"]["bytes"]
+                    else:
+                        size = item["input_bytes"] if kind == "repeat" else 0
+                    item["job"] = (
+                        receipt([pin, item["task"]]) if kind == "work" else pin
+                    )
+                    network.identifier(item["skill"])
+                    choice = receipt([api.repo, api.head, kind, item["id"], pin])
+                    offers[choice] = (api, kind, pin, item, size)
+                self.choices.update(offers)
+            except network.ERRORS:
+                self.unavailable.append(source["repo"])
+        self.loaded = True
+
+    def status(self):
+        return dict(
+            jobs_left=self.jobs,
+            bytes_left=self.budget.left,
+            reads_left=self.budget.remaining,
+            unavailable=self.unavailable,
+        )
+
+    def find(self, kind=None, skill=None, offset=0):
+        self.discover()
+        require(
+            kind in (None, "next", "repeat", "work")
+            and type(offset) is int
+            and offset >= 0,
+            "invalid selection",
+        )
+        rows = []
+        for choice, (api, k, pin, item, size) in self.choices.items():
+            if (kind and k != kind) or (skill and item["skill"] != skill):
+                continue
+            rows.append(
+                dict(
+                    choice=choice,
+                    project=api.repo,
+                    id=item["id"],
+                    kind=k,
+                    skill=item["skill"],
+                    title=item["label"],
+                    archive_bytes=size,
+                    station=item.get("dataset") if k == "work" else None,
+                    local=self.state(item["job"]),
+                )
+            )
+        rows.sort(key=lambda row: (row["archive_bytes"], row["choice"]))
+        return dict(
+            total=len(rows),
+            items=rows[offset : offset + 10],
+            next_offset=offset + 10 if offset + 10 < len(rows) else None,
+            **self.status(),
+        )
+
+    def state(self, pin):
+        folder = self.folder / pin
+        require(not folder.is_symlink(), "unsafe job path")
+        if not folder.exists():
+            return "new"
+        if not (folder / "ready.json").is_file():
+            return "incomplete"
+        return "returned" if (folder / "result.json").is_file() else "started"
+
+    def describe(self, choice):
+        require(choice in self.choices, "select a choice from find_work")
+        api, kind, pin, item, size = self.choices[choice]
+        name = item["id"]
+        feed = load(api.datasets())
+        if kind == "repeat":
+            # No comparison data or proposal text in the worker's context.
+            task, _, _ = repeat.open_task(api, name, pin)
+            sources = {k: feed[k]["source"] for k in task["inputs"]}
+            brief = dict(
+                method=task["method"],
+                measures=task["measures"],
+                action="Stage the original inputs. Calculate independently and return exact integers.",
+            )
+        else:
+            target, _ = allocate.resolve(api, (kind, name, pin), item)
+            key = item["dataset"]
+            sources = {key: catalog.dataset(feed[key]["source"])}
+            if kind == "next":
+                project = load(api.question(name))["context"]["project"]
+                brief = dict(
+                    test=target["test"],
+                    acceptance=project["acceptance"],
+                    limits=project["limits"],
+                    action="Stage an evidence report. Any outside research needs separate permission and resources.",
+                )
+            else:
+                require(size == target["archive_bytes"], "changed archive size")
+                brief = dict(
+                    station=key,
+                    task=item["task"],
+                    open_tasks=len(target["tasks"]),
+                    action="Run and check one open UTC hour locally with the built-in wave worker.",
+                )
+        preview = dict(
+            choice=choice,
+            project=api.repo,
+            index=api.head,
+            kind=kind,
+            id=name,
+            selection=pin,
+            title=item["label"],
+            archive_bytes=size,
+            sources=sources,
+            **brief,
+        )
+        ticket = receipt(preview)
+        self.previews[ticket] = choice
+        return dict(
+            **preview, ticket=ticket, local=self.state(item["job"]), **self.status()
+        )
+
+    def selected(self, ticket):
+        require(ticket in self.previews, "describe this choice first")
+        return self.choices[self.previews[ticket]]
+
+    def stage(self, api, kind, pin, item, size, folder):
+        name = item["id"]
+        origin = dict(
+            project=api.repo,
+            index=api.head,
+            id=name,
+            kind=kind,
+            selection=pin,
+            handle=self.handle,
+        )
+        if kind == "repeat":
+            repeat.fetch(api, name, folder / "worker", size, pin)
+        elif kind == "next":
+            (folder / "worker").mkdir(mode=0o700)
+            (folder / "worker" / "question.json").write_bytes(api.next_tests(name))
+        else:
+            batch, detail = volunteer.run(
+                api, name, item["study"], self.handle, item["dataset"], 1, size
+            )
+            require(batch[0]["task"] == item["task"], "assigned hour changed")
+            save(folder / "result.json", batch)
+            origin["batch"] = detail
+        save(folder / "ready.json", origin)
+
+    def start(self, ticket):
+        api, kind, pin, item, size = self.selected(ticket)
+        folder = self.folder / item["job"]
+        state = self.state(item["job"])
+        require(
+            state != "incomplete",
+            "unfinished local job, inspect the workspace before retrying",
+        )
+        if state == "new":
+            require(self.jobs > 0, "job limit reached")
+            require(size < self.budget.left, "insufficient remaining read budget")
+            folder.mkdir(mode=0o700)
+            self.jobs -= 1
+            try:
+                with tempfile.TemporaryDirectory(dir=self.folder) as stage:
+                    self.stage(api, kind, pin, item, size, Path(stage))
+                    Path(stage).replace(folder)
+            except Exception:
+                folder.rmdir()
+                raise
+        record, inline = self.verify_local(api, kind, pin, item, size)
+        result = dict(
+            origin=record,
+            local=self.state(item["job"]),
+            reused=state != "new",
+            **self.status(),
+        )
+        if kind == "work":
+            result["file"] = str(folder / "result.json")
+        else:
+            result["worker"] = str(folder / "worker")
+            if inline:
+                result["csv"] = inline
+        return result
+
+    def verify_local(self, api, kind, pin, item, size):
+        """A later session may see a different local file under an old name."""
+        folder = self.folder / item["job"]
+        record = load(read(folder / "ready.json", MAX_ANSWER))
+        require(
+            record["selection"] == pin
+            and record["kind"] == kind
+            and record["handle"] == self.handle,
+            "job identity differs",
+        )
+        worker = folder / "worker"
+        require(not worker.is_symlink(), "unsafe worker folder")
+        inline = {}
+        if kind == "repeat":
+            task, feed, _ = repeat.open_task(api, item["id"], pin)
+            packet, _ = repeat.packet(task, feed, pin)
+            require(
+                encode(load(read(worker / "task.json", MAX_ANSWER))) == encode(packet),
+                "changed worker task",
+            )
+            small = size <= 4096 and all(
+                feed[k]["source"]["format"] == "csv" for k in task["inputs"]
+            )
+            for key, description in packet["sources"].items():
+                source = description["source"]
+                raw = read(worker / description["file"], source["bytes"])
+                require(
+                    len(raw) == source["bytes"] and sha(raw) == source["sha256"],
+                    "changed worker input",
+                )
+                if small:
+                    inline[key] = raw.decode("utf-8", errors="replace")
+        elif kind == "next":
+            expected = api.next_tests(item["id"])
+            require(
+                read(worker / "question.json", len(expected)) == expected,
+                "changed question packet",
+            )
+        else:
+            raw = read(folder / "result.json", MAX_ANSWER)
+            batch = load(raw)
+            require(
+                type(batch) is list
+                and len(batch) == 1
+                and batch[0]["task"] == item["task"]
+                and batch[0]["handle"] == self.handle
+                and batch[0]["study"] == item["study"]
+                and raw == encode(batch)
+                and receipt(batch[0]) == record["batch"]["receipts"][item["task"]],
+                "changed wave calculation",
+            )
+        return record, inline
+
+    def finish(self, ticket, answer):
+        api, kind, pin, item, size = self.selected(ticket)
+        require(kind != "work", "wave task already produces a checked file")
+        require(
+            self.state(item["job"]) in ("started", "returned"), "start this task first"
+        )
+        folder = self.folder / pin
+        name = item["id"]
+        self.verify_local(api, kind, pin, item, size)
+        if kind == "repeat":
+            fields(answer, {"method", "exposure", "results", "limitations"})
+            entry = dict(
+                protocol=returns.PROTOCOL,
+                handle=self.handle,
+                limitations=answer["limitations"],
+                answer=dict(
+                    check=pin,
+                    method=answer["method"],
+                    exposure=answer["exposure"],
+                    results=answer["results"],
+                ),
+            )
+            detail = returns.inspect(api, name, entry)
+        else:
+            fields(
+                answer,
+                {"claim", "method", "source", "locator", "uncertainty", "relation"},
+            )
+            report = load(api.question(name))
+            spec = report["context"]
+            proposal = {k: v for k, v in answer.items() if k != "relation"}
+            proposal.update(question_sha256=spec["question_sha256"], handle=self.handle)
+            entry = dict(
+                context_sha256=receipt(spec),
+                proposal=proposal,
+                relation=answer["relation"],
+            )
+            token = receipt(entry)
+            require(token not in report["proposals"], "proposal already published")
+            report["proposals"][token] = entry
+            report["summary"] = research.summarize(
+                spec, report["proposals"], report["decisions"]
+            )
+            require(len(encode(report)) <= MAX_PACKET, "question is full")
+            detail = dict(receipt=token, path=f"observations/{name}/{token}.json")
+        save(folder / "result.json", entry)
+        return dict(
+            **detail,
+            file=str(folder / "result.json"),
+            status="Local draft only. Review permissions and evidence before sharing.",
+            **self.status(),
+        )
