@@ -42,7 +42,7 @@ For example, changing one complete Monterey reading calls for a check of its day
 3. **After the attempt**, return a small data artifact and a precise check. Keep the raw input with its owner where appropriate. Publish only authorized records. A private result should say who could inspect it and what an outside reader cannot verify.
 4. **After review**, tell the contributor what changed, what failed to settle and who used the result. A correction can earn credit even when the original work belonged to the same person. Preserve disputes and withdrawals on the same profile.
 
-The [four local tools](../MCP.md) already handle discovery, inspection, bounded staging and local drafts. Human decisions, public sharing and authority over an instrument remain separate. An agent may suggest a measurement. Its task description grants no permission to operate a sensor.
+The [local tools](../MCP.md) already handle discovery, inspection, bounded staging and local drafts. Human decisions, public sharing and authority over an instrument remain separate. An agent may suggest a measurement. Its task description grants no permission to operate a sensor.
 
 ## A small, falsifiable test of cost
 
@@ -52,7 +52,7 @@ Open the Monterey sensor audit and the `monterey-gaps` and `monterey-matched` ch
 python3 -ESB -m unittest test_desk.DeskTest.test_shared_archive_distinct_questions
 ```
 
-This tests **execution in a shared session**. The [portfolio planner](../ALLOCATE.md) still budgets cold reads for separately executable tasks. Keep that conservative estimate across different machines. Only condition a discount on verified access to a common cache. Do not send a worker that saw the audit to perform a supposedly blind comparison.
+This tests **execution in a shared session**. The [session planner](../MCP.md#let-the-agent-choose) now anticipates reuse through the final answer checks. The [standalone planner](../ALLOCATE.md) budgets cold reads for separately executable tasks. Keep that conservative estimate across different machines. Only condition a discount on verified access to a common cache. Do not send a worker that saw the audit to perform a supposedly blind comparison.
 
 ## Which test deserves the next hour?
 

@@ -10,6 +10,12 @@ python3 -ESB allocate.py examples/priorities.json --mirror seankd3/science-engin
 
 Drop the mirror argument to read the current public project. A later release can retire an option. For reproducible online reads, supply `--locked FILE` from [network.py lock](NETWORK.md). Give exactly one location for each publisher named in the policy. Repeat `--mirror OWNER/REPO=PATH` for multiple offline projects. Keep your policy, reservations and agent logs private.
 
+## Choose the scope
+
+Use this file-based planner for separate workers. Each selected archive gets a full transfer allowance. A work item covers all remaining hours at a station. A plan can be reviewed and reserved locally.
+
+For one agent sharing a cache, [use `plan_work`](MCP.md#let-the-agent-choose). It accepts tickets for the jobs the agent actually inspected. A work ticket covers one hour. The calculation includes remaining network reads through the answer check, discounts shared files, and excludes jobs with saved results. Both planners use the same objective, decision conflicts, alternative portfolios and sensitivity calculation.
+
 ## Read the tradeoff
 
 The [example](examples/priorities.json) uses public research records. **Values, probabilities, skills and effort estimates are illustrative.** Archive sizes come from published metadata. These numbers confer no scientific credit.

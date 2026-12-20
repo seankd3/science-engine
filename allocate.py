@@ -37,25 +37,18 @@ def costs(row):
         )
 
 
-def validate(policy):
-    fields(policy, {"protocol", "budget", "skills", "options"})
-    require(
-        policy["protocol"] == "science-engine/priorities-1", "unsupported priorities"
-    )
-    costs(policy["budget"])
-    skills = policy["skills"]
+def validate_options(budget, skills, options):
+    costs(budget)
     require(
         type(skills) is list and len(skills) <= 64,
         "expected a list of available skills",
     )
     for key in skills:
         network.identifier(key)
-    options = policy["options"]
     require(
         type(options) is dict and 1 <= len(options) <= MAX_CHOICES,
         "choose 1 to 16 options",
     )
-    repos = set()
     for name, option in options.items():
         network.identifier(name)
         fields(
@@ -78,8 +71,19 @@ def validate(policy):
             type(targets) is list and 1 <= len(targets) <= 8,
             "use one to eight targets per option",
         )
+
+
+def validate(policy):
+    fields(policy, {"protocol", "budget", "skills", "options"})
+    require(
+        policy["protocol"] == "science-engine/priorities-1", "unsupported priorities"
+    )
+    options = policy["options"]
+    validate_options(policy["budget"], policy["skills"], options)
+    repos = set()
+    for option in options.values():
         pins = set()
-        for row in targets:
+        for row in option["targets"]:
             expected = {"repo", "kind", "id", "sha256"}
             if type(row) is dict and row.get("kind") in ("work", "repeat"):
                 expected.add("report")
@@ -154,6 +158,29 @@ def resolve(api, key, item):
     return target, archive
 
 
+def consider(available, skipped, name, option, tasks, cost, skills, limits, **extra):
+    missing = sorted({task["skill"] for task in tasks} - set(skills))
+    over = {k: cost[k] - limits[k] for k in limits if cost[k] > limits[k]}
+    if missing:
+        skipped[name] = dict(reason="missing_skills", skills=missing)
+    elif over:
+        skipped[name] = dict(reason="over_budget", shortfall=over)
+    elif option["chance_percent"]["high"] == 0:
+        skipped[name] = dict(reason="zero_expected_gain")
+    else:
+        available[name] = dict(
+            decision=option["decision"],
+            cost=cost,
+            why=option["why"],
+            forecast={
+                k: option["value"] * chance
+                for k, chance in option["chance_percent"].items()
+            },
+            targets=tasks,
+            **extra,
+        )
+
+
 def candidates(db, policy, budget, targets=None):
     repos = validate(policy)
     if targets is None:
@@ -189,35 +216,23 @@ def candidates(db, policy, budget, targets=None):
             tasks.append(task)
             cost["bytes"] += archive
         else:
-            missing = sorted({task["skill"] for task in tasks} - set(policy["skills"]))
-            over = {
-                k: cost[k] - policy["budget"][k]
-                for k in RESOURCES
-                if cost[k] > policy["budget"][k]
-            }
-            if missing:
-                skipped[name] = dict(reason="missing_skills", skills=missing)
-            elif over:
-                skipped[name] = dict(reason="over_budget", shortfall=over)
-            elif option["chance_percent"]["high"] == 0:
-                skipped[name] = dict(reason="zero_expected_gain")
-            else:
-                available[name] = dict(
-                    decision=option["decision"],
-                    cost=cost,
-                    why=option["why"],
-                    forecast={
-                        k: option["value"] * chance
-                        for k, chance in option["chance_percent"].items()
-                    },
-                    targets=tasks,
-                )
+            consider(
+                available,
+                skipped,
+                name,
+                option,
+                tasks,
+                cost,
+                policy["skills"],
+                policy["budget"],
+            )
     return available, skipped
 
 
 def optimize(options, limits):
     """Enumerate feasible sets once. Track the best set that includes each option."""
     require(len(options) <= MAX_CHOICES, "too many options")
+    resources = RESOURCES + tuple(k for k in limits if k not in RESOURCES)
     names = sorted(options)
     best = None
     forced = {}
@@ -227,16 +242,17 @@ def optimize(options, limits):
         rows.append(
             (
                 choice["gain_hundredths"],
-                tuple(choice["cost"][k] for k in RESOURCES),
+                tuple(choice["cost"][k] for k in resources),
                 {
                     ("decision", choice["decision"]),
                     *(("target", t["sha256"]) for t in choice["targets"]),
                 },
+                choice.get("downloads", {}),
             )
         )
-    caps = tuple(limits[k] for k in RESOURCES)
+    caps = tuple(limits[k] for k in resources)
 
-    def visit(start, chosen, used, spent, gain):
+    def visit(start, chosen, used, spent, gain, fetched):
         nonlocal best
         rank = (-gain, spent, chosen)
         if best is None or rank < best:
@@ -245,10 +261,22 @@ def optimize(options, limits):
             if name not in forced or rank < forced[name]:
                 forced[name] = rank
         for index in range(start, len(rows)):
-            value, amounts, claims = rows[index]
+            value, amounts, claims, downloads = rows[index]
             if used & claims:
                 continue
             total = tuple(a + b for a, b in zip(spent, amounts))
+            # Each session option is priced on its own. Deduct objects already
+            # included by earlier options exactly once per repeated charge.
+            if downloads:
+                shared = fetched.intersection(downloads)
+                if shared:
+                    saved = sum(downloads[d] for d in shared)
+                    discount = dict(
+                        bytes=saved, response_bytes=saved, reads=len(shared)
+                    )
+                    total = tuple(
+                        n - discount.get(k, 0) for k, n in zip(resources, total)
+                    )
             if all(n <= cap for n, cap in zip(total, caps)):
                 visit(
                     index + 1,
@@ -256,9 +284,10 @@ def optimize(options, limits):
                     used | claims,
                     total,
                     gain + value,
+                    fetched.union(downloads) if downloads else fetched,
                 )
 
-    visit(0, (), set(), (0,) * len(caps), 0)
+    visit(0, (), set(), (0,) * len(caps), 0, set())
     score, spend, chosen = best
     rejected = {
         name: dict(
@@ -272,8 +301,8 @@ def optimize(options, limits):
     return dict(
         selected={k: options[k] for k in chosen},
         expected_gain_hundredths=-score,
-        planned=dict(zip(RESOURCES, spend)),
-        remaining={k: limits[k] - v for k, v in zip(RESOURCES, spend)},
+        planned=dict(zip(resources, spend)),
+        remaining={k: limits[k] - v for k, v in zip(resources, spend)},
         skipped=rejected,
     )
 

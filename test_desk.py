@@ -238,7 +238,13 @@ class AgentClient(unittest.IsolatedAsyncioTestCase):
                 tools = await agent.list_tools()
                 self.assertEqual(
                     {t.name for t in tools.tools},
-                    {"find_work", "describe_work", "start_work", "save_result"},
+                    {
+                        "find_work",
+                        "describe_work",
+                        "plan_work",
+                        "start_work",
+                        "save_result",
+                    },
                 )
 
                 async def call(name, **args):

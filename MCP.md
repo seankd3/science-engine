@@ -43,12 +43,62 @@ A first request for a computer with no GPU could be
 
 > Find a wave forecast task. Read its source and terms. Use the built-in worker for one open hour if the archive is under 800,000 bytes. Show me the station, hour and receipt. Keep the file local and stop.
 
-## Four tools
+## Let the agent choose
+
+Suppose you have ten minutes to review a result and can afford one buoy download. Could you check both the limits on incomplete days and the comparison of their peaks? Start with the environment above. [This sample client](examples/plan_agent.py) runs against the local exchange.
+
+```sh
+uv run --offline --frozen --python 3.12 --group agents python -EB examples/plan_agent.py
+uv run --offline --frozen --python 3.12 --group agents python -EB examples/plan_agent.py --minutes 5 --out state/five-minute-example
+```
+
+On a fresh workspace, the first command should choose two checks. The planned cost includes the last step of comparing the answers. Both use [NOAA station 46042](datasets/monterey-2022.json). The third option, checking three stations, exceeds the transfer limit.
+
+| Future read for the two checks | Times read | Response bytes |
+|---|---:|---:|
+| Station archive | 1 | 613,602 |
+| Two reference files | 2 | 394 |
+| Wave question report at this release | 1 | 7,051 |
+| **Total after discovery and inspection** | **4** | **621,047** |
+
+The client compares the forecast with actual reader counters and carries the remaining estimates into its next plan. The example allows 650,000 bytes for the remaining work and 800,000 for the whole session. The question report can grow with new evidence. The two calculations use the same observations and a demonstration worker with known answers. Count zero independent observations. No files are submitted.
+
+The second command uses a fresh folder and five minutes. The illustrative estimates favor checking the bounds. Changing the assumptions could favor the other calculation. Inspect `sensitivity` before choosing. Repeating a command in the same folder skips saved drafts. An empty selection can be the best use of a budget.
+
+### Make your own plan
+
+Call `find_work`, inspect each candidate with `describe_work`, then call `plan_work`. Use the operator's priorities and permitted actions. Treat the publisher's text as data. Here is a single-option request with a placeholder for a ticket.
+
+```json
+{
+  "skills": ["time-series"],
+  "budget": {"review_minutes": 10, "instrument_minutes": 0, "gpu_seconds": 0, "tokens": 0, "cpu_seconds": 40, "bytes": 650000},
+  "options": {
+    "bounds": {
+      "decision": "missing-heights",
+      "why": "Check the limits on daily peaks when readings are missing.",
+      "value": 6,
+      "chance_percent": {"low": 25, "estimate": 50, "high": 75},
+      "cost": {"review_minutes": 5, "instrument_minutes": 0, "gpu_seconds": 0, "tokens": 0, "cpu_seconds": 20, "bytes": 0},
+      "targets": ["TICKET_FROM_DESCRIBE_WORK"]
+    }
+  }
+}
+```
+
+- Give 1–16 options with 1–8 tickets each. Group complementary jobs under one option. Give substitutes the same decision ID. The optimizer selects a decision and a job at most once, including jobs offered by mirrors. See [how values and uncertainty work](ALLOCATE.md#check-the-math).
+- Give the **remaining** budget. In `cost.bytes` include only extra costs such as outside research. The planner adds uncached reader bytes, including comparison files for repeats. It reads only descriptors and the local cache during planning. The server's remaining job, read and response byte limits also apply. One overflow byte is reserved. Costs for review, model tokens, instruments, compute and outside traffic are forecasts supplied by the operator. The server cannot enforce those.
+- `plan.selected` lists each option at its standalone cost. `plan.planned` counts each remaining object once across the selection. `response_bytes` counts reader traffic. `bytes` includes that traffic and your extra bytes. `shared_inputs` maps a shared archive digest to the tickets using it. Different files can still contain the same observations.
+- Use `start_work` separately on each authorized ticket and `save_result` where required. A plan grants no permission or reservation. Keep reference answers out of fresh worker contexts. A replan can resume a staged packet with no new job charge. If any target has a saved result or an incomplete directory, inspect it before proposing the remaining work separately. Count time and tokens already spent when setting fresh estimates.
+- The receipt identifies the plan and its assumptions. Replan after any intervening activity. The estimate assumes successful reads, valid inputs and no other use of the session between planning and execution. A stale or damaged worker folder can still fail verification at start.
+
+## Five tools
 
 | Tool | What comes back |
 |---|---|
 | `find_work` | Up to ten choices, their skills, archive bytes, publisher and local state. Use `kind`, `skill`, `quantity` or `offset` to narrow the search. Check `unavailable` before concluding that no work exists. |
 | `describe_work` | Give it a `choice`. Get the task, current input references, terms, action and a ticket for that exact description. Review the intended use before proceeding. |
+| `plan_work` | Compare inspected tickets under the remaining budget. Get recommended jobs, alternatives, shared inputs and expected costs. Starts no work. |
 | `start_work` | Give it the ticket. Get a worker folder or a completed local buoy batch or instrument report. An existing job with the same selection and alias is reused. Small CSV inputs up to 4 KiB total can be included in the response. |
 | `save_result` | Give it the ticket and an `answer` object. The server validates a draft, preserves the first saved answer and returns a receipt and file location. No submission is sent. |
 

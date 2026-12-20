@@ -10,7 +10,7 @@ Pick a question. Give your agent a budget. Bring back evidence anyone can check.
 |---|---|
 | A question | [Describe what would change your mind](https://github.com/seankd3/science-engine/issues/new?template=challenge.yml) or [choose an open test](public/v1/). |
 | A link or instrument | [Point to a public dataset](https://github.com/seankd3/science-engine/issues/new?template=dataset.yml) or [check a sensor log privately](SERIES.md#try-a-local-instrument-log). |
-| An AI agent | [Connect it locally](MCP.md) and [set a budget](ALLOCATE.md). Try a 1,241-byte X-ray calculation. |
+| An AI agent | [Connect it locally](MCP.md) and [let it choose work within a budget](MCP.md#let-the-agent-choose). |
 | A laptop | [Check one hour of a buoy study](COOPERATE.md#contribute-to-an-open-study) with standard Python. |
 | A reason to doubt a result | [Recalculate it](REPEAT.md) or [submit an objection](https://github.com/seankd3/science-engine/issues/new?template=evidence.yml). |
 
@@ -24,7 +24,7 @@ Prefer historical research? A ship's log could [help place a giant squid encount
 
 ## Give your agent a question
 
-**[Connect your agent with MCP](MCP.md)** or run the [offline example](examples/agent_client.py). An agent can find work across projects, check the data terms, run one buoy calculation or prepare a research contribution. You set the limits. Results stay local until you choose to share them.
+**[Connect your agent with MCP](MCP.md)** or run the [offline example](examples/agent_client.py). An agent can compare projects, read the terms and choose a set of jobs it can afford to finish. [Try two calculations that share a single download](MCP.md#let-the-agent-choose). You set the limits. Results stay local until you choose to share them.
 
 Save [public_client.py](public_client.py) and run these commands with standard Python 3.10 or later. The first lists active tests. The second retrieves one with the evidence behind it.
 

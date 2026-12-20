@@ -221,6 +221,114 @@ class Desk:
         choice, _ = self.previews[ticket]
         return self.choices[choice]
 
+    def plan(self, budget, skills, options):
+        """Price already described tickets through local completion, including answer checks."""
+        allocate.validate_options(budget, skills, options)
+        # Budget.fetch reserves a single overflow byte and releases it on success.
+        limits = dict(
+            budget,
+            jobs=self.jobs,
+            reads=self.budget.remaining,
+            response_bytes=max(0, self.budget.left - 1),
+        )
+        sizes = {}
+        cached = set()
+        choices = {}
+        skipped = {}
+        inputs = {}
+
+        def price(files, digest, size):
+            require(sizes.setdefault(digest, size) == size, "inconsistent object sizes")
+            if digest not in cached:
+                raw = watch.cached(self.db, digest)
+                if raw is None:
+                    files[digest] = size
+                else:
+                    require(len(raw) == size, "wrong cached size")
+                    cached.add(digest)
+
+        for name, option in sorted(options.items()):
+            tasks = []
+            downloads = {}
+            jobs = set()
+            for ticket in option["targets"]:
+                require(type(ticket) is str, "use tickets from describe_work")
+                api, kind, pin, item, _ = self.selected(ticket)
+                job = item["job"]
+                require(job not in jobs, "duplicate job in option")
+                jobs.add(job)
+                state = self.state(job)
+                if kind in ("series", "work") and state == "started":
+                    # Built-in jobs publish their ready marker and result together.
+                    state = "incomplete"
+                task = dict(
+                    ticket=ticket,
+                    sha256=job,
+                    project=api.repo,
+                    id=item["id"],
+                    kind=kind,
+                    skill=item["skill"],
+                    local=state,
+                )
+                if kind == "work":
+                    task["hour"] = item["task"]
+                tasks.append(task)
+                _, archives = self.previews[ticket]
+                inputs[ticket] = sorted(d for d, _ in archives)
+                if state == "new":
+                    for digest, size in archives:
+                        price(downloads, digest, size)
+                if kind == "repeat":
+                    # Use descriptors only. The worker must finish before comparison.
+                    check = api.index["repeats"][item["id"]]
+                    report = api.index["questions"][item["question"]]["report"]
+                    for obj in (check["reference"], report):
+                        price(downloads, obj["sha256"], obj["bytes"])
+            blocked = [t for t in tasks if t["local"] in ("returned", "incomplete")]
+            if blocked:
+                skipped[name] = dict(reason="inspect_local_work", targets=blocked)
+                continue
+            transfer = sum(downloads.values())
+            cost = dict(
+                option["cost"],
+                jobs=sum(t["local"] == "new" for t in tasks),
+                reads=len(downloads),
+                response_bytes=transfer,
+            )
+            cost["bytes"] += transfer
+            allocate.consider(
+                choices,
+                skipped,
+                name,
+                option,
+                tasks,
+                cost,
+                skills,
+                limits,
+                downloads=downloads,
+            )
+
+        result = allocate.assess(choices, limits)
+        result["skipped"].update(skipped)
+        shared = {}
+        for row in result["selected"].values():
+            for task in row["targets"]:
+                for digest in inputs[task["ticket"]]:
+                    shared.setdefault(digest, []).append(task["ticket"])
+        body = dict(
+            protocol="science-engine/session-plan-1",
+            priorities=receipt(dict(budget=budget, skills=skills, options=options)),
+            limits=limits,
+            shared_inputs={k: v for k, v in shared.items() if len(v) > 1},
+            **result,
+        )
+        return dict(
+            plan=body,
+            receipt=receipt(body),
+            **self.status(),
+            scope="Forecast only. Check each ticket and terms before starting. Shared data may share errors. Keep fresh workers isolated from prior results.",
+        )
+
     def stage(self, api, kind, pin, item, size, folder):
         name = item["id"]
         origin = dict(
@@ -267,7 +375,7 @@ class Desk:
         if state == "new":
             require(self.jobs > 0, "job limit reached")
             require(
-                self.uncached(ticket) < self.budget.left,
+                self.uncached(ticket) <= max(0, self.budget.left - 1),
                 "insufficient remaining read budget",
             )
             folder.mkdir(mode=0o700)
