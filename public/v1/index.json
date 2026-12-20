@@ -154,6 +154,11 @@
         "path": "repeats/monterey-gaps/reference.json",
         "sha256": "7a371493dc33da1c289708aaad082ed44cce5004401f868a9a78ec5aadd0612c"
       },
+      "returns": {
+        "bytes": 658,
+        "path": "repeats/monterey-gaps/returns.json",
+        "sha256": "55cc6ce3f939a5db5fa02c3102df2345df180c4b51689e713d4da37264d393e1"
+      },
       "skill": "time-series",
       "task": {
         "bytes": 1090,
@@ -170,6 +175,11 @@
         "path": "repeats/three-buoys/reference.json",
         "sha256": "c9d8287c4361f5d7ed11011c4bc329d5ed28753c2be7d93f449b789deffa89d9"
       },
+      "returns": {
+        "bytes": 660,
+        "path": "repeats/three-buoys/returns.json",
+        "sha256": "e374ff1ce00f840d5b32a766b1e7007f7836e9b0c3f8e7b42e0a3c26714824be"
+      },
       "skill": "time-series",
       "task": {
         "bytes": 1138,
@@ -185,6 +195,11 @@
         "bytes": 175,
         "path": "repeats/xray-field/reference.json",
         "sha256": "441f6c921cde9683805047d8fe96e59e7d1505f3fae2250dea82c4e00d9c801e"
+      },
+      "returns": {
+        "bytes": 614,
+        "path": "repeats/xray-field/returns.json",
+        "sha256": "3789fc486b09e898e6d60c32f8cb40ab57d34857c9ff1987c9c659ff7ccdabe8"
       },
       "skill": "catalog-analysis",
       "task": {

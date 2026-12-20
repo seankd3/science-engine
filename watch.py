@@ -12,6 +12,7 @@ import follow
 import influence
 import network
 import public_client as client
+import returns
 import series
 from roundcheck import alias, encode, fingerprint, read, receipt
 from verify import load, require, sha
@@ -33,7 +34,7 @@ def selections(items):
         )
         repo = client.repo_name(item["repo"])
         kind, name = item["kind"], network.identifier(item["id"])
-        require(kind in ("question", "work", "series"), "invalid watch kind")
+        require(kind in ("question", "work", "series", "repeat"), "invalid watch kind")
         handle = item.get("handle")
         if handle is not None:
             alias(handle)
@@ -190,6 +191,37 @@ def sensor(api, name):
 
 def changes(old, fresh, item):
     name, kind = item["id"], item["kind"]
+    if kind == "repeat":
+        after = returns.replay(fresh, name)
+        if old is None:
+            return None
+        before = returns.replay(old, name, expected=after["check"])
+        question = after["question"]
+        follow.proposal_changes(
+            load(old.question(question)), load(fresh.question(question)), None
+        )
+        added = follow.additions(before["returns"], after["returns"])
+        changed = before["proposal_review"] != after["proposal_review"]
+        if not added and not changed:
+            return None
+        rows = {k: after["returns"][k] for k in added}
+        summary = dict(
+            new_returns=len(rows),
+            disputes=sum(not row["agreement"] for row in rows.values()),
+            my_new_returns=sum(
+                row["handle"].lower() == item["handle"] for row in rows.values()
+            ),
+            proposal_review_changed=changed,
+        )
+        return summary, dict(
+            check=after["check"],
+            proposal=after["proposal"],
+            question=question,
+            new_returns=rows,
+            previous_review=before["proposal_review"],
+            proposal_review=after["proposal_review"],
+            scope=after["scope"],
+        )
     if kind == "series":
         after = sensor(fresh, name)
         before = sensor(old, name) if old else after

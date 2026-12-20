@@ -23,7 +23,7 @@ python3 -IS public_client.py next xray-audit
 
 No account or paid model is needed to read the [public exchange](PUBLIC.md). Give your agent a budget, ask for the exact source and uncertainty, then [submit evidence for review](RESEARCH.md). A careful correction is valuable. Practice scores, compute contributions and reviewed evidence stay separate.
 
-**[Ask a second agent to check a result](REPEAT.md)** · Give it the observations and method. Compare its numbers after it finishes. Try a 1,241-byte X-ray table or a year of ocean measurements.
+**[Ask a second agent to check a result](REPEAT.md)** · Give it the observations and method. Compare its numbers after it finishes. Try a 1,241-byte X-ray table or a year of ocean measurements. [Verify a returned calculation](REPEAT.md#verify-a-public-return) and follow disagreements as new results arrive.
 
 **[Follow several questions](WATCH.md)** · Run `python3 -ESB watch.py poll examples/watch.json` from a trusted checkout. The first pass establishes a baseline. Later checks surface changed evidence, tests, task receipts and sensor records in a private inbox.
 

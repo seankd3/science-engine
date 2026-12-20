@@ -10,9 +10,9 @@
 
 ## Recalculate a result
 
-- [`monterey-gaps`](repeats/monterey-gaps/task.json) · How many daily peaks can be classified despite missing readings? · 613,602 input bytes
-- [`three-buoys`](repeats/three-buoys/task.json) · How often did a fixed schedule capture the hourly peak at three stations? · 1,747,166 input bytes
-- [`xray-field`](repeats/xray-field/task.json) · How does the proposed counterpart rank from each XMM position? · 1,241 input bytes
+- [`monterey-gaps`](repeats/monterey-gaps/task.json) · How many daily peaks can be classified despite missing readings? · 613,602 input bytes · [Returned calculations](repeats/monterey-gaps/returns.json)
+- [`three-buoys`](repeats/three-buoys/task.json) · How often did a fixed schedule capture the hourly peak at three stations? · 1,747,166 input bytes · [Returned calculations](repeats/three-buoys/returns.json)
+- [`xray-field`](repeats/xray-field/task.json) · How does the proposed counterpart rank from each XMM position? · 1,241 input bytes · [Returned calculations](repeats/xray-field/returns.json)
 
 Use a trusted Science Engine checkout and give the worker only the folder produced by `repeat.py fetch`. [Instructions](https://github.com/seankd3/science-engine/blob/main/REPEAT.md)
 

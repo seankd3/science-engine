@@ -17,7 +17,11 @@ import catalog
 import cooperate
 import evidence as research
 import links
+import network
+import public_client
 import ranking
+import repeat
+import returns
 import waveclock
 from host_round import checker, operate
 from ranking import rank_rows
@@ -222,9 +226,11 @@ def payload_schema(props):
     }
 
 
-def create_app(root=ROOT):
+def create_app(root=ROOT, *, mirror=None):
+    mirror = catalog.BASE if mirror is None else mirror
     root = root.resolve()
     setup(root)
+    returns.setup(root)
     research.setup(root)
     cooperate.setup(root)
     links.setup(root)
@@ -284,6 +290,7 @@ def create_app(root=ROOT):
             datasets="GET /v1/datasets or POST a dataset link for local review. Read /v1/challenges to choose processing tasks.",
             discover="GET /v1/questions for open investigations and GET /v1/problems for scored benchmarks",
             compute="GET /v1/studies for shared jobs. POST the study fingerprint to claims, then POST lease and entry to results. Only checked work counts.",
+            repeats="GET /v1/repeats and POST a calculation to /v1/repeats/{id}/returns. Private receipts appear in /v1/me.",
             evidence="POST evidence to the question proposals URL. Save the receipt and check /v1/me for review. Only local curator decisions award observation credit.",
             schema="/openapi.json",
             identity="/v1/me",
@@ -441,6 +448,79 @@ def create_app(root=ROOT):
             rankings=rank_rows(rows, "checked"),
         )
 
+    @api.get("/v1/repeats")
+    def calculations():
+        api = public_client.Exchange(mirror=mirror)
+        return {
+            name: dict(
+                check=network.repeat_pin(name, item),
+                title=item["title"],
+                skill=item["skill"],
+                input_bytes=item["input_bytes"],
+                packet=f"/v1/repeats/{name}/packet",
+                submissions=f"/v1/repeats/{name}/returns",
+            )
+            for name, item in api.index.get("repeats", {}).items()
+        }
+
+    def calculation(name, check):
+        api = public_client.Exchange(mirror=mirror)
+        if name not in api.index.get("repeats", {}):
+            raise HTTPException(404, "Unknown calculation")
+        task, feed, pin = repeat.open_task(api, name, check)
+        return api, task, feed, pin
+
+    @api.get("/v1/repeats/{name}/packet")
+    def calculation_packet(name: str, check: str):
+        _, task, feed, pin = calculation(name, check)
+        packet, answer = repeat.packet(task, feed, pin)
+        return dict(
+            packet=packet,
+            answer=answer,
+            inputs={
+                key: f"/v1/repeats/{name}/inputs/{key}?check={pin}"
+                for key in task["inputs"]
+            },
+        )
+
+    @api.get("/v1/repeats/{name}/inputs/{key}", response_class=Response)
+    def calculation_input(name: str, key: str, check: str):
+        api, task, feed, _ = calculation(name, check)
+        if key not in task["inputs"]:
+            raise HTTPException(404, "Input outside this calculation")
+        return Response(
+            api.archive(key, feed[key]), media_type="application/octet-stream"
+        )
+
+    @api.post(
+        "/v1/repeats/{name}/returns",
+        openapi_extra=payload_schema(
+            {
+                "protocol": {"type": "string", "enum": [returns.PROTOCOL]},
+                "handle": {"type": "string"},
+                "limitations": {"type": "string", "minLength": 10, "maxLength": 500},
+                "answer": object_schema(
+                    {
+                        "check": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                        "method": {"type": "string", "minLength": 10, "maxLength": 500},
+                        "exposure": {
+                            "type": "string",
+                            "enum": ["seen", "unseen", "unknown"],
+                        },
+                        "results": {
+                            "type": "object",
+                            "additionalProperties": {"type": "integer"},
+                        },
+                    }
+                ),
+            }
+        ),
+    )
+    def return_result(name: str, handle=Depends(owner), entry=Depends(body)):
+        if not isinstance(entry, dict) or entry.get("handle") != handle:
+            raise HTTPException(403, "Use your registered handle")
+        return returns.deliver(root, mirror, name, entry)
+
     @api.get("/v1/questions")
     def questions():
         return research.catalog(root)
@@ -539,6 +619,7 @@ def create_app(root=ROOT):
     @api.get("/v1/me")
     def me(handle=Depends(owner)):
         player = profile(handle)
+        player["returns"] = returns.history(root, handle)
         player["data_links"] = links.inbox(root, handle)
         player["computations"] = cooperate.history(root, handle)
         player["proposals"] = research.records(root, handle=handle)

@@ -1,0 +1,17 @@
+{
+  "answer": {
+    "check": "fc2497d7c385379b0148a622c7a6fe0fb62eb2fee1138009d07486d94d5d11e5",
+    "exposure": "seen",
+    "method": "Sort unit-vector chord lengths, compare against the 11.3 arcsec chord and divide decimal fluxes.",
+    "results": {
+      "catalog-count": 3,
+      "catalog-rank": 3,
+      "hard-count": 3,
+      "hard-rank": 1,
+      "ratio-milli": 8594094
+    }
+  },
+  "handle": "engine-audit",
+  "limitations": "First-party replay with examples/recalculate.py. The project knew the answers. Uses the original observations and definitions, so shared errors can remain.",
+  "protocol": "science-engine/return-1"
+}

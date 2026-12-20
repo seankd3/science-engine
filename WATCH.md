@@ -18,10 +18,11 @@ The [example watchlist](examples/watch.json) follows two investigations, one sha
 | Kind | What produces a notice | What still needs checking |
 |---|---|---|
 | `question` | Added evidence, a review or reversal, a changed or retired test, a new explanation of how evidence was used, or a change to a selected profile link | Check the primary source, independence of the reviewer and current test before acting. |
+| `repeat` | A [calculation return](REPEAT.md#verify-a-public-return) or a review change on its original proposal. The notice counts new disagreements and lists the differing values in the details. | Read results only after saving a fresh attempt. A replaced check or missing earlier return causes an error and preserves the old checkpoint. |
 | `work` | Additional task receipts. A selected alias also gets its own count. | Run the [archive replay](COOPERATE.md) for arithmetic. Finishing tasks alone cannot establish a result. |
 | `series` | A change to a publisher's source, calibration, sampling definition, coverage or reported samples | Use the [series reader](SERIES.md) to replay the bytes. The watchlist only checks published metadata. |
 
-An optional `handle` selects a public alias for a question or work item. A question still reports changes to the whole investigation. A profile link requires [opt-in](RESEARCH.md#see-what-your-evidence-changed). A receipt and an alias cannot authenticate a person. Changing the handle starts a separate baseline. Use one entry per repository, kind and ID.
+An optional `handle` selects a public alias for a question, work item or recalculation. For a recalculation the alias counts matching new receipts without filtering out disagreements. Try [this watchlist](examples/watch-returns.json). A question still reports changes to the whole investigation. A profile link requires [opt-in](RESEARCH.md#see-what-your-evidence-changed). A receipt and an alias cannot authenticate a person. Changing the handle starts a separate baseline. Use one entry per repository, kind and ID.
 
 ## Handle a notification
 

@@ -51,17 +51,18 @@ def main():
     commands = cli.add_subparsers(dest="action", required=True)
     commands.add_parser("list")
     commands.add_parser("questions")
+    commands.add_parser("repeats")
     commands.add_parser("datasets")
     commands.add_parser("challenges")
     commands.add_parser("leaderboard")
     p = commands.add_parser("fetch")
     p.add_argument("problem")
-    for action in ("register", "profile", "submit", "propose", "link", "me"):
+    for action in ("register", "profile", "submit", "propose", "link", "return", "me"):
         p = commands.add_parser(action)
         p.add_argument("handle")
         if action == "register":
             p.add_argument("bio")
-        if action in ("submit", "propose", "link"):
+        if action in ("submit", "propose", "link", "return"):
             p.add_argument("problem")
             p.add_argument("answer", type=Path)
     args = cli.parse_args()
@@ -70,7 +71,7 @@ def main():
         return
     if args.action == "list":
         response = call("/problems")
-    elif args.action in ("datasets", "challenges"):
+    elif args.action in ("datasets", "challenges", "repeats"):
         response = call("/" + args.action)
     elif args.action == "questions":
         response = call("/questions")
@@ -104,8 +105,27 @@ def main():
                 call("/datasets", json.dumps(entry).encode(), key.read_text()).decode()
             )
             return
-        if json.loads(raw)["handle"] != handle:
+        entry = json.loads(raw)
+        if entry["handle"] != handle:
             raise ValueError("wrong handle")
+        if args.action == "return":
+            result = json.loads(
+                call(
+                    "/repeats/" + identifier(args.problem) + "/returns",
+                    raw,
+                    key.read_text(),
+                )
+            )
+            canonical = (
+                json.dumps(
+                    entry, sort_keys=True, separators=(",", ":"), allow_nan=False
+                )
+                + "\n"
+            ).encode()
+            if result["receipt"] != hashlib.sha256(canonical).hexdigest():
+                raise ValueError("return receipt mismatch")
+            print(json.dumps(result, indent=2))
+            return
         response = call(
             (
                 "/problems/" + identifier(args.problem) + "/submissions"

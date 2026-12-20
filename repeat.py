@@ -121,19 +121,12 @@ def open_task(api, name, expected=None):
     return task, feed, pin
 
 
-def fetch(api, name, folder, maximum, expected=None):
-    task, feed, pin = open_task(api, name, expected)
-    require(
-        0 < api.index["repeats"][name]["input_bytes"] <= maximum <= MAX_PACKET,
-        "outside archive budget",
-    )
-    files = {}
+def packet(task, feed, pin):
     sources = {}
     for key in sorted(task["inputs"]):
         source = feed[key]["source"]
         suffix = ".txt.gz" if source["format"] == "ndbc-stdmet-gzip-v1" else ".csv"
-        filename = f"input-{len(files) + 1}" + suffix
-        files[filename] = api.archive(key, feed[key])
+        filename = f"input-{len(sources) + 1}" + suffix
         sources[key] = dict(file=filename, source=source)
     # No proposal, reference results, publisher commands or selected output paths.
     packet = dict(check=pin, task=task, sources=sources)
@@ -143,11 +136,25 @@ def fetch(api, name, folder, maximum, expected=None):
         exposure="unknown",
         results=dict.fromkeys(task["measures"]),
     )
+    return packet, template
+
+
+def fetch(api, name, folder, maximum, expected=None):
+    task, feed, pin = open_task(api, name, expected)
+    require(
+        0 < api.index["repeats"][name]["input_bytes"] <= maximum <= MAX_PACKET,
+        "outside archive budget",
+    )
+    description, template = packet(task, feed, pin)
+    files = {
+        item["file"]: api.archive(key, feed[key])
+        for key, item in description["sources"].items()
+    }
     folder.mkdir(mode=0o700, parents=True)
     for filename, raw in files.items():
         with (folder / filename).open("xb") as f:
             f.write(raw)
-    for filename, record in (("answer.json", template), ("task.json", packet)):
+    for filename, record in (("answer.json", template), ("task.json", description)):
         with (folder / filename).open("x", encoding="utf-8") as f:
             json.dump(record, f, indent=2, sort_keys=True)
             f.write("\n")
@@ -165,29 +172,42 @@ def evidence(api, task):
     return report, research.replay(report, mine=token)["latest"][token]
 
 
-def compare(api, name, answer, expected=None):
+def answer_fields(answer):
     fields(answer, {"check", "method", "exposure", "results"})
     fingerprint(answer["check"])
     text(answer["method"], 10)
     require(
         answer["exposure"] in ("seen", "unseen", "unknown"), "declare prior exposure"
     )
-    task, _, pin = open_task(api, name, answer["check"])
-    require(expected is None or expected == pin, "unexpected check")
-    numbers(answer["results"], task["measures"])
-    # Read the reference only after the worker's complete answer is fixed.
+
+
+def reference(api, name, task):
     item = api.index["repeats"][name]
     ref = load(api.checked(item["reference"], f"repeats/{name}/reference.json"))
     fields(ref, {"task", "expected"})
     require(ref["task"] == receipt(task), "reference for a different task")
     numbers(ref["expected"], task["measures"])
+    return ref["expected"]
+
+
+def differences(answer, expected):
+    return {
+        key: dict(returned=n, reference=expected[key])
+        for key, n in answer["results"].items()
+        if n != expected[key]
+    }
+
+
+def compare(api, name, answer, expected=None):
+    answer_fields(answer)
+    task, _, pin = open_task(api, name, answer["check"])
+    require(expected is None or expected == pin, "unexpected check")
+    numbers(answer["results"], task["measures"])
+    # Only read the reference after validating the full answer.
+    values = reference(api, name, task)
     report, review = evidence(api, task)
     token = task["proposal"]
-    differences = {
-        key: dict(returned=n, reference=ref["expected"][key])
-        for key, n in answer["results"].items()
-        if n != ref["expected"][key]
-    }
+    delta = differences(answer, values)
     comparison = dict(
         check=pin,
         answer=receipt(answer),
@@ -196,8 +216,8 @@ def compare(api, name, answer, expected=None):
         index=client.digest(api.raw),
         exposure=answer["exposure"],
         review=review,
-        agreement=not differences,
-        differences=differences,
+        agreement=not delta,
+        differences=delta,
         measures=len(answer["results"]),
         scope="Numeric comparison only. No method, independence, interpretation or credit is certified.",
     )

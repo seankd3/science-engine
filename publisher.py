@@ -29,6 +29,7 @@ def initialize(dest, repository):
         "collections",
         "questions",
         "repeats",
+        "returns",
         "next",
         "challenges",
         "data",

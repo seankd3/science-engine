@@ -12,6 +12,7 @@ import parts
 import publisher
 import repeat
 import research
+import returns
 import series
 import volunteer
 import waveclock
@@ -82,8 +83,13 @@ def render_board(standings, boards, index, sources):
     if index.get("repeats"):
         lines.extend(["## Recalculate a result", ""])
         for name, item in index["repeats"].items():
+            return_link = (
+                f" · [Returned calculations]({item['returns']['path']})"
+                if "returns" in item
+                else ""
+            )
             lines.append(
-                f"- [`{name}`]({item['task']['path']}) · {research.prose(item['title'])} · {item['input_bytes']:,} input bytes"
+                f"- [`{name}`]({item['task']['path']}) · {research.prose(item['title'])} · {item['input_bytes']:,} input bytes{return_link}"
             )
         lines.extend(
             [
@@ -501,6 +507,7 @@ def snapshot():
         attribution="../../DATA.md",
     )
     repeats = repeat.publish(sources, reports, add)
+    returns.publish(repeats, output, add)
     if repeats:
         index["repeats"] = repeats
     output["README.md"] = render_board(standings, boards, index, sources)

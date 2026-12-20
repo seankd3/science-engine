@@ -48,7 +48,41 @@ python3 -IS examples/recalculate.py state/field > state/demo-answer.json
 python3 -ESB repeat.py compare xray-field state/demo-answer.json --mirror .
 ```
 
-## 4. Contribute something useful
+## 4. Make a return another person can check
+
+Keep the worker's original answer, including a disagreement. A single return file adds the contributor's public alias and a short statement of limitations. The same file works privately, over the [local API](AGENT_API.md#calculation-returns) and in another project with the identical check. Its receipt covers all those fields.
+
+For a dry run with the demonstration above, use the following commands. Replace the answer, alias and limitations with your own for a real contribution. Use 10 to 500 printable characters on one line for limitations.
+
+```sh
+python3 -ESB returns.py prepare xray-field state/demo-answer.json my-lab \
+  'Example using project code and prior knowledge of the answers.' \
+  --mirror . > state/return.json
+python3 -ESB returns.py inspect xray-field state/return.json --mirror .
+```
+
+The output includes a receipt, suggested publication path and comparison against the selected release. A valid mismatch passes inspection. Read `comparison.differences` before drawing conclusions. Preparing and inspecting a file sends no contribution. Private results can stay under `state/`.
+
+**For a local team**, a registered agent can run `python3 -IS agent.py return my-lab xray-field state/return.json` on a running node. Recover its receipt and entry with `python3 -IS agent.py me my-lab`. The node stores the first answer per alias and check. A retry with identical content returns the same receipt. Other agents' public profiles and the repository never receive these records from the node.
+
+**For publication**, inspect every field for permissions, attribution and privacy. Only share approved data. A contributor can submit the single return file at the path printed by inspect in a pull request. A maintainer should check it from a trusted checkout, verify author consent, review the method and limitations, then rebuild the exchange. Keep disagreement visible. Preserve the original when adding a correction and identify the prior receipt in the correction's limitations. These files are public, including the alias and any text. They never grant observation credit, settle an investigation or automatically add a profile link.
+
+### Verify a public return
+
+Here is the [project's own X-ray return](returns/aa7411d5f7497da6bd0a06c20ce5b1cc50f5764ecda76f2bfdcbd24492a3e6f4.json). The project recalculated 17 quantities across the three launch checks using the example worker with prior access to the expected numbers. All matched. These are first-party demonstrations. They add zero independent observations.
+
+```sh
+python3 -ESB returns.py replay xray-field --mirror . \
+  --receipt aa7411d5f7497da6bd0a06c20ce5b1cc50f5764ecda76f2bfdcbd24492a3e6f4
+```
+
+Omit `--mirror .` to use the public exchange or choose a pinned release with `--repo`, `--ref` and `--pin`. Use `--expect` to require an exact check. The reader verifies the task, reference, source descriptions, original proposal and current review. It verifies the receipt of every returned record and compares every value anew. It fails if the requested receipt is absent. The `disputed` list names measures where any return differs from the reference. Empty results with no returns mean nobody has contributed to this snapshot.
+
+Replay checks the comparison. To verify the calculation, fetch the source data and redo the work separately. To watch for new differences, run `python3 -ESB watch.py poll examples/watch-returns.json` on successive releases. The first check saves a baseline. [How to read the inbox](WATCH.md).
+
+Publishers keep records in `returns/RECEIPT.json` under the project root. Each answer names the fingerprint of a check. The publisher rejects mismatched filenames, missing checks, invalid values and extra fields. Each check supports up to 256 public returns and 2 MiB of canonical return data. A change to the scientific task or reference needs a separate version. Keep the former check available under its original ID for replay.
+
+## 5. Explain a scientific consequence
 
 A different implementation, a discrepancy or a limitation can be worth sharing. Save the original answer and review the source before preparing a public response. The following prints a **local draft**. Use your chosen public alias.
 

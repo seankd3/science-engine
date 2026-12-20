@@ -1,0 +1,18 @@
+{
+  "answer": {
+    "check": "c0aed245822d6d9911423229cda922bbae343e4bfb305d30f89b689dd0bfd21b",
+    "exposure": "seen",
+    "method": "Read minute 40 in integer cm, exclude incomplete UTC dates and compare daily maxima to the six fixed readings.",
+    "results": {
+      "bodega-days": 172,
+      "bodega-hits": 165,
+      "canaveral-days": 307,
+      "canaveral-hits": 299,
+      "monterey-days": 127,
+      "monterey-hits": 108
+    }
+  },
+  "handle": "engine-audit",
+  "limitations": "First-party replay with examples/recalculate.py. The project knew the answers. Uses the original observations and definitions, so shared errors can remain.",
+  "protocol": "science-engine/return-1"
+}
