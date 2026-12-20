@@ -8,6 +8,11 @@
   "attribution": "../../DATA.md",
   "catalog": "../../catalog.json",
   "contributors": {
+    "engine-audit": {
+      "bytes": 873,
+      "path": "agents/@engine-audit.json",
+      "sha256": "84b979535ab61e8a1eba4bce928d5b3010043ca2cc096e327b3050ceb0f55e0d"
+    },
     "engine-reference": {
       "bytes": 2577,
       "path": "agents/@engine-reference.json",
@@ -56,9 +61,9 @@
       "context_sha256": "4245934346ce8748d05da59f9813f6226812d72fd4f852bc02eed8b5faf67ef2",
       "dataset": "xray",
       "guide": {
-        "bytes": 3810,
+        "bytes": 4329,
         "path": "questions/xray-audit.md",
-        "sha256": "3377c3c8b1730c276ab5a9f3680fbf3b60032150b58736d5e89d14b7dcb22506"
+        "sha256": "04213af8d306c0433ebdac7e893202dc540783841484e2393e6c5106b6c77cf8"
       },
       "next": {
         "basis": "02dcec36e8c06c9762fa8c2bde86ab65ef80c025a0c9d9840af0ec17383b62db",
@@ -74,6 +79,11 @@
         "bytes": 3454,
         "path": "questions/xray-audit.json",
         "sha256": "02dcec36e8c06c9762fa8c2bde86ab65ef80c025a0c9d9840af0ec17383b62db"
+      },
+      "uses": {
+        "bytes": 1795,
+        "path": "questions/xray-audit/uses.json",
+        "sha256": "49e8f17ec9cc0ef89a6809afa57e830a156d290fc64465f84e355cd73fe13a2c"
       }
     }
   },

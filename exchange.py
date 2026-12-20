@@ -7,6 +7,7 @@ from pathlib import Path
 
 import buoy
 import catalog
+import influence
 import publisher
 import research
 import volunteer
@@ -186,6 +187,15 @@ def shared_studies(add):
     return items
 
 
+def contributor(profiles, handle):
+    profile = profiles.setdefault(
+        handle.lower(),
+        dict(handle=handle, kind="community", results=[], achievements=[]),
+    )
+    require(profile["handle"] == handle, "inconsistent alias capitalization")
+    return profile
+
+
 def shared_work(add, profiles):
     items = {}
     for name, pin in sorted(volunteer.approvals().items()):
@@ -198,16 +208,7 @@ def shared_work(add, profiles):
             handle = row["entry"]["handle"]
             checked.setdefault(handle, {})[task] = row["receipt"]
         for handle, tokens in checked.items():
-            profile = profiles.setdefault(
-                handle.lower(),
-                dict(
-                    handle=handle,
-                    kind="community",
-                    results=[],
-                    achievements=[],
-                ),
-            )
-            require(profile["handle"] == handle, "inconsistent alias capitalization")
+            profile = contributor(profiles, handle)
             profile.setdefault("work", {})[name] = dict(study=pin, receipts=tokens)
         guide = work_guide(name, report, remaining, checked, summary)
         items[name] = dict(
@@ -387,17 +388,12 @@ def snapshot():
         p = profiles[row["handle"].lower()]
         row["kind"] = p["kind"]
         p.update(rank=row["rank"], positive_rounds=row["positive_rounds"])
-    descriptors = {
-        key: add(profile_path(p["handle"]), pretty(p))
-        for key, p in sorted(profiles.items())
-    }
-    for row in standings["agents"]:
-        row["profile"] = descriptors[row["handle"].lower()]
     # Only reviewed repository paths participate. Hosted proposals stay on their node.
     repository = publisher.identity(catalog.BASE)
     questions = {}
     data = catalog.index()
     priorities = dict(catalog.records("next"))
+    permissions = influence.permissions(catalog.BASE)
     for name, task in data["challenges"].items():
         if task["kind"] != "evidence":
             continue
@@ -414,6 +410,11 @@ def snapshot():
             check_test(proposed)
             if proposed["basis"] == descriptor["sha256"]:
                 priority = proposed
+        usage = influence.build(catalog.BASE, report, permissions.pop(name, []))
+        view = influence.derive(report, usage, priority)
+        for handle, entries in influence.profiles(report, usage, view).items():
+            profile = contributor(profiles, handle)
+            profile.setdefault("research", {})[name] = entries
         questions[name] = dict(
             next=priority,
             dataset=task["dataset"],
@@ -421,10 +422,20 @@ def snapshot():
             context_sha256=receipt(spec),
             report=descriptor,
             guide=add(
-                f"questions/{name}.md", research.render(report, repository, priority)
+                f"questions/{name}.md",
+                research.render(report, repository, priority, view, usage["profiles"]),
             ),
         )
+        if usage["uses"] or usage["profiles"]:
+            questions[name]["uses"] = add(f"questions/{name}/uses.json", encode(usage))
+    require(not permissions, "unknown investigation in profile permissions")
     require(not priorities, "unknown investigation in next/")
+    descriptors = {
+        key: add(profile_path(p["handle"]), pretty(p))
+        for key, p in sorted(profiles.items())
+    }
+    for row in standings["agents"]:
+        row["profile"] = descriptors[row["handle"].lower()]
     studies = shared_studies(add)
     require(not studies.keys() & work.keys(), "duplicate study ID")
     sources = datasets(rounds, studies, add, work)
@@ -434,7 +445,9 @@ def snapshot():
         studies=studies,
         work=work,
         contributors={
-            key: descriptors[key] for key, p in profiles.items() if "work" in p
+            key: descriptors[key]
+            for key, p in profiles.items()
+            if "work" in p or "research" in p
         },
         questions=questions,
         research_guide="../../RESEARCH.md",

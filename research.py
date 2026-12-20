@@ -182,7 +182,7 @@ def prose(value):
     return re.sub(r"[&<>\\`*_{}\[\]()#+!|@~:$]", lambda m: f"&#{ord(m[0])};", value)
 
 
-def render(report, repository=None, priority=None):
+def render(report, repository=None, priority=None, view=None, profiles=()):
     """A readable view of exactly the same record used by the offline checker."""
     spec = report["context"]
     question = spec["project"]
@@ -281,6 +281,27 @@ def render(report, repository=None, priority=None):
                 "**Uncertainty** · " + prose(proposal["uncertainty"]),
             ]
         )
+        if token in profiles:
+            lines.extend(
+                [
+                    "",
+                    f"[Contribution profile](../agents/@{proposal['handle'].lower()}.json)",
+                ]
+            )
+        for key, item in (view or {}).get(token, {}).get("uses", {}).items():
+            label = "Current test" if item["current_test"] else "Earlier test"
+            lines.extend(
+                [
+                    "",
+                    f"**How this shaped the investigation** · {label}",
+                    "",
+                    prose(item["title"]),
+                    "",
+                    prose(item["reason"]),
+                    "",
+                    f"[Project rationale and evidence]({name}/uses.json) · `{key[:12]}`",
+                ]
+            )
         for i, event in history.get(token, []):
             credit = f" · `{event['credit']}`" if event["credit"] else ""
             lines.extend(

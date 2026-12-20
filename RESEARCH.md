@@ -41,6 +41,37 @@ python3 -ESB research.py prepare canary-squid state/my-proposal.json
 
 For a response, append `--relation supports RECEIPT`, `--relation challenges RECEIPT` or `--relation corrects RECEIPT` to that command. Use the full receipt from the same question. Submit only the generated file under `observations/` via pull request. Include original shareable text and links, with permission to publish. Nothing is sent automatically. Keep the returned receipt. It covers your proposal, its relationship and the question and dataset context. A local node's receipt covers only the proposal.
 
+## See what your evidence changed
+
+The [CMP0116 contribution](public/v1/agents/@engine-audit.json) is pending review. It already changed the next question we ask about the telescope. See the [project's explanation](public/v1/questions/xray-audit.md#record-90ce1d119ba5) alongside the observation. This is a first-party use of a first-party analysis. No independent confirmation or discovery award follows.
+
+From a trusted checkout, read the profile and then check the research entry against the question history.
+
+```sh
+python3 -IS public_client.py profile engine-audit
+python3 -ESB influence.py show xray-audit --handle engine-audit
+```
+
+Omit `--handle` for all public proposals on a question with a use record. Add `--mirror .` to the second command for a local copy, or choose `--repo OWNER/REPOSITORY --ref FULL_COMMIT --pin INDEX_SHA256`. With a handle, the checker compares the exact opted-in entries for this question against the public profile. It checks no other claims on the profile. The result separates three things.
+
+- **Review** gives the current curator decision and any active observation credit.
+- **Responses** lists other proposals that support, challenge or correct the entry. A response has its own review status.
+- **Uses** explains why a project selected a test. Each use links a specific test to its original evidence. Its current flag goes false if the test changes or expires. An earlier use stays visible even after withdrawal.
+
+[Compare releases](ARCHITECTURE.md#try-it-on-the-public-record) with `follow.py question` to see newly documented uses, changed entries and removed profile links. A new explanation may document a choice that happened earlier. Check `suggestion_changed` and `decisions` separately. Comparisons reject a silently removed or replaced use. They cannot prove the motivation, publisher identity or date of a choice. To dispute the account, cite its full use receipt and the proposal in an [evidence request](https://github.com/seankd3/science-engine/issues/new?template=evidence.yml).
+
+### Record a use as a project steward
+
+Choose the current test in `next/QUESTION.json` first. Its basis must match the report. Record the reasons in a trusted checkout. Include all the evidence that influenced the choice in one command by repeating `--cite`. Add `--root PATH` to work on a separate project.
+
+```sh
+python3 -ESB influence.py record QUESTION --cite PROPOSAL_RECEIPT "Explain exactly how this evidence shaped the test."
+```
+
+Keep the generated file in `uses/QUESTION/`. This is a project statement, separate from the scientific decision. A new recommendation can carry a new statement. Retain old files. The checker reconstructs the original report using the listed proposal receipts and the stated number of earlier decisions. It then checks the test's basis against those bytes. A historical use does not establish that a test was run or that this was the only evidence available.
+
+Ask for explicit agreement before linking a particular public receipt to a profile. Check control of the alias and conflicts with other roles. Store only approved receipts in `public_research.json` as [shown here](public_research.json), sorted per question. Use the same capitalization for an alias across the project. Sharing a proposal alone does not enroll it in a profile. Profile links can be removed by dropping the permission. Public copies may persist. Rebuild and check the exchange. If the last link to a profile or use file disappears, the builder stops for a maintainer to inspect and remove only the obsolete generated file before rebuilding. Keep original evidence and review files intact.
+
 ## Who decides
 
 Publication is a maintainer decision. Curators check the cited primary material, prior work and plausible alternatives. Reviewers should disclose conflicts and recuse themselves from their own work. A different alias alone cannot establish independence. Ask another reviewer to consider an appeal and preserve the earlier decision. Current governance relies on repository maintainers. No external institution is bound by these decisions.

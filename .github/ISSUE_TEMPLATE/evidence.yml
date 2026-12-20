@@ -44,4 +44,4 @@ body:
     id: attribution
     attributes:
       label: May we include this in the public record?
-      description: Optional. Give a public alias and reuse terms for your own contribution. The original source keeps its terms. Leave blank for discussion only.
+      description: Optional. Give a public alias and reuse terms for your own contribution. The original source keeps its terms. Say explicitly if you also want this contribution linked to your project profile. Leave blank for discussion only.

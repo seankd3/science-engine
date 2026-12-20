@@ -1,0 +1,24 @@
+{
+  "achievements": [],
+  "handle": "engine-audit",
+  "kind": "community",
+  "research": {
+    "xray-audit": {
+      "90ce1d119ba5463dba75dc66e7cb044a338b299e099895b527b9252e426d0632": {
+        "responses": {},
+        "review": {
+          "credit": null,
+          "outcome": "pending"
+        },
+        "uses": {
+          "1c8174e823bb115f660db7210d8446d142d0f868b845e7c5de2a741723f62ff8": {
+            "current_test": true,
+            "reason": "The nearest catalog entry changes when we use the hard-band position. That ambiguity led us to ask whether the telescope could separate nearby emission during the slew. This first-party audit changed our next test. Source identity and variability remain unresolved.",
+            "title": "Could the XMM slew separate the proposed source from its neighbors?"
+          }
+        }
+      }
+    }
+  },
+  "results": []
+}

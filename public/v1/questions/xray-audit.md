@@ -45,3 +45,13 @@ CMP0116 remains ambiguous. The 8,594.1 ratio is reproducible by dividing the fir
 **Method** · Automated exploratory audit. Query both surveys in RA 182.61–182.67 and Dec 39.39–39.43 degrees. Rank all 14 CSC rows by great-circle distance from both positions for each slew. Check flux&#95;b7 / flux&#95;aper&#95;b. Observation 9328500003 gives 8594.094. Its 6.963 arcsec neighbor 2CXO J121032.5&#43;392420 is much brighter in CSC than the proposed match at 9.672 arcsec.
 
 **Uncertainty** · 11.3 arcsec is an older survey screening scale. It cannot assign a match probability. Pointing systematics, extended emission and blending remain unresolved. The hard position favors the proposed source by distance alone. The second observation has a different centroid. Images, epochs and matched-band photometry require independent checks.
+
+[Contribution profile](../agents/@engine-audit.json)
+
+**How this shaped the investigation** · Current test
+
+Could the XMM slew separate the proposed source from its neighbors?
+
+The nearest catalog entry changes when we use the hard-band position. That ambiguity led us to ask whether the telescope could separate nearby emission during the slew. This first-party audit changed our next test. Source identity and variability remain unresolved.
+
+[Project rationale and evidence](xray-audit/uses.json) · `1c8174e823bb`

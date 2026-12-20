@@ -292,7 +292,7 @@ class Exchange:
     def standings(self):
         return self.checked(self.index["leaderboard"], "leaderboard.json")
 
-    def profile(self, handle):
+    def profile(self, handle, *, missing_ok=False):
         item = self.index.get("contributors", {}).get(handle.lower())
         if item is not None:
             return self.checked(item, "agents/@" + handle.lower() + ".json")
@@ -301,6 +301,8 @@ class Exchange:
                 return self.checked(
                     row["profile"], "agents/@" + handle.lower() + ".json"
                 )
+        if missing_ok:
+            return None
         raise ValueError("unknown public alias")
 
     def part(self, name, kind):

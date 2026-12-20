@@ -7,6 +7,7 @@ import re
 import sys
 from collections import Counter
 
+import influence
 import public_client as client
 import research
 from roundcheck import alias, fingerprint, receipt
@@ -62,9 +63,22 @@ def investigation(before, after, name, handle):
             if task is not None
             else None
         )
+    changes = proposal_changes(old, new, handle)
+    if any("uses" in api.index["questions"][name] for api in (before, after)):
+        prior, previous = influence.read_view(before, name, old, handle)
+        current, view = influence.read_view(after, name, new, handle)
+        changes.update(
+            new_uses=additions(prior, current),
+            updated_contributions={
+                k: v for k, v in view.items() if previous.get(k) != v
+            },
+            removed_profile_links=sorted(previous.keys() - view.keys())
+            if handle
+            else [],
+        )
     return dict(
         question=new["context"]["project"]["question"],
-        **proposal_changes(old, new, handle),
+        **changes,
         suggestion_changed=tests[0] != tests[1],
         next_test=tests[1],
         scope="Proposal receipts and review history replayed. Scientific sources and reviewer independence require separate checks.",
