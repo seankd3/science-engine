@@ -32,6 +32,8 @@ Use the kodiak-gray packet from kodiak-frame. Sort the 576 unsigned gray levels 
 
 If a new archive is available, check the 98 unresolved one-gap dates in audits/wave-peaks/bounds.json against original 2022 WVHT observations at station 46042, UTC minute 40. Can at least four distinct dates be proved misses for the six-hour selection? Report the source, quality flags, exact timestamps, units, and counts searched, usable, conflicting and decisive. Compare each valid reading with its inclusive hit threshold.
 
+**98 exact times requested** · NDBC station 46042 · `significant-wave-height` · [Check a local log](https://github.com/seankd3/science-engine/blob/main/SERIES.md#match-missing-readings)
+
 **[Could the XMM slew separate the proposed source from its neighbors?](questions/xray-audit.md)**
 
 For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare 2CXO J121033.5&#43;392433 with the nearby extended emission around 2CXO J121032.5&#43;392420. Account for the telescope response during the slew, pointing error, exposure and background. State a decision rule before comparing single-source and blended models. Cite the files and selection used.

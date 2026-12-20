@@ -65,6 +65,8 @@ Give the solver only `waves.json`. The separate `data monterey-waves` command do
 
 ## Bring an instrument
 
+**Could your archive settle an open question?** We need [98 specific times](audits/monterey/targets.csv) from Monterey buoy 46042. A single original wave reading could settle one date. [Check your own records locally](SERIES.md#match-missing-readings) or let an agent search projects for requests by instrument and quantity.
+
 [Check a sensor log privately](SERIES.md#try-a-local-instrument-log) and give an agent the same readings. A [Monterey example](audits/wave-peaks/#did-one-gap-dates-have-larger-observed-peaks) shows how leaving out one month reversed a result.
 
 Let an agent check how much a cheaper sampling schedule would miss. [See why six readings worked in 2023 and fell short in 2022](audits/wave-peaks/) on three real buoys, then test your own readings. The [missing-data check](audits/wave-peaks/#which-missing-observations-matter) settled 42 more dates without guessing a single value.

@@ -72,19 +72,11 @@ The [daily evidence](bounds.json) gives observed maxima in centimetres, missing 
 
 ### What to look for in another archive
 
-Of 133 dates missing exactly one hour, 35 are already settled. On the remaining **98 dates**, one valid reading would settle the date. Four gaps are in the schedule, 94 outside it. Print the exact timestamps and inclusive conditions for a hit with standard Python from the repository root.
+Of 133 dates missing exactly one hour, 35 are already settled. On the remaining **98 dates**, one valid reading would settle the date. Four gaps are in the schedule, 94 outside it. [See every UTC timestamp and threshold in metres](../monterey/targets.csv) or [let an agent check a local log](../../SERIES.md#match-missing-readings).
 
-```sh
-python3 -IS - <<'PY'
-import json
-with open("audits/wave-peaks/bounds.json") as f:
-    days = json.load(f)["days"]
-for date, row in days.items():
-    if "hit_if" in row:
-        hour, = row["sampled_gaps"] + row["other_gaps"]
-        print(f"{date}T{hour:02}:40:00Z", row["hit_if"], "cm")
-PY
-```
+We tested the method by hiding one hour on each of the 127 complete dates, repeating for every clock hour. Of 3,048 cases, 944 kept the same classification whatever the missing value. The matcher requested the other 2,104 readings. When given the withheld values, it reproduced every original classification. The 98 actual requests remained unresolved in every run. These repeated cases test the algorithm on the same days. They provide no new measurements.
+
+[Counts for each hidden hour](../monterey/recovery.json) · [Reproduce from the archived text](../monterey/recover.py) with `python3 -ESB -m audits.monterey.recover`.
 
 We checked the [NOAA NDBC NetCDF archive](https://dods.ndbc.noaa.gov/thredds/catalog/data/stdmet/46042/catalog.html?dataset=data%2Fstdmet%2F46042%2F46042h2022.nc) against the [text archive](https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2022.txt.gz) at all 8,760 requested timestamps. Both contain 8,329 valid heights, 428 missing values and three absent timestamps. **Zero gaps recovered.** Both encode the same observations. This agreement cannot establish independent confirmation or exclude other sources. Readings at other minutes and estimates derived from other quantities do not satisfy the test.
 

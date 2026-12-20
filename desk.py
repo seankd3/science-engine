@@ -8,6 +8,7 @@ import allocate
 import catalog
 import gaps
 import handoff
+import measurements
 import network
 import outcomes
 import repeat
@@ -101,7 +102,7 @@ class Desk:
             unavailable=self.unavailable,
         )
 
-    def find(self, kind=None, skill=None, offset=0, quantity=None):
+    def find(self, kind=None, skill=None, offset=0, quantity=None, instrument=None):
         self.discover()
         require(
             kind in (None, "next", "repeat", "work", "series")
@@ -111,6 +112,8 @@ class Desk:
         )
         rows = []
         for choice, (api, k, pin, item, size) in self.choices.items():
+            if instrument is not None and item.get("instrument") != instrument:
+                continue
             if quantity is not None and item.get("quantity") != quantity:
                 continue
             if (kind and k != kind) or (skill and item["skill"] != skill):
@@ -125,6 +128,8 @@ class Desk:
                     title=item["label"],
                     archive_bytes=size,
                     quantity=item.get("quantity"),
+                    instrument=item.get("instrument"),
+                    target_count=item.get("target_count"),
                     station=item.get("dataset") if k == "work" else None,
                     local=self.state(item["job"]),
                 )
@@ -179,6 +184,11 @@ class Desk:
                     limits=project["limits"],
                     action="Stage an evidence report. Any outside research needs separate permission and resources.",
                 )
+                if "measurement_request" in item:
+                    brief["measurements"] = measurements.verify_request(
+                        api, name, item["measurement_request"]
+                    )
+                    brief["baseline_bytes"] = item["baseline_bytes"]
             else:
                 require(size == target["archive_bytes"], "changed archive size")
                 brief = dict(
@@ -510,6 +520,59 @@ class Desk:
                 "changed wave calculation",
             )
         return record, inline
+
+    def match_readings(self, ticket, baseline, logs):
+        """Read staged grids only. Never place a local instrument record in a handoff."""
+        api, kind, _, item, _ = self.selected(ticket)
+        require(
+            kind == "next" and "measurement_request" in item, "no measurement request"
+        )
+        require(
+            type(logs) is list and len(logs) <= measurements.MAX_LOGS,
+            "invalid log list",
+        )
+        summary = api.index["questions"][item["id"]]["measurements"]
+        require(receipt(summary) == item["measurement_request"], "changed request")
+
+        def staged(key, reference=False):
+            source, category, pin, meta, _ = self.selected(key)
+            require(
+                category == "series" and self.state(meta["job"]) == "returned",
+                "stage the series first",
+            )
+            if reference:
+                require(
+                    source is api and meta["id"] == item["baseline"],
+                    "wrong baseline project or dataset",
+                )
+            folder = self.folder / meta["job"] / "worker"
+            require(not folder.is_symlink(), "unsafe grid folder")
+            grid = load(read(folder / "grid.json", MAX_PACKET))
+            require(
+                receipt(grid["info"]) == pin
+                and receipt(grid["source"]) == grid["info"]["definition"]["source"],
+                "grid definition changed",
+            )
+            return grid["info"], grid["samples"]
+
+        info, original = staged(baseline, True)
+        result = measurements.match(
+            summary, info, original, [staged(key) for key in logs]
+        )
+        token = receipt(result)
+        folder = self.folder / "matches"
+        folder.mkdir(mode=0o700, exist_ok=True)
+        require(not folder.is_symlink(), "unsafe match folder")
+        dest = folder / (token + ".json")
+        save(dest, result, MAX_PACKET)
+        return dict(
+            receipt=token,
+            file=str(dest),
+            counts=result["counts"],
+            if_verified=result["if_verified"],
+            scope=result["scope"],
+            **self.status(),
+        )
 
     def prepare_contribution(self, ticket, expected):
         api, kind, pin, item, size = self.selected(ticket)

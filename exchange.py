@@ -8,6 +8,7 @@ from pathlib import Path
 import buoy
 import catalog
 import influence
+import measurements
 import parts
 import publisher
 import repeat
@@ -113,6 +114,14 @@ def render_board(standings, boards, index, sources):
                     "",
                 ]
             )
+            if "measurements" in item:
+                req = item["measurements"]
+                lines.extend(
+                    [
+                        f"**{req['targets']} exact times requested** · {research.prose(req['instrument'])} · `{req['quantity']}` · [Check a local log](https://github.com/seankd3/science-engine/blob/main/SERIES.md#match-missing-readings)",
+                        "",
+                    ]
+                )
     for heading, group in (
         ("Investigations", "questions"),
         ("Shared studies", "studies"),
@@ -479,6 +488,7 @@ def snapshot():
     studies = shared_studies(add)
     require(not studies.keys() & work.keys(), "duplicate study ID")
     sources = datasets(rounds, studies, add, work)
+    measurements.publish(questions, sources)
     index = dict(
         protocol=VERSION,
         repository=repository,

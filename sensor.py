@@ -17,12 +17,12 @@ from roundcheck import MAX_ANSWER, MAX_PACKET, encode, fields, read, receipt
 from verify import load, require, sha
 
 
-def inspect(config, raw):
+def readings(config, raw):
     fields(config, {"repository", "dataset", "source", "measurement"})
     fields(config["source"], set(catalog.ATTRS) - {"format"})
     fields(config["measurement"], set(series.MEASUREMENT))
-    repo = public_client.repo_name(config["repository"])
-    key = catalog.slug(config["dataset"])
+    public_client.repo_name(config["repository"])
+    catalog.slug(config["dataset"])
     source = catalog.dataset(
         dict(**config["source"], format="csv", bytes=len(raw), sha256=sha(raw))
     )
@@ -30,9 +30,14 @@ def inspect(config, raw):
         **config["measurement"], protocol=series.PROTOCOL, source=receipt(source)
     )
     info, slots = series.extract(spec, source, raw)
+    return source, info, slots
+
+
+def inspect(config, raw):
+    source, info, slots = readings(config, raw)
     return dict(
-        repository=repo,
-        dataset=key,
+        repository=config["repository"],
+        dataset=config["dataset"],
         source=source,
         series=info,
         audit=gaps.audit(info, slots),

@@ -41,6 +41,49 @@ The grid must contain whole blocks, beginning with the series start. Choose a no
 
 In each row, `sampled` and `other` are maxima of known ticks inside and outside the schedule. A null maximum means that group has no usable reading. Gap lists give positions within that block. A complete outside group can force a hit. A complete scheduled group can force a miss. For an unresolved block with one gap, `hit_if` gives the inclusive threshold that a recovered value must meet for a hit. Reuse `--samples` to distinguish flagged, absent and missing values. See the [Monterey example](audits/wave-peaks/#which-missing-observations-matter).
 
+## Match missing readings
+
+Start with the [98 requested times](audits/monterey/targets.csv) for [NOAA station 46042](datasets/monterey-2022.json). Each row gives a UTC time and the inclusive condition for the six-reading schedule to count as a hit that day. For January 2 at 03:40, 2.14 metres would mean a hit and 2.15 metres a miss. These are thresholds. The original readings are still missing.
+
+**Check the source first.** Only original 2022 WVHT reports from that instrument at those times can answer this request. The [text and NetCDF copies](audits/wave-peaks/#what-to-look-for-in-another-archive) have already been compared. Stop if you have no additional source. No nearby buoys, estimates, other minutes or new measurements can replace these historical observations.
+
+### Find requests and see the times
+
+These commands use only the checkout and standard Python. The third command reconstructs every target and its threshold from the approved baseline.
+
+```sh
+mkdir -p state
+python3 -ESB network.py discover --mirror . --kind next --instrument 'NDBC station 46042'
+python3 -ESB measurements.py wave-peaks --mirror . --max-bytes 613602 > state/times.json
+```
+
+Try `--quantity significant-wave-height` to search more broadly. Omit `--kind next` to see both requests and available series. For a remote baseline use `--ref FULL_COMMIT` in place of `--mirror .` with optional `--repo OWNER/REPO`, `--pin INDEX_SHA256` and `--expect MEASUREMENT_REQUEST_SHA256` from discovery. The archive budget excludes description and question reads. Remote reads disclose which public files you access. Use a local mirror to stay offline.
+
+### Compare an additional log privately
+
+Use the [metadata format](examples/thermometer.json) and [CSV rules](#accepted-files) below. Preserve source attribution and the instrument's real timing, calibration and uncertainty. For this case the fields must match `NDBC station 46042`, `significant-wave-height`, `m` and two decimal places. The log can cover a smaller interval. Mark the 99.00 missing code with a blank value and status `missing`. Keep original quality flags and source files available separately. Never change instrument labels to force a match.
+
+```sh
+python3 -ESB measurements.py wave-peaks --mirror . --log METADATA.json READINGS.csv > state/private-match.json
+```
+
+Run in a private directory and protect the output. It includes matching times, candidate values and source fingerprints. Each of up to eight `--log` pairs is opened locally. No tool uploads your records or operates equipment. Keep the report private. Share only permitted evidence after reviewing the original source, timing, units and quality.
+
+| Result | Meaning |
+|---|---|
+| `no_row`, `missing`, `flagged` | No row at that exact timestamp, no value or a suspect measurement. All remain unsettled. |
+| `conflict` | Usable readings differ, another record flags the reading, or a contributing log disagrees with known baseline values elsewhere. Resolve the discrepancy before using it. |
+| `hit`, `miss` | A provisional result in one block. Repeated matching copies count once. Each log's `known_pairs` and `disagreements` show its overlap with usable baseline readings. No overlap provides no cross-check. |
+| `if_verified` | The bounds if the candidates survive review. This does not modify public data or establish a finding. |
+
+The matching rule uses exact UTC seconds. A one-second offset stays unmatched. It compares integer ticks and treats equality as a hit. An invalid range or incompatible unit stops the check. Record the number searched and all discrepancies. If permitted, [submit a proposal](RESEARCH.md) with the original source and exact rows. Never attach the private match report by default.
+
+### Publish a request for your own study
+
+Copy [the rule](requests/wave-peaks.json) to `requests/QUESTION.json` in your project. Use the current `next` fingerprint from discovery for `test`, the baseline dataset ID and the `series` fingerprint for that dataset. Set the block length, sorted zero-based offsets, tolerance in ticks and minimum total hits in advance. Set `valid_ticks` to an inclusive integer range or null. This range screens supplied values. The bounds still allow unrestricted completions of unknown values.
+
+[Rebuild the exchange](NETWORK.md) from trusted tools. An active request needs an unsettled decision and at least one block where exactly one missing value can determine its outcome. The publisher records a fingerprint of the target list. It drops the request when the source series or test changes. Assess the new evidence before issuing a replacement. This protocol covers fixed peak schedules on regular series. It does not qualify evidence about a different quantity or method.
+
 ## Try a local instrument log
 
 Use the invented [thermometer CSV](examples/thermometer.csv) and [description](examples/thermometer.json). Start with a private check. It reads the files locally and prints a report. It makes no project and contacts no service.

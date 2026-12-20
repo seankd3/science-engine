@@ -132,6 +132,40 @@ def repeat_pin(name, item):
     return digest(canonical([item["task"]["sha256"], item["reference"]["sha256"]]))
 
 
+def request_details(item, task, feed):
+    """Expose an optional request only for the exact current test and series."""
+    req = item.get("measurements")
+    if req is None:
+        return {}
+    rule = req["rule"]
+    if rule["protocol"] != "science-engine/one-gap-1" or rule["test"] != digest(
+        canonical(task)
+    ):
+        return {}
+    key = identifier(rule["dataset"])
+    record = feed.get(key, {})
+    if "series" not in record or digest(canonical(record["series"])) != rule["series"]:
+        return {}
+    spec = record["series"]["definition"]
+    require(
+        all(req[k] == spec[k] for k in ("instrument", "unit", "quantity", "places"))
+        and type(req["targets"]) is int
+        and 1 <= req["targets"] <= 50000
+        and type(req["instrument"]) is str
+        and req["instrument"].isprintable()
+        and len(req["instrument"]) <= 500,
+        "invalid measurement request",
+    )
+    return dict(
+        quantity=identifier(req["quantity"]),
+        instrument=req["instrument"],
+        measurement_request=digest(canonical(req)),
+        target_count=req["targets"],
+        baseline=key,
+        baseline_bytes=record["source"]["bytes"],
+    )
+
+
 def inventory(api):
     # Only the index and source descriptions. No participant URLs or answers.
     size(api.index["datasets"], "datasets.json", MAX_FEED)
@@ -194,6 +228,7 @@ def inventory(api):
                     label=source["title"],
                     input_bytes=count,
                     quantity=identifier(spec["quantity"]),
+                    instrument=spec["instrument"],
                     unit=spec["unit"],
                     start=spec["start"],
                     end=spec["end"],
@@ -240,6 +275,7 @@ def inventory(api):
                 "next",
                 digest(canonical(task)),
                 dict(
+                    **request_details(item, task, feed),
                     id=name,
                     label=task["title"],
                     skill=task["skill"],
@@ -339,7 +375,15 @@ def inventory(api):
         )
 
 
-def discover(sources, mirrors=(), kind=None, max_bytes=None, skill=None, quantity=None):
+def discover(
+    sources,
+    mirrors=(),
+    kind=None,
+    max_bytes=None,
+    skill=None,
+    quantity=None,
+    instrument=None,
+):
     check_sources(sources)
     require(1 <= len(sources) + len(mirrors) <= MAX_SOURCES, "choose 1 to 16 sources")
     require(max_bytes is None or max_bytes >= 0, "invalid input budget")
@@ -381,6 +425,8 @@ def discover(sources, mirrors=(), kind=None, max_bytes=None, skill=None, quantit
                 continue
             if quantity is not None and item.get("quantity") != quantity:
                 continue
+            if instrument is not None and item.get("instrument") != instrument:
+                continue
             count = item["input_bytes"]
             if max_bytes is not None and (count is None or count > max_bytes):
                 continue
@@ -408,8 +454,9 @@ def main():
         help="only next tests or repeats matching this skill",
     )
     p.add_argument(
-        "--quantity", type=identifier, help="only series measuring this quantity"
+        "--quantity", type=identifier, help="series or open requests for this quantity"
     )
+    p.add_argument("--instrument", help="exact instrument name for a series or request")
     a = cli.parse_args()
     if a.action == "lock":
         return lock(a.revisions)
@@ -420,6 +467,7 @@ def main():
         a.max_bytes,
         a.skill,
         a.quantity,
+        a.instrument,
     )
 
 

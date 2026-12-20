@@ -1,0 +1,156 @@
+{
+  "complete_days": 127,
+  "counts": {
+    "already_hit": 616,
+    "already_miss": 328,
+    "requested_hit": 1976,
+    "requested_miss": 128
+  },
+  "direct_classification": {
+    "hit": 108,
+    "miss": 19
+  },
+  "hidden_cases": 3048,
+  "original_targets": 98,
+  "request": "e32c7c3d7384d28228b5ca6ab2e27baf051be3b1101b8c7ff73b48a0b687eb15",
+  "scope": "Retrospective check using the same complete dates 24 times. No additional observations or estimates for existing gaps.",
+  "series": "4408c1f69f81a71a3bb466065a6b2d8345035e256a6390b80caf612f841c79fb",
+  "source_sha256": "3c23a2d7589c439bfdde380f3ca747225067159ce29c06c7bcb74d18b11cf33c",
+  "trials": [
+    {
+      "already_hit": 106,
+      "hidden_utc_hour": 0,
+      "requested_hit": 2,
+      "requested_miss": 19
+    },
+    {
+      "already_miss": 17,
+      "hidden_utc_hour": 1,
+      "requested_hit": 108,
+      "requested_miss": 2
+    },
+    {
+      "already_hit": 106,
+      "hidden_utc_hour": 2,
+      "requested_hit": 2,
+      "requested_miss": 19
+    },
+    {
+      "already_miss": 19,
+      "hidden_utc_hour": 3,
+      "requested_hit": 108
+    },
+    {
+      "already_miss": 19,
+      "hidden_utc_hour": 4,
+      "requested_hit": 108
+    },
+    {
+      "already_hit": 105,
+      "hidden_utc_hour": 5,
+      "requested_hit": 3,
+      "requested_miss": 19
+    },
+    {
+      "already_miss": 18,
+      "hidden_utc_hour": 6,
+      "requested_hit": 108,
+      "requested_miss": 1
+    },
+    {
+      "already_miss": 19,
+      "hidden_utc_hour": 7,
+      "requested_hit": 108
+    },
+    {
+      "already_miss": 19,
+      "hidden_utc_hour": 8,
+      "requested_hit": 108
+    },
+    {
+      "already_hit": 103,
+      "hidden_utc_hour": 9,
+      "requested_hit": 5,
+      "requested_miss": 19
+    },
+    {
+      "already_miss": 17,
+      "hidden_utc_hour": 10,
+      "requested_hit": 108,
+      "requested_miss": 2
+    },
+    {
+      "already_miss": 19,
+      "hidden_utc_hour": 11,
+      "requested_hit": 108
+    },
+    {
+      "already_miss": 19,
+      "hidden_utc_hour": 12,
+      "requested_hit": 108
+    },
+    {
+      "already_hit": 107,
+      "hidden_utc_hour": 13,
+      "requested_hit": 1,
+      "requested_miss": 19
+    },
+    {
+      "already_miss": 18,
+      "hidden_utc_hour": 14,
+      "requested_hit": 108,
+      "requested_miss": 1
+    },
+    {
+      "already_miss": 19,
+      "hidden_utc_hour": 15,
+      "requested_hit": 108
+    },
+    {
+      "already_miss": 19,
+      "hidden_utc_hour": 16,
+      "requested_hit": 108
+    },
+    {
+      "already_miss": 18,
+      "hidden_utc_hour": 17,
+      "requested_hit": 108,
+      "requested_miss": 1
+    },
+    {
+      "already_miss": 19,
+      "hidden_utc_hour": 18,
+      "requested_hit": 108
+    },
+    {
+      "already_miss": 18,
+      "hidden_utc_hour": 19,
+      "requested_hit": 108,
+      "requested_miss": 1
+    },
+    {
+      "already_miss": 17,
+      "hidden_utc_hour": 20,
+      "requested_hit": 108,
+      "requested_miss": 2
+    },
+    {
+      "already_miss": 17,
+      "hidden_utc_hour": 21,
+      "requested_hit": 108,
+      "requested_miss": 2
+    },
+    {
+      "already_miss": 17,
+      "hidden_utc_hour": 22,
+      "requested_hit": 108,
+      "requested_miss": 2
+    },
+    {
+      "already_hit": 89,
+      "hidden_utc_hour": 23,
+      "requested_hit": 19,
+      "requested_miss": 19
+    }
+  ]
+}

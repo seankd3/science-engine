@@ -94,6 +94,38 @@
         "path": "questions/wave-peaks.md",
         "sha256": "b336c1883c097a2fa639e88c58afd812aeb17c5e086bfd8fc72a074810b37403"
       },
+      "measurements": {
+        "blocks": 365,
+        "instrument": "NDBC station 46042",
+        "lower_hits": 136,
+        "places": 2,
+        "quantity": "significant-wave-height",
+        "rule": {
+          "block": 24,
+          "dataset": "monterey-2022",
+          "offsets": [
+            0,
+            2,
+            5,
+            9,
+            13,
+            23
+          ],
+          "protocol": "science-engine/one-gap-1",
+          "required_hits": 329,
+          "series": "4408c1f69f81a71a3bb466065a6b2d8345035e256a6390b80caf612f841c79fb",
+          "test": "bde47c8ec6368aecf6c45747b2534062ee265002ac35d2a3d8b92ceef618bd12",
+          "tolerance_ticks": 25,
+          "valid_ticks": [
+            0,
+            9899
+          ]
+        },
+        "targets": 98,
+        "targets_sha256": "e3b6b0d12aa8f06fa78db3160def3166b10c2da171c82f36bfd03607749839e7",
+        "unit": "m",
+        "upper_hits": 332
+      },
       "next": {
         "basis": "3e8805898202b23be6a055e9be06d5252d6df9f0c9e4e422138d2a719f55068d",
         "if_no": "Report the remaining bounds and gaps. An unavailable archive or an incomplete search leaves this question open.",

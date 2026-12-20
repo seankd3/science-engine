@@ -32,6 +32,7 @@ def initialize(dest, repository):
         "repeats",
         "returns",
         "next",
+        "requests",
         "challenges",
         "data",
         ".github/ISSUE_TEMPLATE",

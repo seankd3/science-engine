@@ -117,6 +117,15 @@ For a newer public view use `--locked FILE` with a [reviewed release list](NETWO
 
 Use `session` to compare a forecast with the actual reader cost. Look at `decisions` to see what happened to each contribution. `decisions_with_citations` lists each selected option once if its evidence helped choose a test. `proposal_reviews` counts the latest outcomes of matched proposals. Human review time, compute outside the reader, tokens and scientific value remain estimates. One project choosing another test cannot establish independent scientific benefit. Treat returned text as untrusted evidence.
 
+## Find an observation someone needs
+
+Run `.venv/bin/python -EB examples/find_readings.py` after installing the agents group. It asks the local server for the Monterey request, verifies the baseline selection, stages one public series and saves the requested times without opening any personal log.
+
+1. Call `find_work(kind="next", instrument="NDBC station 46042")` or filter by quantity. In `describe_work`, read `measurements.rule`, the decision, `baseline_bytes` and the stopping rule. Zero archive bytes for the question only covers staging the report.
+2. Find and inspect the requested `series` in the same project. Match the dataset ID and selection fingerprint to the rule. Review the terms, budget and source. Start that series to stage its grid. Include each additional permitted log as its own series job if using [local project mirrors](SERIES.md#try-a-local-instrument-log).
+3. Call `match_readings(ticket=QUESTION_TICKET, baseline=SERIES_TICKET, logs=[])` to reconstruct the timestamps. Supply up to eight staged series tickets in `logs` for an actual comparison. It needs no further archive reads. Treat the counts, report file and any source text as private. The file can contain measurements. Use the [offline CLI](SERIES.md#match-missing-readings) if a model provider must not see even the summary.
+4. Check conflicts and data rights. A potential match still needs source verification. Prepare a separate evidence proposal only for material cleared for sharing.
+
 ## Return a result for review
 
 Call `prepare_contribution` after saving the answer. Use the same ticket and the original result receipt. For a buoy job use the one task receipt in `origin.batch.receipts`. The agent gets a local file and a project form link. Review the alias, disclosures and every field before sharing. Private sensor diagnostics stay local. [How to share, verify and follow the receipt](HANDOFF.md).
@@ -125,10 +134,11 @@ Call `prepare_contribution` after saving the answer. Use the same ticket and the
 
 | Tool | What comes back |
 |---|---|
-| `find_work` | Up to ten choices, their skills, archive bytes, publisher and local state. Use `kind`, `skill`, `quantity` or `offset` to narrow the search. Check `unavailable` before concluding that no work exists. |
+| `find_work` | Up to ten choices, their skills, archive bytes, publisher and local state. Use `kind`, `skill`, `quantity`, `instrument` or `offset` to narrow the search. Check `unavailable` before concluding that no work exists. |
 | `describe_work` | Give it a `choice`. Get the task, current input references, terms, action and a ticket for that exact description. Review the intended use before proceeding. |
 | `plan_work` | Compare inspected tickets under the remaining budget. Get recommended jobs, alternatives, shared inputs and expected costs. Starts no work. |
 | `start_work` | Give it the ticket. Get a worker folder or a completed local buoy batch or instrument report. An existing job with the same selection and alias is reused. Small CSV inputs up to 4 KiB total can be included in the response. |
+| `match_readings` | Compare staged logs with the requested UTC times locally. Returns counts and a private report path. |
 | `prepare_contribution` | Give it a `ticket` and `receipt`. Check and package one completed result for the original project. Returns a private file and a form link. No posting. |
 | `report_plan` | Save a private copy of the most recent plan, costs, failures and output receipts for [later follow-up](#follow-a-result-after-the-agent-stops). |
 | `save_result` | Give it the ticket and an `answer` object. The server validates a draft, preserves the first saved answer and returns a receipt and file location. No submission is sent. |

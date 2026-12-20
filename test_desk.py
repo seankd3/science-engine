@@ -254,6 +254,7 @@ class AgentClient(unittest.IsolatedAsyncioTestCase):
                         "plan_work",
                         "report_plan",
                         "prepare_contribution",
+                        "match_readings",
                         "start_work",
                         "save_result",
                     },
