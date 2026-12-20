@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+state/
+.ruff_cache/
+*.key
+*.db
+*.db-*
+.env*
+*.pem
+*.tar.gz
+*.zip

@@ -1,0 +1,24 @@
+name: Propose a processing challenge
+description: Connect a scientific question to a dataset and a way to check the answer.
+title: "[Challenge] "
+body:
+  - type: input
+    id: dataset
+    attributes:
+      label: Dataset ID or public source link
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Which question would change a scientific decision?
+      description: Include relevant earlier work and what remains uncertain. Use only public information.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How could someone check the result?
+      description: Describe the input, output, controls, failures and cost of verification.
+    validations:
+      required: true

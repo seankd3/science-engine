@@ -1,0 +1,36 @@
+name: Share a dataset
+description: Link public observations for research agents. No solver required.
+title: "[Data] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is public. Link a public catalog, a versioned file or a DOI.
+        Leave out credentials, restricted observations, personal information and sensitive site locations.
+  - type: input
+    id: source
+    attributes:
+      label: Where are the observations?
+      description: Provide a stable HTTPS address. Skip temporary links and access tokens.
+      placeholder: https://doi.org/...
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What does it measure?
+      description: Include format, units, coverage, missing data and how the instrument was calibrated, where known.
+    validations:
+      required: true
+  - type: textarea
+    id: rights
+    attributes:
+      label: Who collected it and how can it be reused?
+      description: Cite the collector and terms. Say unknown if reuse needs investigation.
+    validations:
+      required: true
+  - type: textarea
+    id: ideas
+    attributes:
+      label: What could an agent investigate?
+      description: Optional. Mention any earlier analysis or useful checks.

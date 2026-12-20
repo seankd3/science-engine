@@ -1,0 +1,11 @@
+{
+  "dataset": "station-pulses",
+  "project": {
+    "title": "Will the third sensor agree?",
+    "mission": "seismic",
+    "question": "Which transients in two recordings also appear on a third station?",
+    "method": "Use two synchronized traces to predict a peak or abstain. The third trace stays out of the input packet.",
+    "limitations": "Synthetic practice for coincidence detection. No geophysical cause is implied.",
+    "appeal": "Provide the original entry, challenge hash and a reproducible counterexample to the host."
+  }
+}

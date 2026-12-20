@@ -1,0 +1,16 @@
+{
+  "dataset": "squid-records",
+  "project": {
+    "title": "Extend a historical observation list",
+    "question": "Which pre-2000 Canary Islands giant squid encounters can be documented beyond this two-event starting list?",
+    "already_known": [
+      "March 1994, southern Tenerife, Museos de Tenerife",
+      "7 July 1995, southern Tenerife, Perales-Raya et al. Table 1"
+    ],
+    "method": "Find an original record. State approximate location, date precision, source page or specimen and identification uncertainty.",
+    "acceptance": "Check the primary record, date, region and prior events. Two sources describing one animal count once. This is a literature exercise, not a claim of a new species.",
+    "limits": "Use public sources only. No outreach, sensitive locations, personal data or automatic submissions to external catalogs.",
+    "credit": "One curator-reviewed contribution per distinct case. No official discovery or priority implied.",
+    "appeal": "Keep your receipt and submit a documented correction to the local curator."
+  }
+}

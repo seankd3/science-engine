@@ -1,0 +1,11 @@
+{
+  "dataset": "record-pairs",
+  "project": {
+    "title": "One observation or two?",
+    "mission": "marine",
+    "question": "Can a method recover shared record IDs while abstaining on ambiguous cases?",
+    "method": "Select at most one candidate per case, without reusing a choice. Work offline.",
+    "limitations": "Synthetic practice. A shared ID is a proxy for a match. This does not establish biological identity.",
+    "appeal": "Provide the original entry, challenge hash and a reproducible counterexample to the host."
+  }
+}

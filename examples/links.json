@@ -1,0 +1,11 @@
+{
+  "mission": "marine",
+  "title": "Match two small catalogs",
+  "question": "Can location and year recover links between archive records?",
+  "source": "Invented example for learning the file format.",
+  "units": "Kilometres and years, absolute differences.",
+  "method": "Make one guess per case using only the visible features. Pass when uncertain. Work offline.",
+  "limitations": "Four artificial examples. A shared identifier is a proxy for a match. No biological claim.",
+  "rights": "Original simulated data for local practice. No external observations.",
+  "appeal": "Compare your receipt and original picks with the local organizer before accepting the ranking."
+}

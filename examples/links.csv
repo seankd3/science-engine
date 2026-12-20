@@ -1,0 +1,8 @@
+case,choice,km,years,shared_id
+ray-01,dock-11,0,0,1
+ray-01,dock-12,2,1,0
+ray-02,dock-11,0.02,0,0
+ray-02,dock-13,0.01,0,1
+ray-03,dock-14,0,0,0
+ray-03,dock-15,0,0,1
+ray-04,dock-16,22,1,0

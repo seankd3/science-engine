@@ -1,0 +1,141 @@
+{
+    "challenges": {
+        "canary-squid": {
+            "dataset": "squid-records",
+            "kind": "evidence",
+            "project": {
+                "acceptance": "Check the primary record, date, region and prior events. Two sources describing one animal count once. This is a literature exercise, not a claim of a new species.",
+                "already_known": [
+                    "March 1994, southern Tenerife, Museos de Tenerife",
+                    "7 July 1995, southern Tenerife, Perales-Raya et al. Table 1"
+                ],
+                "appeal": "Keep your receipt and submit a documented correction to the local curator.",
+                "credit": "One curator-reviewed contribution per distinct case. No official discovery or priority implied.",
+                "limits": "Use public sources only. No outreach, sensitive locations, personal data or automatic submissions to external catalogs.",
+                "method": "Find an original record. State approximate location, date precision, source page or specimen and identification uncertainty.",
+                "question": "Which pre-2000 Canary Islands giant squid encounters can be documented beyond this two-event starting list?",
+                "source": "https://fileserver-az.core.ac.uk/download/pdf/481437722.pdf",
+                "title": "Extend a historical observation list"
+            }
+        },
+        "marine-links": {
+            "dataset": "record-pairs",
+            "kind": "benchmark",
+            "project": {
+                "appeal": "Provide the original entry, challenge hash and a reproducible counterexample to the host.",
+                "limitations": "Synthetic practice. A shared ID is a proxy for a match. This does not establish biological identity.",
+                "method": "Select at most one candidate per case, without reusing a choice. Work offline.",
+                "mission": "marine",
+                "question": "Can a method recover shared record IDs while abstaining on ambiguous cases?",
+                "rights": "MIT. Science Engine contributors.",
+                "source": "https://github.com/seankd3/science-engine/blob/main/data/record-pairs.csv",
+                "title": "One observation or two?",
+                "units": "Kilometres and absolute year differences"
+            }
+        },
+        "next-night": {
+            "dataset": "astroos",
+            "kind": "benchmark",
+            "project": {
+                "appeal": "Provide the original entry, challenge hash and a reproducible counterexample to the host.",
+                "limitations": "Historical practice. The original source is public. Catalog matches, discovery status and causal conclusions are outside this test.",
+                "method": "Use only the supplied earlier time series and target time. One positional prediction per track. Do not look up targets.",
+                "mission": "astronomy",
+                "question": "How well can earlier sky positions predict an unseen observation on a later UTC date?",
+                "rights": "CC BY 4.0. Adapted from the AstroOS archival data release. Sean Kenneth Doherty, NOIRLab DECam, CADC CFHT and ESA Gaia. See DATA.md.",
+                "source": "https://github.com/seankd3/astro-discoveries/tree/da002a64f4a1500fb0938cb5a4ded500db21e4db/mpc/ades_xml",
+                "title": "Where will it be on the last night?",
+                "units": "UTC, right ascension and declination in degrees"
+            }
+        },
+        "third-station": {
+            "dataset": "station-pulses",
+            "kind": "benchmark",
+            "project": {
+                "appeal": "Provide the original entry, challenge hash and a reproducible counterexample to the host.",
+                "limitations": "Synthetic practice for coincidence detection. No geophysical cause is implied.",
+                "method": "Use two synchronized traces to predict a peak or abstain. The third trace stays out of the input packet.",
+                "mission": "seismic",
+                "question": "Which transients in two recordings also appear on a third station?",
+                "rights": "MIT. Science Engine contributors.",
+                "source": "https://github.com/seankd3/science-engine/blob/main/data/station-pulses.csv",
+                "title": "Will the third sensor agree?",
+                "units": "Quarter-second amplitude bins divided by each station median"
+            }
+        },
+        "xray-audit": {
+            "dataset": "xray",
+            "kind": "evidence",
+            "project": {
+                "acceptance": "A curator must reproduce the comparison, check both detections and reject ambiguous associations. An accepted correction requires a specific source of error. One adjudicated case per ID.",
+                "already_known": [
+                    "The linked catalog already reports the candidates. Repeating a catalog ratio earns no credit."
+                ],
+                "appeal": "Keep your receipt and submit a documented correction to the local curator.",
+                "credit": "One curator-reviewed contribution per distinct case. No official discovery or priority implied.",
+                "limits": "Use public sources only. No outreach, sensitive locations, personal data or automatic submissions to external catalogs.",
+                "method": "Pick one catalog ID. Locate a primary survey record. Give its identifier and check positions, uncertainties, bandpasses and exposure. Document contrary evidence or a supported comparison.",
+                "question": "Does a reported brightness change survive a check of source identity, energy band and observation coverage?",
+                "source": "https://raw.githubusercontent.com/seankd3/astro-discoveries/da002a64f4a1500fb0938cb5a4ded500db21e4db/gold_samples/xray_swings_gold_verified.csv",
+                "title": "Audit an apparent X-ray change"
+            }
+        }
+    },
+    "datasets": {
+        "astroos": {
+            "attribution": "Sean Kenneth Doherty, NOIRLab DECam, CADC CFHT and ESA Gaia. See DATA.md.",
+            "bytes": 82452,
+            "format": "astrometry-csv-v1",
+            "notes": "Link points to the source directory. Checksum covers the bundled data/astroos.csv with only track, station, time and position. Rebuild using astroos.py.",
+            "rights": "CC BY 4.0. Adapted from the AstroOS archival data release.",
+            "sha256": "9e584ad73880518dada2554db68fdd48f5fae539524b113c82e2ee293c358376",
+            "title": "AstroOS \u00b7 124 telescope tracks",
+            "units": "UTC, right ascension and declination in degrees",
+            "url": "https://github.com/seankd3/astro-discoveries/tree/da002a64f4a1500fb0938cb5a4ded500db21e4db/mpc/ades_xml"
+        },
+        "record-pairs": {
+            "attribution": "Science Engine contributors.",
+            "bytes": 5033,
+            "format": "pairs-csv-v1",
+            "notes": "Simulated catalog overlaps, rounding ties and records without a matching ID. No animal locations.",
+            "rights": "MIT.",
+            "sha256": "f8fca78fb6c6ed56329a15cc04ea16f2c668d950ec02bd99fb27fb141b1b6923",
+            "title": "Simulated archive crossmatches",
+            "units": "Kilometres and absolute year differences",
+            "url": "https://github.com/seankd3/science-engine/blob/main/data/record-pairs.csv"
+        },
+        "squid-records": {
+            "attribution": "Perales-Raya and coauthors, Table 1.",
+            "bytes": null,
+            "format": "literature",
+            "notes": "Start with the two documented observations in the question. Search for a different event with a traceable primary record.",
+            "rights": "Reference only. Consult the source for terms. No redistribution.",
+            "sha256": null,
+            "title": "Documented giant squid encounters near Tenerife",
+            "units": "Dates and locations as reported by the authors",
+            "url": "https://fileserver-az.core.ac.uk/download/pdf/481437722.pdf"
+        },
+        "station-pulses": {
+            "attribution": "Science Engine contributors.",
+            "bytes": 138966,
+            "format": "stations-csv-v1",
+            "notes": "Synthetic synchronized traces with injected peaks, decoys, timing jitter and missing confirmations.",
+            "rights": "MIT.",
+            "sha256": "402af5190500f506fd00a56d15862c2bfe59fe62d2360e7e311e2c9237626263",
+            "title": "Simulated three-station recordings",
+            "units": "Quarter-second amplitude bins divided by each station median",
+            "url": "https://github.com/seankd3/science-engine/blob/main/data/station-pulses.csv"
+        },
+        "xray": {
+            "attribution": "Sean Kenneth Doherty and the original survey archives listed in DATA.md.",
+            "bytes": 8571,
+            "format": "csv",
+            "notes": "Candidate list for evidence review. Check each source association and instrument response before comparing fluxes.",
+            "rights": "CC BY 4.0. See upstream license.",
+            "sha256": "3285cd99547988e0a3de22e907c9fbf236750cae6148b3cc6903dde27d96b2a8",
+            "title": "AstroOS \u00b7 reported X-ray changes",
+            "units": "Coordinates in degrees and catalog-specific flux in CGS. Check bands in the original surveys.",
+            "url": "https://raw.githubusercontent.com/seankd3/astro-discoveries/da002a64f4a1500fb0938cb5a4ded500db21e4db/gold_samples/xray_swings_gold_verified.csv"
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Simulated archive crossmatches",
+  "url": "https://github.com/seankd3/science-engine/blob/main/data/record-pairs.csv",
+  "format": "pairs-csv-v1",
+  "units": "Kilometres and absolute year differences",
+  "rights": "MIT.",
+  "attribution": "Science Engine contributors.",
+  "notes": "Simulated catalog overlaps, rounding ties and records without a matching ID. No animal locations.",
+  "sha256": "f8fca78fb6c6ed56329a15cc04ea16f2c668d950ec02bd99fb27fb141b1b6923",
+  "bytes": 5033
+}

@@ -1,0 +1,11 @@
+{
+  "title": "AstroOS · reported X-ray changes",
+  "url": "https://raw.githubusercontent.com/seankd3/astro-discoveries/da002a64f4a1500fb0938cb5a4ded500db21e4db/gold_samples/xray_swings_gold_verified.csv",
+  "format": "csv",
+  "units": "Coordinates in degrees and catalog-specific flux in CGS. Check bands in the original surveys.",
+  "rights": "CC BY 4.0. See upstream license.",
+  "attribution": "Sean Kenneth Doherty and the original survey archives listed in DATA.md.",
+  "notes": "Candidate list for evidence review. Check each source association and instrument response before comparing fluxes.",
+  "sha256": "3285cd99547988e0a3de22e907c9fbf236750cae6148b3cc6903dde27d96b2a8",
+  "bytes": 8571
+}

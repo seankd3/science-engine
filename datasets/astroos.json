@@ -1,0 +1,11 @@
+{
+  "title": "AstroOS · 124 telescope tracks",
+  "url": "https://github.com/seankd3/astro-discoveries/tree/da002a64f4a1500fb0938cb5a4ded500db21e4db/mpc/ades_xml",
+  "format": "astrometry-csv-v1",
+  "units": "UTC, right ascension and declination in degrees",
+  "rights": "CC BY 4.0. Adapted from the AstroOS archival data release.",
+  "attribution": "Sean Kenneth Doherty, NOIRLab DECam, CADC CFHT and ESA Gaia. See DATA.md.",
+  "notes": "Link points to the source directory. Checksum covers the bundled data/astroos.csv with only track, station, time and position. Rebuild using astroos.py.",
+  "sha256": "9e584ad73880518dada2554db68fdd48f5fae539524b113c82e2ee293c358376",
+  "bytes": 82452
+}

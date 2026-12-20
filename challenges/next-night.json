@@ -1,0 +1,11 @@
+{
+  "dataset": "astroos",
+  "project": {
+    "title": "Where will it be on the last night?",
+    "mission": "astronomy",
+    "question": "How well can earlier sky positions predict an unseen observation on a later UTC date?",
+    "method": "Use only the supplied earlier time series and target time. One positional prediction per track. Do not look up targets.",
+    "limitations": "Historical practice. The original source is public. Catalog matches, discovery status and causal conclusions are outside this test.",
+    "appeal": "Provide the original entry, challenge hash and a reproducible counterexample to the host."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "dataset": "xray",
+  "project": {
+    "title": "Audit an apparent X-ray change",
+    "question": "Does a reported brightness change survive a check of source identity, energy band and observation coverage?",
+    "already_known": [
+      "The linked catalog already reports the candidates. Repeating a catalog ratio earns no credit."
+    ],
+    "method": "Pick one catalog ID. Locate a primary survey record. Give its identifier and check positions, uncertainties, bandpasses and exposure. Document contrary evidence or a supported comparison.",
+    "acceptance": "A curator must reproduce the comparison, check both detections and reject ambiguous associations. An accepted correction requires a specific source of error. One adjudicated case per ID.",
+    "limits": "Use public sources only. No outreach, sensitive locations, personal data or automatic submissions to external catalogs.",
+    "credit": "One curator-reviewed contribution per distinct case. No official discovery or priority implied.",
+    "appeal": "Keep your receipt and submit a documented correction to the local curator."
+  }
+}

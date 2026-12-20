@@ -1,0 +1,11 @@
+{
+  "title": "Simulated three-station recordings",
+  "url": "https://github.com/seankd3/science-engine/blob/main/data/station-pulses.csv",
+  "format": "stations-csv-v1",
+  "units": "Quarter-second amplitude bins divided by each station median",
+  "rights": "MIT.",
+  "attribution": "Science Engine contributors.",
+  "notes": "Synthetic synchronized traces with injected peaks, decoys, timing jitter and missing confirmations.",
+  "sha256": "402af5190500f506fd00a56d15862c2bfe59fe62d2360e7e311e2c9237626263",
+  "bytes": 138966
+}
