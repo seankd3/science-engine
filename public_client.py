@@ -175,7 +175,11 @@ class Exchange:
 
     def data(self, name, expected=None):
         require(re.fullmatch("[a-z0-9][a-z0-9-]{1,63}", name), "invalid dataset ID")
-        item = decode(self.datasets())[name]
+        return self.archive(name, decode(self.datasets())[name], expected)
+
+    def archive(self, name, item, expected=None):
+        """Read one approved input from an already checked dataset feed."""
+        require(re.fullmatch(SLUG, name), "invalid dataset ID")
         info = item["download"]
         require(
             info is not None,

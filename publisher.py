@@ -27,6 +27,7 @@ def initialize(dest, repository):
     for folder in (
         "datasets",
         "questions",
+        "repeats",
         "next",
         "challenges",
         "data",

@@ -192,6 +192,17 @@
             "units": "UTC. Significant wave height (WVHT) in metres in the archive, integer centimetres in the packet.",
             "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/41009h2023.txt.gz"
         },
+        "cmp-field": {
+            "attribution": "ESA XMM-Newton, Survey Science Centre, XMM SOC and EPIC via NASA/GSFC HEASARC. Chandra X-ray Center, Chandra Source Catalog 2.1 (doi:10.25574/csc2). See DATA.md.",
+            "bytes": 1241,
+            "format": "csv",
+            "notes": "XMMSLEWCLN 3.1 observation 9328500003 source 9 and CSC 2.1 master sources in RA 182.61 to 182.67, Dec 39.39 to 39.43. Projected fields only. A blank flux is unavailable. Coordinates are catalog positions. See audits/cmp0116/extract.py.",
+            "rights": "Original archive terms apply. XMM-Newton data for non-commercial use with acknowledgment. See https://heasarc.gsfc.nasa.gov/docs/heasarc/data_policy.html and https://cxc.cfa.harvard.edu/csc/cite.html",
+            "sha256": "a5f2b67065d4a724e6a07a533c7fa48457e9c4b6ee8c5d13bc474ca06b21ad2b",
+            "title": "XMM-Newton slew 9328500003 and Chandra entries in its field",
+            "units": "RA and Dec in degrees. Fluxes in erg cm^-2 s^-1. XMM hard 2-12 keV. CSC broad 0.5-7 keV.",
+            "url": "https://github.com/seankd3/science-engine/tree/76fb9fe36b1e0a4319e0f9cba3dc11f965e3733c/audits/cmp0116"
+        },
         "francisco-2024": {
             "attribution": "NOAA National Weather Service, National Data Buoy Center, station 46026.",
             "bytes": 349937,

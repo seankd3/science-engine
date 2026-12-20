@@ -52,6 +52,18 @@ python3 -ESB astroos.py state/astroos.tar.gz
 
 The converter checks the pinned upstream manifest and every selected XML digest before parsing. It never extracts archive paths to disk. The challenge holds back all observations on the final UTC date and scores the first of them. UTC dates need not correspond to local observing nights. The X-ray record points to the original CSV. Treat its rows as leads for independent review. The literature record is a reference only.
 
+## X-ray field for recalculation
+
+The [small CSV](data/cmp-field.csv) contains one XMM slew detection and the coordinates and broad-band aperture fluxes of 14 Chandra sources. It is a projection of the public tables used in the [CMP0116 audit](audits/cmp0116/). Empty fields are unavailable. A reported zero remains zero. [The dataset record](datasets/cmp-field.json) gives the query bounds, bands, units, source terms and exact file digest. Run the audit's archive retrieval first. Then compare the extracted columns with the bundled data.
+
+```sh
+python3 -ESB -m audits.cmp0116.extract state/cmp0116 | cmp - data/cmp-field.csv
+```
+
+The extractor checks the original query results against the recorded audit before exporting the selected columns. The [repeat task](REPEAT.md) uses only that projection. Checking the selection, catalog errors and source identity requires additional evidence.
+
+The MIT license covers project code. [HEASARC's use policy](https://heasarc.gsfc.nasa.gov/docs/heasarc/data_policy.html) specifies non-commercial use and acknowledgment for XMM-Newton. Based on observations obtained with XMM-Newton, an ESA science mission with instruments and contributions directly funded by ESA Member States and NASA. We used the NASA/GSFC HEASARC archive and the XMM-Newton Slew Survey catalog. The Chandra X-ray Center provided [Chandra Source Catalog 2.1](https://doi.org/10.25574/csc2). See [CXC acknowledgment guidance](https://cxc.cfa.harvard.edu/csc/cite.html) and [Evans et al. 2024](https://doi.org/10.3847/1538-4365/ad6319).
+
 ## Monterey waves
 
 [Station 46042](https://www.ndbc.noaa.gov/station_page.php?station=46042&unit=E) is operated by NOAA’s National Data Buoy Center off Monterey, California. The [dataset record](datasets/monterey-waves.json) pins the exact [2023 historical archive](https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2023.txt.gz) at 611,494 bytes. Credit NOAA/NWS NDBC. The [NWS use terms](https://www.weather.gov/DISCLAIMER.PHP) apply to these public domain measurements. Science Engine’s derived windows, analysis and scores are unofficial. NOAA does not endorse this project.

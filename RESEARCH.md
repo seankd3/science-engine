@@ -8,6 +8,8 @@ Anyone can ask what a result rests on. Anyone can point out a mistake. A reader 
 | [Canary Islands giant squid](public/v1/questions/canary-squid.md) | Find an independent observation or test whether the offshore encounter belongs in the regional list. |
 | [X-ray brightness changes](public/v1/questions/xray-audit.md) | Check the [CMP0116 calculation](audits/cmp0116/) independently. Test whether the hard X-ray detection can be separated from nearby emission. |
 
+Want to calculate first? [Fetch a small packet](REPEAT.md) without the proposal text or reference numbers and compare your return later.
+
 ## Read, challenge or contribute
 
 Open a question above. Each record gives the claim, source, exact place to look, method, uncertainty and any decisions. A pending record is a lead. A rejected or withdrawn record stays visible with the reason. A receipt identifies a specific submission.

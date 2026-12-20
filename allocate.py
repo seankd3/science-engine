@@ -12,6 +12,7 @@ from pathlib import Path
 import follow
 import network
 import public_client as client
+import repeat
 import watch
 from roundcheck import encode, fields, fingerprint, read, receipt, text
 from verify import load, require
@@ -80,14 +81,15 @@ def validate(policy):
         pins = set()
         for row in targets:
             expected = {"repo", "kind", "id", "sha256"}
-            if type(row) is dict and row.get("kind") == "work":
+            if type(row) is dict and row.get("kind") in ("work", "repeat"):
                 expected.add("report")
                 fingerprint(row.get("report"))
             fields(row, expected)
             repos.add(client.repo_name(row["repo"]))
             network.identifier(row["id"])
             require(
-                row["kind"] in ("work", "next", "series"), "unsupported target kind"
+                row["kind"] in ("work", "next", "series", "repeat"),
+                "unsupported target kind",
             )
             fingerprint(row["sha256"])
             require(row["sha256"] not in pins, "duplicate target in option")
@@ -106,6 +108,18 @@ def resolve(api, key, item):
         task = delta["next_test"]
         require(task and receipt(task) == pin, "changed proposal")
         target.update(skill=task["skill"], test=task)
+    elif kind == "repeat":
+        task, _, _ = repeat.open_task(api, name, pin)
+        _, review = repeat.evidence(api, task)
+        archive = item["input_bytes"]
+        target.update(
+            skill=task["skill"],
+            question=task["question"],
+            proposal=task["proposal"],
+            review=review,
+            report=item["report"],
+            archive_bytes=archive,
+        )
     elif kind == "work":
         delta = follow.compare(api, api, "work", name)
         station = item["dataset"]

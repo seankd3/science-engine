@@ -9,6 +9,7 @@ import buoy
 import catalog
 import influence
 import publisher
+import repeat
 import research
 import series
 import volunteer
@@ -77,6 +78,19 @@ def render_board(standings, boards, index, sources):
                     "",
                 ]
             )
+    if index.get("repeats"):
+        lines.extend(["## Recalculate a result", ""])
+        for name, item in index["repeats"].items():
+            lines.append(
+                f"- [`{name}`]({item['task']['path']}) · {research.prose(item['title'])} · {item['input_bytes']:,} input bytes"
+            )
+        lines.extend(
+            [
+                "",
+                "Use a trusted Science Engine checkout and give the worker only the folder produced by `repeat.py fetch`. [Instructions](https://github.com/seankd3/science-engine/blob/main/REPEAT.md)",
+                "",
+            ]
+        )
     tests = [
         (name, item) for name, item in index["questions"].items() if item.get("next")
     ]
@@ -404,6 +418,7 @@ def snapshot():
     # Only reviewed repository paths participate. Hosted proposals stay on their node.
     repository = publisher.identity(catalog.BASE)
     questions = {}
+    reports = {}
     data = catalog.index()
     priorities = dict(catalog.records("next"))
     permissions = influence.permissions(catalog.BASE)
@@ -412,6 +427,7 @@ def snapshot():
             continue
         spec = research.context(name, data)
         report = research.build(catalog.BASE, spec)
+        reports[name] = report
         descriptor = add(f"questions/{name}.json", encode(report))
         priority = None
         if name in priorities:
@@ -479,6 +495,9 @@ def snapshot():
         limits="Public practice results, approved studies and opt-in research records. Local proposals, hosted rounds and private profiles stay on their node.",
         attribution="../../DATA.md",
     )
+    repeats = repeat.publish(sources, reports, add)
+    if repeats:
+        index["repeats"] = repeats
     output["README.md"] = render_board(standings, boards, index, sources)
     output["index.json"] = pretty(index)
     return output

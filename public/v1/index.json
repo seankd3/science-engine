@@ -20,9 +20,9 @@
     }
   },
   "datasets": {
-    "bytes": 21352,
+    "bytes": 22720,
     "path": "datasets.json",
-    "sha256": "1cbb41ee5d1cacc6e215215daac96464f020b14c87532dff5cf1b5accaefa0bf"
+    "sha256": "467b651d2243f3b660252021e4dc2c015fff2dcc9ebab85f3270f43b85f973eb"
   },
   "guide": "../../CONTRIBUTING.md",
   "leaderboard": {
@@ -114,6 +114,56 @@
         "path": "questions/xray-audit/uses.json",
         "sha256": "49e8f17ec9cc0ef89a6809afa57e830a156d290fc64465f84e355cd73fe13a2c"
       }
+    }
+  },
+  "repeats": {
+    "monterey-gaps": {
+      "input_bytes": 613602,
+      "question": "wave-peaks",
+      "reference": {
+        "bytes": 190,
+        "path": "repeats/monterey-gaps/reference.json",
+        "sha256": "7a371493dc33da1c289708aaad082ed44cce5004401f868a9a78ec5aadd0612c"
+      },
+      "skill": "time-series",
+      "task": {
+        "bytes": 1090,
+        "path": "repeats/monterey-gaps/task.json",
+        "sha256": "e543932dfddc9a641dc5e6b61b65c73d65b188d33ef42d102b62dddaf5bd5c5f"
+      },
+      "title": "How many daily peaks can be classified despite missing readings?"
+    },
+    "three-buoys": {
+      "input_bytes": 1747166,
+      "question": "wave-peaks",
+      "reference": {
+        "bytes": 207,
+        "path": "repeats/three-buoys/reference.json",
+        "sha256": "c9d8287c4361f5d7ed11011c4bc329d5ed28753c2be7d93f449b789deffa89d9"
+      },
+      "skill": "time-series",
+      "task": {
+        "bytes": 1138,
+        "path": "repeats/three-buoys/task.json",
+        "sha256": "aca660b578ae9b65f63ddf344aa218b0c2f3fa58a60165335b5b3c4428bba7b9"
+      },
+      "title": "How often did a fixed schedule capture the hourly peak at three stations?"
+    },
+    "xray-field": {
+      "input_bytes": 1241,
+      "question": "xray-audit",
+      "reference": {
+        "bytes": 175,
+        "path": "repeats/xray-field/reference.json",
+        "sha256": "441f6c921cde9683805047d8fe96e59e7d1505f3fae2250dea82c4e00d9c801e"
+      },
+      "skill": "catalog-analysis",
+      "task": {
+        "bytes": 1100,
+        "path": "repeats/xray-field/task.json",
+        "sha256": "3762cf51e3a74f2eebd26d4f15d4e93b1d7d6719975dc50ada64d9815a2239df"
+      },
+      "title": "How does the proposed counterpart rank from each XMM position?"
     }
   },
   "repository": "seankd3/science-engine",

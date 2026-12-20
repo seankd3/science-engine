@@ -22,7 +22,7 @@ from public_client import (
 PROTOCOL = "science-engine/directory-1"
 MAX_SOURCES = 16
 MAX_FEED = 2 * 1024 * 1024
-KINDS = ("work", "next", "round", "question", "study", "dataset", "series")
+KINDS = ("repeat", "work", "next", "round", "question", "study", "dataset", "series")
 ERRORS = (
     ValueError,
     KeyError,
@@ -107,6 +107,19 @@ def size(info, expected, maximum=LIMIT):
     )
     fingerprint(info["sha256"])
     return info["bytes"]
+
+
+def repeat_pin(name, item):
+    identifier(name)
+    for key in ("task", "reference"):
+        size(item[key], f"repeats/{name}/{key}.json", 65536)
+    identifier(item["question"])
+    identifier(item["skill"])
+    require(
+        type(item["input_bytes"]) is int and 0 < item["input_bytes"] <= 8 * 1024 * 1024,
+        "invalid repeat input size",
+    )
+    return digest(canonical([item["task"]["sha256"], item["reference"]["sha256"]]))
 
 
 def inventory(api):
@@ -210,6 +223,24 @@ def inventory(api):
                 input_bytes=count,
                 dataset=item["dataset"],
                 report=doc["sha256"],
+            ),
+        )
+    for name, item in api.index.get("repeats", {}).items():
+        pin = repeat_pin(name, item)
+        require(
+            item["question"] in api.index.get("questions", {}),
+            "missing repeat question",
+        )
+        yield (
+            "repeat",
+            pin,
+            dict(
+                id=name,
+                question=item["question"],
+                report=api.index["questions"][item["question"]]["report"]["sha256"],
+                skill=item["skill"],
+                label=item["title"],
+                input_bytes=item["input_bytes"],
             ),
         )
     for name, item in api.index.get("work", {}).items():
@@ -338,7 +369,9 @@ def main():
     p.add_argument("--kind", choices=KINDS)
     p.add_argument("--max-bytes", type=int)
     p.add_argument(
-        "--skill", type=identifier, help="only next tests matching this skill"
+        "--skill",
+        type=identifier,
+        help="only next tests or repeats matching this skill",
     )
     p.add_argument(
         "--quantity", type=identifier, help="only series measuring this quantity"

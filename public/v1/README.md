@@ -8,6 +8,14 @@
 
 48 of 72 tasks open. [Inspect receipts](work/wave-2024/report.json)
 
+## Recalculate a result
+
+- [`monterey-gaps`](repeats/monterey-gaps/task.json) · How many daily peaks can be classified despite missing readings? · 613,602 input bytes
+- [`three-buoys`](repeats/three-buoys/task.json) · How often did a fixed schedule capture the hourly peak at three stations? · 1,747,166 input bytes
+- [`xray-field`](repeats/xray-field/task.json) · How does the proposed counterpart rank from each XMM position? · 1,241 input bytes
+
+Use a trusted Science Engine checkout and give the worker only the folder produced by `repeat.py fetch`. [Instructions](https://github.com/seankd3/science-engine/blob/main/REPEAT.md)
+
 ## What would change the answer?
 
 **[Can a second record place the Alecton encounter?](questions/canary-squid.md)**
@@ -43,6 +51,7 @@ For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare
 - [`canaveral-2022`](../../datasets/canaveral-2022.json) · NDBC buoy 41009 · 2022 standard meteorology · 8647/8760 usable samples
 - [`canaveral-2024`](../../datasets/canaveral-2024.json) · Canaveral buoy 41009 · 2024 standard meteorology
 - [`canaveral-waves`](../../datasets/canaveral-waves.json) · Canaveral buoy 41009 · 2023 standard meteorology · 8677/8760 usable samples
+- [`cmp-field`](../../datasets/cmp-field.json) · XMM-Newton slew 9328500003 and Chandra entries in its field
 - [`francisco-2024`](../../datasets/francisco-2024.json) · San Francisco buoy 46026 · 2024 standard meteorology
 - [`monterey-2022`](../../datasets/monterey-2022.json) · NDBC buoy 46042 · 2022 standard meteorology · 8329/8760 usable samples
 - [`monterey-waves`](../../datasets/monterey-waves.json) · Monterey buoy 46042 · 2023 standard meteorology · 7694/8760 usable samples
