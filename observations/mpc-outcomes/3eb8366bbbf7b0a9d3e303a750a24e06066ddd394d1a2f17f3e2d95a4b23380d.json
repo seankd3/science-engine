@@ -1,0 +1,13 @@
+{
+  "context_sha256": "8d6dc0219ca36943f051223f6b72cb1e17b13148c1e584118e63c7c4235bece5",
+  "proposal": {
+    "claim": "As of 2026-12-20 16:31 UTC the Minor Planet Center had acted on 2 of 124 AstroOS tracks. It flagged all 9 AHT0120 observations as near-duplicates of measurements it already held, and deleted all 9 CF15A observations, which were filed under the deprecated station code 568. The other 122 tracks, 1,399 observations, were still waiting in its processing queue.",
+    "handle": "engine-audit",
+    "locator": "audits/mpc-status/snapshot.json lists every track and observation ID with its status. Rerun audits/mpc-status/wamo.py with --against to see changes.",
+    "method": "Queried the public WAMO lookup with each track alias and station from data/astroos.csv, 25 per request. Kept the filings from 1 to 4 December 2026 that produced the table and checked one observation per CSV row. Counted observation statuses per track. Also compared AHT0120 with the other 123 tracks: none comes within days or degrees of it, so the earlier measurements came from outside this table.",
+    "question_sha256": "1182b09ffb5511582e66c560f2b7f9ec2ddecb0cdc6287b4ed2f5af1c5ea2952",
+    "source": "https://data.minorplanetcenter.net/api/wamo",
+    "uncertainty": "First-party snapshot of a live queue. Status can change at any time. The lookup hides designations, so this does not say which object AHT0120 is or who measured it first. Waiting is not rejection. Independent verification is open."
+  },
+  "relation": null
+}

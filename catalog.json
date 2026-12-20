@@ -51,6 +51,23 @@
                 "units": "Kilometres and absolute year differences"
             }
         },
+        "mpc-outcomes": {
+            "dataset": "astroos",
+            "kind": "evidence",
+            "project": {
+                "acceptance": "Report the query time, every track and its status counts, including tracks still waiting. Rebuild the counts from your own query. Cite the observation ID for any status you dispute.",
+                "already_known": [
+                    "Every AstroOS track was filed with the Minor Planet Center between 1 and 4 December 2026 UTC. The MPC decides independently whether observations are new, already known or invalid."
+                ],
+                "appeal": "Cite the track, observation ID, query time and the MPC status you received.",
+                "credit": "Credit the first reproduced snapshot and each distinct later change separately. A repeated query with no change is a check. MPC credit belongs to the MPC process.",
+                "limits": "Read-only. Use public track aliases and the public lookup. Never submit, resubmit or contact the MPC from this question. A waiting status is not a rejection. A near-duplicate flag shows earlier measurements exist. It does not identify who made them.",
+                "method": "Query the MPC WAMO lookup with each track alias and station from the CSV. Count observation statuses per track. List every track whose observations are not all waiting, with the MPC's own status text.",
+                "question": "What has the Minor Planet Center decided about each AstroOS track?",
+                "source": "https://github.com/seankd3/astro-discoveries/tree/da002a64f4a1500fb0938cb5a4ded500db21e4db/mpc/ades_xml",
+                "title": "Follow each track through the Minor Planet Center"
+            }
+        },
         "next-night": {
             "dataset": "astroos",
             "kind": "benchmark",

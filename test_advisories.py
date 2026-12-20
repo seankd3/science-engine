@@ -25,7 +25,10 @@ REPO = public_client.DEFAULT_REPO
 LAB = "Example/Clocks"
 WATCH = load((ROOT / "examples/watch-astroos.json").read_bytes())
 SOURCE = ROOT / "data/astroos.csv"
-EVENT = load((ROOT / "advisories/astroos.json").read_bytes())[0]
+EVENTS = load((ROOT / "advisories/astroos.json").read_bytes())
+EVENT = EVENTS[0]
+# Each open history entry stays active until replaced or withdrawn.
+ACTIVE = sorted(receipt(e) for e in EVENTS)
 
 
 class Notices(unittest.TestCase):
@@ -59,7 +62,7 @@ class Notices(unittest.TestCase):
         self.assertEqual((first["started"], first["pending"]), (1, 1))
         row = first["notices"][0]
         self.assertIsNone(row["before"])
-        self.assertEqual(row["change"]["active"], [receipt(EVENT)])
+        self.assertEqual(row["change"]["active"], ACTIVE)
         self.assertEqual(self.poll(reads=1)["quiet"], 1)
         self.edit(
             lambda item: item["advisories"][0].update(summary="A different warning.")
@@ -67,7 +70,9 @@ class Notices(unittest.TestCase):
         self.assertFalse(self.poll()["complete"])
         self.edit(lambda item: item.pop("advisories"))
         self.assertFalse(self.poll()["complete"])
-        self.edit(lambda item: item.update(advisories=[EVENT]))
+        self.edit(lambda item: item.update(advisories=EVENTS[:1]))
+        self.assertFalse(self.poll()["complete"])
+        self.edit(lambda item: item.update(advisories=EVENTS))
         self.assertEqual(self.poll()["quiet"], 1)
         self.assertFalse(self.poll([dict(WATCH[0], sha256="0" * 64)])["complete"])
         self.assertEqual(self.poll()["pending"], 1)
@@ -139,7 +144,7 @@ class Notices(unittest.TestCase):
             self.assertTrue(out["complete"])
             change = out["notices"][-1]["change"]
             self.assertEqual(change["review_changes"], [receipt(EVENT)])
-            self.assertEqual(change["active"], [receipt(EVENT)])
+            self.assertEqual(change["active"], ACTIVE)
             detail = load(
                 self.db.execute(
                     "select detail from notices order by seq desc limit 1"
@@ -217,7 +222,7 @@ class Notices(unittest.TestCase):
         self.assertEqual(subscribed["notices"][0]["item"]["repo"],REPO)
         self.assertFalse(a["advisories"]["active"])
         self.assertEqual(b["declared_sources"]["rounds"], ["next-night"])
-        self.assertEqual(b["advisories"]["active"], [receipt(EVENT)])
+        self.assertEqual(b["advisories"]["active"], ACTIVE)
         self.assertEqual(
             b["advisories"]["events"][receipt(EVENT)]["review"]["outcome"], "pending"
         )

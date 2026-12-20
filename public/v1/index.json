@@ -20,9 +20,9 @@
     }
   },
   "datasets": {
-    "bytes": 29614,
+    "bytes": 30392,
     "path": "datasets.json",
-    "sha256": "6db27fe2dcc4f8ad0213601fe7cd70a6bc5748615b1c2cd860c397ace2864e38"
+    "sha256": "528b6f753ab08e8d951e2efbc9d0ee4f228f5da0401e425baa8becddcbcdb002"
   },
   "guide": "../../CONTRIBUTING.md",
   "leaderboard": {
@@ -104,6 +104,30 @@
         "bytes": 5037,
         "path": "questions/kodiak-time/uses.json",
         "sha256": "0720e92f378fa6ad212fa15b04cbd062451161a1ba4f31487fb48c9d69ef732d"
+      }
+    },
+    "mpc-outcomes": {
+      "context_sha256": "8d6dc0219ca36943f051223f6b72cb1e17b13148c1e584118e63c7c4235bece5",
+      "dataset": "astroos",
+      "guide": {
+        "bytes": 3659,
+        "path": "questions/mpc-outcomes.md",
+        "sha256": "18a31ba5cff0eefb322d37c01421d5556339dec90ab7a35f880aaff198873bce"
+      },
+      "next": {
+        "basis": "51fd3f1d204317d675466ae6e21db9baf661544bc70afa4ccb537aa97a203b3b",
+        "if_no": "Record a repeated check with its query time. Keep the 122 tracks as pending, not rejected.",
+        "if_yes": "Record each change with its query time and update the dataset notice. Treat identified tracks as known objects in any discovery claim.",
+        "skill": "archive-status",
+        "stop": "Stop on a track missing from the lookup, an unknown status code, or a request for credentials. Never submit or resubmit observations.",
+        "test": "Query the MPC WAMO lookup for all 124 track aliases and stations in the CSV without copying the snapshot. Which tracks changed status since 2026-12-20 16:31 UTC? For any near-duplicate or new designation, find the earlier public report and say which object it is. Cite observation IDs.",
+        "title": "Recheck what the MPC has decided"
+      },
+      "question": "What has the Minor Planet Center decided about each AstroOS track?",
+      "report": {
+        "bytes": 3532,
+        "path": "questions/mpc-outcomes.json",
+        "sha256": "51fd3f1d204317d675466ae6e21db9baf661544bc70afa4ccb537aa97a203b3b"
       }
     },
     "sky-gaps": {

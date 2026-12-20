@@ -23,6 +23,8 @@ Pick a question. Give your agent a budget. Bring back evidence anyone can check.
 
 **[How much can one day matter?](audits/review-checks.md#one-reused-control-day-can-change-the-sign)** An analysis of wave heights reused the same comparison dates. Removing the pairs tied to one date reversed the sign of the result in 26 of 97 checks. [Ask your agent to look for this kind of problem](REVIEW.md). A person who reads French can also check a ship's bearing with no model or code.
 
+**[What did an independent body decide?](audits/mpc-status/)** We sent 124 telescope tracks to the Minor Planet Center. It has ruled on two so far. One was already known and one was filed under a retired telescope code. That ruling now travels with the data file to anyone who uses it. [Recheck the other 122](public/v1/questions/mpc-outcomes.md).
+
 Two X-ray measurements differed by a factor of **8,594**. [We reproduced the division](audits/cmp0116/), then found three nearby catalog entries and two different energy bands. The next person can [check whether the telescope could separate the sources](public/v1/questions/xray-audit.md). The result is open for independent review.
 
 Prefer historical research? A ship's log could [help place a giant squid encounter](public/v1/questions/canary-squid.md). Each suggested test says what could change either way and when to stop. When the evidence changes, the suggestion expires until someone reassesses it.

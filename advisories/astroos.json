@@ -8,5 +8,15 @@
     "action": "Report actual lead times and check shared targets before treating the cases as independent overnight forecasts.",
     "status": "open",
     "replaces": null
+  },
+  {
+    "sha256": "9e584ad73880518dada2554db68fdd48f5fae539524b113c82e2ee293c358376",
+    "question": "mpc-outcomes",
+    "proposal": "3eb8366bbbf7b0a9d3e303a750a24e06066ddd394d1a2f17f3e2d95a4b23380d",
+    "property": "attribution",
+    "summary": "The Minor Planet Center flagged all AHT0120 observations as near-duplicates of measurements it already held and deleted CF15A, filed under a retired station code. On 2026-12-20 the other 122 tracks were still waiting. The positions and clocks are unchanged.",
+    "action": "Treat no track as a confirmed discovery. Exclude AHT0120 and CF15A from novelty claims and recheck MPC status before citing any track as new.",
+    "status": "open",
+    "replaces": null
   }
 ]

@@ -1,0 +1,9 @@
+{
+  "basis": "51fd3f1d204317d675466ae6e21db9baf661544bc70afa4ccb537aa97a203b3b",
+  "if_no": "Record a repeated check with its query time. Keep the 122 tracks as pending, not rejected.",
+  "if_yes": "Record each change with its query time and update the dataset notice. Treat identified tracks as known objects in any discovery claim.",
+  "skill": "archive-status",
+  "stop": "Stop on a track missing from the lookup, an unknown status code, or a request for credentials. Never submit or resubmit observations.",
+  "test": "Query the MPC WAMO lookup for all 124 track aliases and stations in the CSV without copying the snapshot. Which tracks changed status since 2026-12-20 16:31 UTC? For any near-duplicate or new designation, find the earlier public report and say which object it is. Cite observation IDs.",
+  "title": "Recheck what the MPC has decided"
+}

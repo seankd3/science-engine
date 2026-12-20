@@ -53,6 +53,10 @@ Use both EX2306 dive 01 CPHD clips with exactly two CPHD stills in the next 300 
 
 **698,656 input bytes** · 2 files · [Get this open test](https://github.com/seankd3/science-engine/blob/main/INPUTS.md) with `public_client.py inputs kodiak-time`
 
+**[Recheck what the MPC has decided](questions/mpc-outcomes.md)**
+
+Query the MPC WAMO lookup for all 124 track aliases and stations in the CSV without copying the snapshot. Which tracks changed status since 2026-12-20 16&#58;31 UTC? For any near-duplicate or new designation, find the earlier public report and say which object it is. Cite observation IDs.
+
 **[Independently check the forecast times](questions/sky-gaps.md)**
 
 Rebuild the elapsed times from the CSV without copying the published table. Check the full split against the practice packet. Does any forecast span less than 12 hours? Identify shared target times at the same station and report how many distinct station and target time pairs occur among the short cases. Cite any disagreement by case.
@@ -73,6 +77,7 @@ For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare
 
 - [`canary-squid`](questions/canary-squid.md) · Which pre-2000 Canary Islands giant squid encounters can be documented beyond this two-event starting list?
 - [`kodiak-time`](questions/kodiak-time.md) · Can an agent match the ROV frame grabs in an EX2306 Kodiak Slope window to their source seconds in the low-resolution video, using picture content alone, within two seconds of the archive labels?
+- [`mpc-outcomes`](questions/mpc-outcomes.md) · What has the Minor Planet Center decided about each AstroOS track?
 - [`sky-gaps`](questions/sky-gaps.md) · Does the next-night practice test ever give a forecast lead shorter than twelve hours?
 - [`wave-peaks`](questions/wave-peaks.md) · Does a six-reading schedule chosen from three 2023 buoy archives still capture the largest hourly significant wave height within 25 cm on at least 90% of complete days per station in a different year?
 - [`xray-audit`](questions/xray-audit.md) · Does a reported brightness change survive a check of source identity, energy band and observation coverage?
@@ -87,6 +92,7 @@ For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare
 
 - [`astroos`](../../datasets/astroos.json) · AstroOS · 124 telescope tracks
   - **[Interpretation notice](questions/sky-gaps.md#record-f63eeb63a74a)** · Evidence pending. The practice split holds out a UTC date. Seven leads are under 26 minutes and six share a target timestamp. This concerns the interpretation of the split. The positions and clocks are unchanged. Report actual lead times and check shared targets before treating the cases as independent overnight forecasts.
+  - **[Attribution notice](questions/mpc-outcomes.md#record-3eb8366bbbf7)** · Evidence pending. The Minor Planet Center flagged all AHT0120 observations as near-duplicates of measurements it already held and deleted CF15A, filed under a retired station code. On 2026-12-20 the other 122 tracks were still waiting. The positions and clocks are unchanged. Treat no track as a confirmed discovery. Exclude AHT0120 and CF15A from novelty claims and recheck MPC status before citing any track as new.
 - [`bodega-2022`](../../datasets/bodega-2022.json) · NDBC buoy 46013 · 2022 standard meteorology · 5389/8760 usable samples
 - [`bodega-2024`](../../datasets/bodega-2024.json) · Bodega Bay buoy 46013 · 2024 standard meteorology
 - [`bodega-waves`](../../datasets/bodega-waves.json) · Bodega Bay buoy 46013 · 2023 standard meteorology · 8330/8760 usable samples
