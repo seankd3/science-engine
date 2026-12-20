@@ -1,0 +1,11 @@
+{
+  "attribution": "NOAA Ocean Exploration, Seascape Alaska 5, EX2306 dive 01, August 2023. Unofficial analysis.",
+  "bytes": 356294,
+  "format": "csv",
+  "notes": "Reduced grayscale samples from EX2306 dive 01 ROVHD. One five-minute clip and eight frame grabs. See audits/kodiak/align.py and trial-files.json for extraction and source fingerprints. No species or clock calibration.",
+  "rights": "NOAA Ocean Exploration video portal material is public domain. Use NOAA attribution. See https://oceanexplorer.noaa.gov/data/access/",
+  "sha256": "319eb61c8fe22f7228cdf8cbd5fbb7f617f7fcfaaeba87fee3af2e38fb34f2b3",
+  "title": "Kodiak Slope dive 01 grayscale samples",
+  "units": "Video samples in whole seconds from zero. Pixel intensities are unsigned bytes.",
+  "url": "https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ex2306/"
+}

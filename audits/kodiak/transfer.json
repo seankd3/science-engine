@@ -1,0 +1,160 @@
+{
+  "plan": {
+    "check": "b9d8f05ecb1a231e0ee6d840ec8cf9c062588303de9e869382252d5fcf0462d2",
+    "contents": "200c6d6a7ec175dd47abfecf95979105c4f0fd62778bafe0b66c9b3df063e43c",
+    "members": [
+      "1380582bddafe7099c4974fd77f98d277a9ae333df335cc1e2729bb6f5731b79",
+      "599a8a7994b27a21fd3075f27bd72ab3365f242380560c948d494a2e6ccfde6f",
+      "63d3769e6235cdfe5fe5e48a424a1ba27097f05bccdb6631748c2395469af59d",
+      "75fd3baad15488b276a45cfeef3b0e92ae39c09721aae080b926d2d016d0932b",
+      "7fc74116c3bb955828bfab4206f5a497f6c354e664e6319135fda3be9e58483a",
+      "8f879d7beec286591e26d60028356f65e95df734dce7bc8a77c9592fa1df425b",
+      "922f1f6d7f4207f1d70300fea663eb5f7b1f3d910ce79e980a81f7cf06355e00",
+      "c689f974f1517e7373e59ece497240687655b39c62c8d0bf4bf7584fae97b542",
+      "e0c008f2cdea57716131cb24c7c3d81a83ad60649d97b22a68ed9279eadbcfad"
+    ],
+    "output_bytes": 80643329,
+    "protocol": "science-engine/kodiak-1",
+    "read_bytes": 76900183,
+    "seconds": 300,
+    "target": 7,
+    "tolerance": 2
+  },
+  "score": {
+    "abstained": 0,
+    "answer": "0eb48b225f22c452fa2823fb1988573f5a5692cb0ab7db05f1fd949a9824d8c2",
+    "hits": 8,
+    "meets_target": true,
+    "results": {
+      "1380582bddafe709.jpg": {
+        "delta": 0,
+        "guess": 178,
+        "label": 178
+      },
+      "599a8a7994b27a21.jpg": {
+        "delta": 0,
+        "guess": 290,
+        "label": 290
+      },
+      "75fd3baad15488b2.jpg": {
+        "delta": 0,
+        "guess": 253,
+        "label": 253
+      },
+      "7fc74116c3bb9558.jpg": {
+        "delta": 0,
+        "guess": 157,
+        "label": 157
+      },
+      "8f879d7beec28659.jpg": {
+        "delta": 1,
+        "guess": 208,
+        "label": 207
+      },
+      "922f1f6d7f4207f1.jpg": {
+        "delta": 0,
+        "guess": 59,
+        "label": 59
+      },
+      "c689f974f1517e73.jpg": {
+        "delta": 0,
+        "guess": 126,
+        "label": 126
+      },
+      "e0c008f2cdea5771.jpg": {
+        "delta": 0,
+        "guess": 18,
+        "label": 18
+      }
+    },
+    "scope": "Filename agreement only. Abstentions miss every comparison. No scientific credit.",
+    "total": 8,
+    "wrong_label_hits": 0,
+    "wrong_label_pairs": 56
+  },
+  "stills": {
+    "still-1": "1380582bddafe709.jpg",
+    "still-2": "599a8a7994b27a21.jpg",
+    "still-3": "75fd3baad15488b2.jpg",
+    "still-4": "7fc74116c3bb9558.jpg",
+    "still-5": "8f879d7beec28659.jpg",
+    "still-6": "922f1f6d7f4207f1.jpg",
+    "still-7": "c689f974f1517e73.jpg",
+    "still-8": "e0c008f2cdea5771.jpg"
+  },
+  "table_sha256": "319eb61c8fe22f7228cdf8cbd5fbb7f617f7fcfaaeba87fee3af2e38fb34f2b3",
+  "wrong_deltas": {
+    "1380582bddafe709.jpg": {
+      "599a8a7994b27a21.jpg": -112,
+      "75fd3baad15488b2.jpg": -75,
+      "7fc74116c3bb9558.jpg": 21,
+      "8f879d7beec28659.jpg": -29,
+      "922f1f6d7f4207f1.jpg": 119,
+      "c689f974f1517e73.jpg": 52,
+      "e0c008f2cdea5771.jpg": 160
+    },
+    "599a8a7994b27a21.jpg": {
+      "1380582bddafe709.jpg": 112,
+      "75fd3baad15488b2.jpg": 37,
+      "7fc74116c3bb9558.jpg": 133,
+      "8f879d7beec28659.jpg": 83,
+      "922f1f6d7f4207f1.jpg": 231,
+      "c689f974f1517e73.jpg": 164,
+      "e0c008f2cdea5771.jpg": 272
+    },
+    "75fd3baad15488b2.jpg": {
+      "1380582bddafe709.jpg": 75,
+      "599a8a7994b27a21.jpg": -37,
+      "7fc74116c3bb9558.jpg": 96,
+      "8f879d7beec28659.jpg": 46,
+      "922f1f6d7f4207f1.jpg": 194,
+      "c689f974f1517e73.jpg": 127,
+      "e0c008f2cdea5771.jpg": 235
+    },
+    "7fc74116c3bb9558.jpg": {
+      "1380582bddafe709.jpg": -21,
+      "599a8a7994b27a21.jpg": -133,
+      "75fd3baad15488b2.jpg": -96,
+      "8f879d7beec28659.jpg": -50,
+      "922f1f6d7f4207f1.jpg": 98,
+      "c689f974f1517e73.jpg": 31,
+      "e0c008f2cdea5771.jpg": 139
+    },
+    "8f879d7beec28659.jpg": {
+      "1380582bddafe709.jpg": 30,
+      "599a8a7994b27a21.jpg": -82,
+      "75fd3baad15488b2.jpg": -45,
+      "7fc74116c3bb9558.jpg": 51,
+      "922f1f6d7f4207f1.jpg": 149,
+      "c689f974f1517e73.jpg": 82,
+      "e0c008f2cdea5771.jpg": 190
+    },
+    "922f1f6d7f4207f1.jpg": {
+      "1380582bddafe709.jpg": -119,
+      "599a8a7994b27a21.jpg": -231,
+      "75fd3baad15488b2.jpg": -194,
+      "7fc74116c3bb9558.jpg": -98,
+      "8f879d7beec28659.jpg": -148,
+      "c689f974f1517e73.jpg": -67,
+      "e0c008f2cdea5771.jpg": 41
+    },
+    "c689f974f1517e73.jpg": {
+      "1380582bddafe709.jpg": -52,
+      "599a8a7994b27a21.jpg": -164,
+      "75fd3baad15488b2.jpg": -127,
+      "7fc74116c3bb9558.jpg": -31,
+      "8f879d7beec28659.jpg": -81,
+      "922f1f6d7f4207f1.jpg": 67,
+      "e0c008f2cdea5771.jpg": 108
+    },
+    "e0c008f2cdea5771.jpg": {
+      "1380582bddafe709.jpg": -160,
+      "599a8a7994b27a21.jpg": -272,
+      "75fd3baad15488b2.jpg": -235,
+      "7fc74116c3bb9558.jpg": -139,
+      "8f879d7beec28659.jpg": -189,
+      "922f1f6d7f4207f1.jpg": -41,
+      "c689f974f1517e73.jpg": -108
+    }
+  }
+}

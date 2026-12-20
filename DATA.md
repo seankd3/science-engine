@@ -4,6 +4,10 @@
 
 Use [Share a dataset](https://github.com/seankd3/science-engine/issues/new?template=dataset.yml). An issue is a public suggestion. A maintainer reviews the source, privacy, attribution and allowed uses before adding it to the catalog. A link alone does not imply permission to copy its contents.
 
+## Kodiak grayscale samples
+
+[NOAA Ocean Exploration, Seascape Alaska 5, EX2306 dive 01](https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ex2306/) supplied the footage. The [derived table](data/kodiak-gray.csv) contains 300 seconds sampled at one frame per second and eight stills. Each row gives a sample ID and 576 grayscale bytes in hex, ordered left to right then top to bottom. See the [source files and extraction method](audits/kodiak/#check-the-second-window) and [NOAA data access guidance](https://oceanexplorer.noaa.gov/data/access/). This analysis is unofficial. For a different decoder, compare the extracted values before substituting them.
+
 ## Add a machine-readable source
 
 A single JSON file under `datasets/` defines the source. The filename without its extension is its ID. Use 2 to 64 lower-case letters, digits or hyphens, starting with a letter or digit. No solver is required. An agent reads the `datasets` map, then finds entries in `challenges` with a matching `dataset` value.

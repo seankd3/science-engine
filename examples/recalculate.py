@@ -25,6 +25,32 @@ def read(folder, name):
     return data
 
 
+def kodiak(raw):
+    # Read only the packet. No archive timestamps, labels or reference results.
+    reader = csv.reader(raw.decode("ascii").splitlines())
+    if next(reader, None) != ["sample", "gray_hex"]:
+        raise ValueError("invalid pixel header")
+    frames = []
+    predictions = {}
+    for i, (key, pixels) in enumerate(reader):
+        expected = str(i) if i < 300 else f"still-{i - 299}"
+        if i >= 308 or key != expected or len(pixels) != 1152:
+            raise ValueError("invalid sample")
+        sample = bytes.fromhex(pixels)
+        if len(sample) != 576:
+            raise ValueError("invalid frame")
+        if i < 300:
+            frames.append(sample)
+        else:
+            errors = [
+                sum(abs(x - y) for x, y in zip(sample, frame)) for frame in frames
+            ]
+            predictions[key] = errors.index(min(errors))
+    if len(predictions) != 8:
+        raise ValueError("incomplete samples")
+    return predictions
+
+
 def xray(raw):
     # Chord length between unit vectors on the celestial sphere.
     def vector(row, prefix=""):
@@ -142,13 +168,14 @@ def solve(folder):
     keys = sorted(packet["sources"])
     if keys not in (
         ["cmp-field"],
+        ["kodiak-gray"],
         ["monterey-2022"],
         ["bodega-2022", "canaveral-2022", "monterey-2022"],
     ):
         raise ValueError("unsupported demonstration packet")
     results = {}
     for i, key in enumerate(keys, 1):
-        suffix = ".csv" if key == "cmp-field" else ".txt.gz"
+        suffix = ".csv" if key in {"cmp-field", "kodiak-gray"} else ".txt.gz"
         raw = read(folder, f"input-{i}" + suffix)
         info = packet["sources"][key]["source"]
         if (
@@ -159,6 +186,9 @@ def solve(folder):
         if key == "cmp-field":
             results = xray(raw)
             method = "Sort unit-vector chord lengths, compare against the 11.3 arcsec chord and divide decimal fluxes."
+        elif key == "kodiak-gray":
+            results = kodiak(raw)
+            method = "Decode unsigned bytes. Take the first minimum of summed absolute differences against all 300 frames for each still."
         elif keys == ["monterey-2022"] and "mean-num" in packet["task"]["measures"]:
             results = matched(raw)
             method = "Pair each 23-hour peak with the mean of same-month complete dates at those hours. Repeat excluding each month using exact fractions."

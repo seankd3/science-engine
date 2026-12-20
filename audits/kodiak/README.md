@@ -6,6 +6,40 @@ In one five-minute window of [NOAA's EX2306 dive 01](https://www.ncei.noaa.gov/w
 
 This was a first-party exploratory check. We saw the labels and selected the window containing a close pair just three seconds apart. We set the rule locally before examining the matches. There was no independent registration. The 56 comparisons reuse the same eight predictions. They do not measure a population false-positive rate. Neither the camera clock, the identity of an animal nor the number of distinct encounters has been verified.
 
+## Check the second window
+
+The [published test](https://github.com/seankd3/science-engine/blob/51f623222dbb1f0a53cd2af4f5300743fc3e4b6d/next/kodiak-time.json) required seven of eight matches within two seconds on the adjacent clip. **Eight passed.** Seven were exact. One was one second later. None of the 56 other pairings passed. Here are the [saved predictions](answer.json), [runner-up errors](distances.json) and [all 64 comparisons](transfer.json). Differences are prediction minus filename offset in seconds.
+
+| Still in packet | Predicted second | Filename offset | Best alternative more than 2 s away |
+|---|---:|---:|---:|
+| 1 | 178 | 178 | 181 |
+| 2 | 290 | 290 | 293 |
+| 3 | 253 | 253 | 259 |
+| 4 | 157 | 157 | 160 |
+| 5 | 208 | 207 | 205 |
+| 6 | 59 | 59 | 56 |
+| 7 | 126 | 126 | 123 |
+| 8 | 18 | 18 | 15 |
+
+No tie or other second anywhere came within 1% of the minimum error. We chose that diagnostic locally before scoring. It was outside the published pass rule. Neighboring frames can still show the same scene.
+
+The project had prior access to archive metadata. A cached blank template predated the content hashes. The first packet check stopped before decoding. We checked all nine files against the published manifest, used its ID, then saved the pixel predictions before calling the scorer. This is a first-party replay on a second window with the same camera. The original filename clocks could share an error.
+
+### Choose the check you can afford
+
+From a trusted checkout, use standard Python. The small packet contains **356,294 input bytes** plus metadata. It gives the worker grayscale samples without filename times. This checks the search given those samples. It cannot check how we chose the files or decoded them. Use a new destination on each run.
+
+```sh
+python3 -ESB repeat.py fetch kodiak-frame state/frames --mirror . --max-bytes 360000
+python3 -IS examples/recalculate.py state/frames > state/frames-answer.json
+python3 -ESB repeat.py compare kodiak-frame state/frames-answer.json --mirror .
+python3 -ESB -m audits.kodiak.replay
+```
+
+The first three commands check the eight minima. The final command also checks the saved distances and scores the predictions against the public indexes. See [how to return a disagreement](../../REPEAT.md). For the full check, stage the original media below and run `python3 -ESB -m audits.kodiak.align state/next/worker state/extracted`. Compare the three output files with [the table](../../data/kodiak-gray.csv), [predictions](answer.json) and [distances](distances.json). Record decoder differences. Still numbers follow the sorted worker image IDs.
+
+**Open test.** [Remove the spatial layout](../../public/v1/questions/kodiak-time.md) by sorting the brightness values inside each image. Can the same eight photographs be located from brightness distributions alone? This would test a possible shortcut without another media download.
+
 ## When is it worth downloading a clip?
 
 Try `python3 -ESB -m audits.kodiak.coverage` offline. The [calculation](coverage.py) uses only the two file indexes and keeps the two UTC dates distinct. Among the 100 ROVHD video starts, 49 spacings are 299 seconds, 49 are 301 and one is 200. So a naive five-minute join can leave gaps and overlaps.

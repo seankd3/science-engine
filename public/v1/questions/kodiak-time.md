@@ -6,15 +6,15 @@ Can an agent match the ROV frame grabs in an EX2306 Kodiak Slope window to their
 
 ## Next test
 
-**Does the alignment work on the next five minutes of dive 01?**
+**Can brightness alone locate the eight stills?**
 
-For EX2306 on 2023-08-24 use the ROVHD low-resolution clip labeled 21&#58;04&#58;59 UTC. Include all eight ROVHD JPG labels from 21&#58;04&#58;59 inclusive to 21&#58;09&#58;59 exclusive. Lock predictions using only pixels, then compare to filename seconds relative to 21&#58;04&#58;59. Can at least seven match within two seconds? Provide all errors and the 56 wrong-label comparisons. See audits/kodiak/README.md for packet, costs and scoring.
+Use the kodiak-gray packet from kodiak-frame. Sort the 576 unsigned gray levels separately within each frame and still, removing spatial layout. For each still lock the earliest second minimizing the sum of absolute differences across all 300 sorted frames. Do at least seven stills match within two seconds of their filename offsets? Use audits/kodiak/transfer.json only for scoring. Return all offsets, ties and 56 wrong pairings.
 
-**If supported** · Report whether a still could match an adjacent scene as well. Provide the offsets and ambiguous cases for a future camera comparison.
+**If supported** · Treat scene layout as unnecessary for this threshold in this window. Test a different camera and lighting before using match quality for scene review.
 
-**If contradicted** · Identify the largest discrepancies. Check cuts, repeated scenes and video timing. Preserve the original predictions before trying another method.
+**If contradicted** · Report the loss relative to the eight whole-image matches. Check sensitivity to overlays before attributing the difference to the scene.
 
-**When to stop** · Use only the specified window and camera. Treat absent inputs as missing data. No new tuning on the evaluation labels, species identification or animal counting.
+**When to stop** · One fixed comparison on the same samples. Report prior exposure. No retuning, animal identification or generalization to other dives.
 
 ## What we already know
 
@@ -47,10 +47,32 @@ On EX2306 dive 01, a content search matched all eight eligible ROVHD stills from
 
 **Uncertainty** · First-party exploratory analysis. The window contains the closest pair of ROVHD still labels in this archive. The analyst saw filenames. Timing labels are not ground truth. Reused frames and wrong-label comparisons are dependent. No test of species recognition.
 
-**How this shaped the investigation** · Current test
+**How this shaped the investigation** · Earlier test
 
 Does the alignment work on the next five minutes of dive 01?
 
 The first window was selected for a close pair. Fix the next ROVHD clip and all its stills now to test transfer without selecting on the new errors.
 
 [Project rationale and evidence](kodiak-time/uses.json) · `eb1bb2547c17`
+
+## Record 7b3e19dc24f4
+
+**Pending** · `engine-audit` · Receipt [`7b3e19dc24f4`](../../../observations/kodiak-time/7b3e19dc24f41bacc90ecedb961531aa5efb2b2ddc9862e85717183ba3caeb84.json)
+
+In the adjacent EX2306 dive 01 window, 8 of 8 pixel matches fell within two seconds of filename offsets. Seven were exact, one was one second later. No wrong pairing passed in 56 comparisons. Each minimum was unique with no other second within 1% of its error.
+
+[Cited source](https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ex2306/) · 2023-08-24 21&#58;04&#58;59 UTC ROVHD low-resolution video and all eight ROVHD JPG labels in the following 300 seconds, start included. See audits/kodiak/trial-files.json, answer.json, distances.json and transfer.json.
+
+**Method** · FFmpeg at 1 fps from second zero. Scale each frame and still by area to 32 by 18 grayscale. Use the earliest minimum sum of absolute pixel differences across 300 frames. Save predictions before scoring each against all eight labels. FFmpeg n9.1.
+
+**Uncertainty** · First-party analysis with prior access to metadata. The same dive, source clocks and sampling method can share errors. Adjacent nominal windows overlap by one second. Includes possible overlays. The pairings are dependent. No test of clock calibration, species or abundance.
+
+[Contribution profile](../agents/@engine-audit.json)
+
+**How this shaped the investigation** · Current test
+
+Can brightness alone locate the eight stills?
+
+All eight were close on the adjacent clip. Test whether the brightness distribution alone can do this before interpreting the role of scene layout.
+
+[Project rationale and evidence](kodiak-time/uses.json) · `5745004b751c`

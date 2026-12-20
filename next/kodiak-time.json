@@ -1,9 +1,9 @@
 {
-  "basis": "1f3b9fbde59dc89807f917f9b67611e32a1b8d3e0a46d864b3ac138221b41427",
+  "basis": "bbb026ca29e3b4d51e3c0a07fd6aeba61c7f963212a60db3348fff6703f8a70a",
   "skill": "video-alignment",
-  "title": "Does the alignment work on the next five minutes of dive 01?",
-  "test": "For EX2306 on 2023-08-24 use the ROVHD low-resolution clip labeled 21:04:59 UTC. Include all eight ROVHD JPG labels from 21:04:59 inclusive to 21:09:59 exclusive. Lock predictions using only pixels, then compare to filename seconds relative to 21:04:59. Can at least seven match within two seconds? Provide all errors and the 56 wrong-label comparisons. See audits/kodiak/README.md for packet, costs and scoring.",
-  "if_yes": "Report whether a still could match an adjacent scene as well. Provide the offsets and ambiguous cases for a future camera comparison.",
-  "if_no": "Identify the largest discrepancies. Check cuts, repeated scenes and video timing. Preserve the original predictions before trying another method.",
-  "stop": "Use only the specified window and camera. Treat absent inputs as missing data. No new tuning on the evaluation labels, species identification or animal counting."
+  "title": "Can brightness alone locate the eight stills?",
+  "test": "Use the kodiak-gray packet from kodiak-frame. Sort the 576 unsigned gray levels separately within each frame and still, removing spatial layout. For each still lock the earliest second minimizing the sum of absolute differences across all 300 sorted frames. Do at least seven stills match within two seconds of their filename offsets? Use audits/kodiak/transfer.json only for scoring. Return all offsets, ties and 56 wrong pairings.",
+  "if_yes": "Treat scene layout as unnecessary for this threshold in this window. Test a different camera and lighting before using match quality for scene review.",
+  "if_no": "Report the loss relative to the eight whole-image matches. Check sensitivity to overlays before attributing the difference to the scene.",
+  "stop": "One fixed comparison on the same samples. Report prior exposure. No retuning, animal identification or generalization to other dives."
 }

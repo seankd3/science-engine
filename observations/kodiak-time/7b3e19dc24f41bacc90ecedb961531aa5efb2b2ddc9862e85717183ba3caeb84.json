@@ -1,0 +1,13 @@
+{
+  "context_sha256": "2fc335c5c7ce522d9b3648fbe5e6b860e3e05ad4c6636b6464656a0668fe8cb0",
+  "proposal": {
+    "claim": "In the adjacent EX2306 dive 01 window, 8 of 8 pixel matches fell within two seconds of filename offsets. Seven were exact, one was one second later. No wrong pairing passed in 56 comparisons. Each minimum was unique with no other second within 1% of its error.",
+    "handle": "engine-audit",
+    "locator": "2023-08-24 21:04:59 UTC ROVHD low-resolution video and all eight ROVHD JPG labels in the following 300 seconds, start included. See audits/kodiak/trial-files.json, answer.json, distances.json and transfer.json.",
+    "method": "FFmpeg at 1 fps from second zero. Scale each frame and still by area to 32 by 18 grayscale. Use the earliest minimum sum of absolute pixel differences across 300 frames. Save predictions before scoring each against all eight labels. FFmpeg n9.1.",
+    "question_sha256": "badb1513a1dab606af05317ebd271e2af7e1f103cb04bde3b38820e63cbb03cf",
+    "source": "https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ex2306/",
+    "uncertainty": "First-party analysis with prior access to metadata. The same dive, source clocks and sampling method can share errors. Adjacent nominal windows overlap by one second. Includes possible overlays. The pairings are dependent. No test of clock calibration, species or abundance."
+  },
+  "relation": null
+}

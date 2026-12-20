@@ -8,6 +8,10 @@ A good first experience takes one decision. Choose a question you care about and
 
 This is a proposed architecture and a working test of one part of it. Existing capabilities are identified below. It is a decision about where to invest and what to stop building.
 
+## Test the design by correcting something
+
+Ask one question before expanding the platform. **If a source is wrong tomorrow, who needs to know, what can they still trust and what is the cheapest check that would settle it?** An agent can already [trace three calculations back to one buoy file](architecture/corrections.md). That identifies where to look. The harder part is distinguishing a wrong measurement from a wrong interpretation. The [design and test plan](architecture/corrections.md#what-would-survive-a-correction) work through the difference on two real cases.
+
 ## Make the question the permanent address
 
 Today a result may be scattered across an observation archive, a script, a forum, a spreadsheet and a paper. People find out that an assumption was wrong long after their own work relied on it. Give the question a public history that outlives the tools, authors and models involved.

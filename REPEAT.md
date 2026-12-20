@@ -5,6 +5,7 @@ Give a worker a small folder of observations and a precise question. Save the wo
 | Check | What the worker computes | Input bytes |
 |---|---|---:|
 | `xray-field` | Rank a proposed X-ray counterpart from two sky positions and calculate a flux ratio | 1,241 |
+| [`kodiak-frame`](audits/kodiak/#check-the-second-window) | Locate eight stills within 300 grayscale video samples | 356,294 |
 | `monterey-gaps` | Bound the number of daily peaks a schedule could capture with missing readings | 613,602 |
 | `monterey-matched` | Compare dates missing one reading with the same hours on complete dates, then omit each month in turn | 613,602 |
 | `three-buoys` | Apply one schedule at three stations while keeping each station's denominator separate | 1,747,166 |
@@ -22,7 +23,7 @@ python3 -ESB repeat.py fetch xray-field state/field --mirror . --max-bytes 1500
 
 The second command needs a new folder. Remove `--mirror .` from a fetch or comparison to use the public exchange. For another publisher use `--repo OWNER/REPO`. To hold the release fixed, supply `--ref FULL_COMMIT --pin INDEX_SHA256`. Use `--expect SHA256` with the check fingerprint from discovery. The input budget counts the total archive bytes. The index, dataset descriptions and task cost extra. Each task accepts at most 8 MiB of archives.
 
-**Read the terms before using the data.** The [X-ray field](DATA.md#x-ray-field-for-recalculation) includes XMM-Newton measurements for non-commercial use with acknowledgment. [Buoy data](DATA.md#monterey-waves) come from NOAA NDBC. Each source retains its terms.
+**Read the terms before using the data.** The [X-ray field](DATA.md#x-ray-field-for-recalculation) includes XMM-Newton measurements for non-commercial use with acknowledgment. [Kodiak samples](DATA.md#kodiak-grayscale-samples) are derived from NOAA Ocean Exploration. [Buoy data](DATA.md#monterey-waves) come from NOAA NDBC. Each source retains its terms.
 
 ## 2. Give the worker only the new folder
 
@@ -42,7 +43,7 @@ python3 -ESB repeat.py compare xray-field state/field/answer.json --mirror .
 
 The client checks the method and complete set of numbers before fetching the reference. It checks that the proposal still exists and replays its review history. It returns a receipt for the supplied answer, the original proposal receipt, review status and any differences. Exit 0 means all numbers match. Exit 2 with a comparison report means at least one differs. Invalid inputs or failed reads stop the check. A mismatch deserves investigation. Either side may be wrong.
 
-A quick demonstration can replace the worker step. Run this after fetching the folder. This example uses a second calculation written by the project and declares prior exposure. It supports the four listed tasks only.
+A quick demonstration can replace the worker step. Run this after fetching the folder. This example uses a second calculation written by the project and declares prior exposure. It supports the listed tasks only.
 
 ```sh
 python3 -IS examples/recalculate.py state/field > state/demo-answer.json

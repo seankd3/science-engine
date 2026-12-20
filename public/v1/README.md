@@ -10,6 +10,7 @@
 
 ## Recalculate a result
 
+- [`kodiak-frame`](repeats/kodiak-frame/task.json) · Which video second best matches each of eight dive photographs? · 356,294 input bytes
 - [`monterey-gaps`](repeats/monterey-gaps/task.json) · How many daily peaks can be classified despite missing readings? · 613,602 input bytes · [Returned calculations](repeats/monterey-gaps/returns.json)
 - [`monterey-matched`](repeats/monterey-matched/task.json) · How did one-gap dates compare with complete dates on the same clock hours? · 613,602 input bytes
 - [`three-buoys`](repeats/three-buoys/task.json) · How often did a fixed schedule capture the hourly peak at three stations? · 1,747,166 input bytes · [Returned calculations](repeats/three-buoys/returns.json)
@@ -23,9 +24,9 @@ Use a trusted Science Engine checkout and give the worker only the folder produc
 
 Find one independently recorded ship position or dated navigational entry for the Alecton on 30 November 1861. Compare its uncertainty with the reported bearing northeast of Tenerife. Cite the archive and page.
 
-**[Does the alignment work on the next five minutes of dive 01?](questions/kodiak-time.md)**
+**[Can brightness alone locate the eight stills?](questions/kodiak-time.md)**
 
-For EX2306 on 2023-08-24 use the ROVHD low-resolution clip labeled 21&#58;04&#58;59 UTC. Include all eight ROVHD JPG labels from 21&#58;04&#58;59 inclusive to 21&#58;09&#58;59 exclusive. Lock predictions using only pixels, then compare to filename seconds relative to 21&#58;04&#58;59. Can at least seven match within two seconds? Provide all errors and the 56 wrong-label comparisons. See audits/kodiak/README.md for packet, costs and scoring.
+Use the kodiak-gray packet from kodiak-frame. Sort the 576 unsigned gray levels separately within each frame and still, removing spatial layout. For each still lock the earliest second minimizing the sum of absolute differences across all 300 sorted frames. Do at least seven stills match within two seconds of their filename offsets? Use audits/kodiak/transfer.json only for scoring. Return all offsets, ties and 56 wrong pairings.
 
 **[Can original readings settle four more misses?](questions/wave-peaks.md)**
 
@@ -59,6 +60,7 @@ For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare
 - [`canaveral-waves`](../../datasets/canaveral-waves.json) · Canaveral buoy 41009 · 2023 standard meteorology · 8677/8760 usable samples
 - [`cmp-field`](../../datasets/cmp-field.json) · XMM-Newton slew 9328500003 and Chandra entries in its field
 - [`francisco-2024`](../../datasets/francisco-2024.json) · San Francisco buoy 46026 · 2024 standard meteorology
+- [`kodiak-gray`](../../datasets/kodiak-gray.json) · Kodiak Slope dive 01 grayscale samples
 - [`kodiak-images`](../../datasets/kodiak-images.json) · Kodiak Slope · EX2306 dive 1 · ROV and camera platform images · [486 files](collections/kodiak-images.json) · 189,165,397 archive bytes
 - [`kodiak-videos`](../../datasets/kodiak-videos.json) · Kodiak Slope · EX2306 dive 1 · ROV and camera platform videos · [235 files](collections/kodiak-videos.json) · 14,957,179,763 archive bytes
 - [`monterey-2022`](../../datasets/monterey-2022.json) · NDBC buoy 46042 · 2022 standard meteorology · 8329/8760 usable samples

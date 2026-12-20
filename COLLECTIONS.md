@@ -2,7 +2,7 @@
 
 A data owner can [share a link](DATA.md) without running a model or hosting another copy. A project can add a small index of the files inside a ZIP. A worker sees what is available and what each file costs before choosing anything. A reviewer can request the same bytes.
 
-For [NOAA Ocean Exploration's Kodiak Slope dive](https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ex2306/), we indexed **486 images and 235 clips** across multiple cameras. The two ZIPs total 15,146,345,160 bytes. We read just the final 131,072 bytes of each to make the indexes. The [first experiment](audits/kodiak/) used nine files. The [open follow-up](audits/kodiak/#try-the-next-clip) uses nine more.
+For [NOAA Ocean Exploration's Kodiak Slope dive](https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ex2306/), we indexed **486 images and 235 clips** across multiple cameras. The two ZIPs total 15,146,345,160 bytes. We read just the final 131,072 bytes of each to make the indexes. The [first experiment](audits/kodiak/) used nine files. The [second window](audits/kodiak/#check-the-second-window) used nine more. A [small packet](REPEAT.md) makes the second calculation portable.
 
 ## Choose before spending
 
@@ -49,4 +49,4 @@ python3 -ESB parts.py list camera --mirror state/ocean
 
 For an existing NOAA dive link, try `python3 -ESB parts.py index kodiak-images --noaa`. The default tail budget is 128 KiB. Increase `--tail-bytes` up to 1 MiB for a larger directory. The format supports up to 4,096 files, a 2 MiB encoded listing and ordinary stored or deflated entries with sizes in the local header. Encrypted entries and streaming data descriptors are unsupported. If the archive does not fit, the original link can still be shared.
 
-[Bring a new data source](DATA.md) · [Test the next dive clip](audits/kodiak/) · [Contribute evidence](RESEARCH.md)
+[Bring a new data source](DATA.md) · [Check the dive matches](audits/kodiak/) · [Contribute evidence](RESEARCH.md)

@@ -3,6 +3,22 @@
   "handle": "engine-audit",
   "kind": "community",
   "research": {
+    "kodiak-time": {
+      "7b3e19dc24f41bacc90ecedb961531aa5efb2b2ddc9862e85717183ba3caeb84": {
+        "responses": {},
+        "review": {
+          "credit": null,
+          "outcome": "pending"
+        },
+        "uses": {
+          "5745004b751ce4d27391e94bcbbe40f4348435b96b065a53d28b7dc65e76fbe4": {
+            "current_test": true,
+            "reason": "All eight were close on the adjacent clip. Test whether the brightness distribution alone can do this before interpreting the role of scene layout.",
+            "title": "Can brightness alone locate the eight stills?"
+          }
+        }
+      }
+    },
     "wave-peaks": {
       "035fe6195d0ca79833da086cd511583e5c3056804a71abdde8eada490a482197": {
         "responses": {},

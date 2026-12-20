@@ -1,0 +1,72 @@
+{
+  "answer": "0eb48b225f22c452fa2823fb1988573f5a5692cb0ab7db05f1fd949a9824d8c2",
+  "decoder": "n9.1",
+  "results": {
+    "1380582bddafe709.jpg": {
+      "error_sum": 6319,
+      "near": [],
+      "runner_second": 181,
+      "runner_sum": 16009,
+      "second": 178,
+      "ties": 1
+    },
+    "599a8a7994b27a21.jpg": {
+      "error_sum": 296,
+      "near": [],
+      "runner_second": 293,
+      "runner_sum": 3461,
+      "second": 290,
+      "ties": 1
+    },
+    "75fd3baad15488b2.jpg": {
+      "error_sum": 822,
+      "near": [],
+      "runner_second": 259,
+      "runner_sum": 3382,
+      "second": 253,
+      "ties": 1
+    },
+    "7fc74116c3bb9558.jpg": {
+      "error_sum": 3943,
+      "near": [],
+      "runner_second": 160,
+      "runner_sum": 17846,
+      "second": 157,
+      "ties": 1
+    },
+    "8f879d7beec28659.jpg": {
+      "error_sum": 1824,
+      "near": [],
+      "runner_second": 205,
+      "runner_sum": 5898,
+      "second": 208,
+      "ties": 1
+    },
+    "922f1f6d7f4207f1.jpg": {
+      "error_sum": 1235,
+      "near": [],
+      "runner_second": 56,
+      "runner_sum": 4220,
+      "second": 59,
+      "ties": 1
+    },
+    "c689f974f1517e73.jpg": {
+      "error_sum": 4070,
+      "near": [],
+      "runner_second": 123,
+      "runner_sum": 8519,
+      "second": 126,
+      "ties": 1
+    },
+    "e0c008f2cdea5771.jpg": {
+      "error_sum": 1916,
+      "near": [],
+      "runner_second": 15,
+      "runner_sum": 3433,
+      "second": 18,
+      "ties": 1
+    }
+  },
+  "rule": "Near means at most 1% above the minimum, inclusive. Runner excludes seconds within two of the winner.",
+  "table_sha256": "319eb61c8fe22f7228cdf8cbd5fbb7f617f7fcfaaeba87fee3af2e38fb34f2b3"
+}
