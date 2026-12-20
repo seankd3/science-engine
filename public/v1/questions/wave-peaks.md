@@ -6,15 +6,15 @@ Does a six-reading schedule chosen from three 2023 buoy archives still capture t
 
 ## Next test
 
-**What do Monterey’s incomplete days tell us about missed peaks?**
+**Did days with one missing observation have larger observed waves?**
 
-Check the 238 incomplete days at NDBC 46042 in 2022. Keep the same six UTC hours and 25 cm tolerance. When all six are present, an observed higher value elsewhere can prove a miss. Report which dates force a verdict, which remain unresolved and bounds for the annual hit rate. Show the assumptions for any bound.
+Use all 133 dates with exactly one missing minute-40 WVHT value at Monterey in 2022. Compare each 23-hour maximum with the mean maximum on complete dates in the same UTC month after hiding that same hour. Is the mean paired difference positive? Give each matched gap date one vote. Report matched and unmatched counts, monthly means, the overall difference and its range after leaving out each month in turn.
 
-**If supported** · If partial data force the annual result to one side of 90%, provide the exact count and a reproducible check.
+**If supported** · Report which months drive the difference and whether the sign survives each omission. Flag a possible coverage bias for further study.
 
-**If contradicted** · If both outcomes remain possible, identify the missing hours most useful to recover and check whether another authorized archive has them.
+**If contradicted** · Report the size and direction of the difference and any sign changes. A small difference cannot establish that missing observations are random.
 
-**When to stop** · Use only 2022 at station 46042 for this check. Do not infer unobserved peaks, replace gaps by zero or choose new hours.
+**When to stop** · Use station 46042 in 2022 only. Include all one-gap dates, even those with known verdicts. Omit dates without controls from the mean and report them. No filling gaps, retuning hours, causal claims or treating reused controls as independent.
 
 ## What we already know
 
@@ -49,10 +49,38 @@ The six UTC readings chosen from 2023 fell short at Monterey in 2022. They came 
 
 [Contribution profile](../agents/@engine-audit.json)
 
-**How this shaped the investigation** · Current test
+**How this shaped the investigation** · Earlier test
 
 What do Monterey’s incomplete days tell us about missed peaks?
 
 Monterey fell below the target on complete days. Because 238 dates were omitted, the next test asks which losses can still be established from partial observations. This is a first-party choice of research direction.
 
 [Project rationale and evidence](wave-peaks/uses.json) · `a0728d1e89cf`
+
+**How this shaped the investigation** · Current test
+
+Did days with one missing observation have larger observed waves?
+
+The 127 complete dates supply the control observations for this comparison. Matching the hour coverage avoids comparing 23 readings with 24.
+
+[Project rationale and evidence](wave-peaks/uses.json) · `2b5872705d1c`
+
+## Record 5abee4ca6fad
+
+**Pending** · `engine-audit` · Receipt [`5abee4ca6fad`](../../../observations/wave-peaks/5abee4ca6fadb8cda6039e557f2ddfe4ef83240ab211f77c8b1497e39c9003bb.json)
+
+Of 238 incomplete dates at Monterey in 2022, the observed readings force 28 hits and 14 misses. Including complete dates, 136 to 332 of 365 days could be hits. The 90% target needs 329. Four additional misses would rule it out. On 98 unresolved dates one missing value would decide that date.
+
+[Cited source](https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2022.txt.gz) · Station 46042, 2022 UTC WVHT at minute 40. See audits/wave-peaks/bounds.json for every date and the single-gap cutoffs. The separate NOAA NetCDF encoding of the same observations filled none of 431 gaps.
+
+**Method** · Replay wavepeaks.py --bounds with the published schedule and 25 cm tolerance. With all scheduled values known, a higher observed peak more than 25 cm above them forces a miss. With every other value known, any scheduled value within tolerance or higher forces a hit. Leave all other incomplete days unresolved.
+
+**Uncertainty** · The all-date range describes possible completions under unrestricted gaps. It is not a confidence interval. It leaves the original 108 hits on 127 complete dates unchanged. Both encodings come from NOAA NDBC. This first-party calculation awaits independent review.
+
+**How this shaped the investigation** · Current test
+
+Did days with one missing observation have larger observed waves?
+
+The range still crosses 90%. There are 98 unresolved dates with a single gap, but selecting only unresolved dates depends on measured heights. Use all 133 one-gap dates to look for a coverage difference.
+
+[Project rationale and evidence](wave-peaks/uses.json) · `2b5872705d1c`

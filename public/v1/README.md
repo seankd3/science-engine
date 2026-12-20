@@ -14,9 +14,9 @@
 
 Find one independently recorded ship position or dated navigational entry for the Alecton on 30 November 1861. Compare its uncertainty with the reported bearing northeast of Tenerife. Cite the archive and page.
 
-**[What do Monterey’s incomplete days tell us about missed peaks?](questions/wave-peaks.md)**
+**[Did days with one missing observation have larger observed waves?](questions/wave-peaks.md)**
 
-Check the 238 incomplete days at NDBC 46042 in 2022. Keep the same six UTC hours and 25 cm tolerance. When all six are present, an observed higher value elsewhere can prove a miss. Report which dates force a verdict, which remain unresolved and bounds for the annual hit rate. Show the assumptions for any bound.
+Use all 133 dates with exactly one missing minute-40 WVHT value at Monterey in 2022. Compare each 23-hour maximum with the mean maximum on complete dates in the same UTC month after hiding that same hour. Is the mean paired difference positive? Give each matched gap date one vote. Report matched and unmatched counts, monthly means, the overall difference and its range after leaving out each month in turn.
 
 **[Could the XMM slew separate the proposed source from its neighbors?](questions/xray-audit.md)**
 

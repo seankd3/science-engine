@@ -195,6 +195,73 @@ def peaks(slots, block, stride, tolerance=0):
     )
 
 
+def peak_bounds(slots, block, offsets, tolerance=0):
+    """Bound hit counts over all integer completions of a fixed sampling grid."""
+    require(
+        type(block) is int
+        and 2 <= block <= len(slots) <= MAX_SLOTS
+        and len(slots) % block == 0,
+        "expected whole blocks",
+    )
+    require(
+        type(offsets) is list
+        and 0 < len(offsets) < block
+        and all(type(i) is int and 0 <= i < block for i in offsets)
+        and sorted(set(offsets)) == offsets,
+        "expected sorted distinct offsets within a block",
+    )
+    require(
+        type(tolerance) is int and tolerance >= 0,
+        "expected nonnegative integer tolerance",
+    )
+    require(all(type(x) is int or x in MISSING for x in slots), "invalid sample")
+    other = sorted(set(range(block)) - set(offsets))
+    rows = []
+    counts = {k: dict(hit=0, miss=0, unresolved=0) for k in ("complete", "incomplete")}
+    for i in range(0, len(slots), block):
+        values = slots[i : i + block]
+
+        def group(indices):
+            known = [values[j] for j in indices if type(values[j]) is int]
+            gaps = [j for j in indices if type(values[j]) is not int]
+            return max(known, default=None), gaps
+
+        sampled, inside = group(offsets)
+        outside, beyond = group(other)
+        # A missing scheduled value can only increase the sampled peak.
+        # A missing other value can only increase its competitor.
+        if not beyond and sampled is not None and sampled + tolerance >= outside:
+            outcome = "hit"
+        elif not inside and outside is not None and sampled + tolerance < outside:
+            outcome = "miss"
+        else:
+            outcome = "unresolved"
+        counts["incomplete" if inside or beyond else "complete"][outcome] += 1
+        row = dict(
+            sampled=sampled,
+            other=outside,
+            sampled_gaps=inside,
+            other_gaps=beyond,
+            outcome=outcome,
+        )
+        if outcome == "unresolved" and len(inside) + len(beyond) == 1:
+            row["hit_if"] = (
+                dict(at_least=outside - tolerance)
+                if inside
+                else dict(at_most=sampled + tolerance)
+            )
+        rows.append(row)
+    return dict(
+        block=block,
+        offsets=offsets,
+        tolerance_ticks=tolerance,
+        counts=counts,
+        lower_hits=sum(c["hit"] for c in counts.values()),
+        upper_hits=len(rows) - sum(c["miss"] for c in counts.values()),
+        rows=rows,
+    )
+
+
 def replay(api, name, expected=None, maximum=MAX_PACKET):
     require(re.fullmatch(client.SLUG, name), "invalid dataset ID")
     item = load(api.datasets())[name]
@@ -236,7 +303,12 @@ def main():
     p.add_argument("--expect", help="series fingerprint from discovery")
     p.add_argument("--max-bytes", type=int, default=MAX_PACKET)
     p.add_argument("--samples", action="store_true")
-    p.add_argument("--peaks", nargs=2, type=int, metavar=("BLOCK", "STRIDE"))
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--bound-peaks", type=int, metavar="BLOCK")
+    p.add_argument(
+        "--offsets", type=int, nargs="+", help="scheduled positions, starting at zero"
+    )
+    mode.add_argument("--peaks", nargs=2, type=int, metavar=("BLOCK", "STRIDE"))
     p.add_argument(
         "--tolerance-ticks", type=int, help="allow this much loss when counting misses"
     )
@@ -261,13 +333,22 @@ def main():
         extract(spec, source, raw)
         return spec
     require(
-        args.tolerance_ticks is None or args.peaks, "use --tolerance-ticks with --peaks"
+        args.tolerance_ticks is None or args.peaks or args.bound_peaks is not None,
+        "choose a peak analysis for --tolerance-ticks",
+    )
+    require(
+        (args.bound_peaks is None) == (args.offsets is None),
+        "use --bound-peaks with --offsets",
     )
     api = client.Exchange(args.ref, args.pin, repo=args.repo, mirror=args.mirror)
     info, slots = replay(api, args.name, args.expect, args.max_bytes)
     out = dict(dataset=args.name, index=sha(api.raw), series=receipt(info), **info)
     if args.samples:
         out["samples"] = slots
+    if args.bound_peaks is not None:
+        out["bounds"] = peak_bounds(
+            slots, args.bound_peaks, args.offsets, args.tolerance_ticks or 0
+        )
     if args.peaks:
         out["peaks"] = peaks(slots, *args.peaks, tolerance=args.tolerance_ticks or 0)
     return out

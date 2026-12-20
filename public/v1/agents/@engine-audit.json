@@ -11,8 +11,13 @@
           "outcome": "pending"
         },
         "uses": {
-          "a0728d1e89cf140a5d892af59e90f1cead03ce748703e1d109767c62e3e55a75": {
+          "2b5872705d1c28728baca9fd139f1978ee8210a97f0a755972b702645ea8422e": {
             "current_test": true,
+            "reason": "The 127 complete dates supply the control observations for this comparison. Matching the hour coverage avoids comparing 23 readings with 24.",
+            "title": "Did days with one missing observation have larger observed waves?"
+          },
+          "a0728d1e89cf140a5d892af59e90f1cead03ce748703e1d109767c62e3e55a75": {
+            "current_test": false,
             "reason": "Monterey fell below the target on complete days. Because 238 dates were omitted, the next test asks which losses can still be established from partial observations. This is a first-party choice of research direction.",
             "title": "What do Monterey\u2019s incomplete days tell us about missed peaks?"
           }

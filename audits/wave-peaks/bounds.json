@@ -1,0 +1,3608 @@
+{
+  "block": 24,
+  "counts": {
+    "complete": {
+      "hit": 108,
+      "miss": 19,
+      "unresolved": 0
+    },
+    "incomplete": {
+      "hit": 28,
+      "miss": 14,
+      "unresolved": 196
+    }
+  },
+  "dataset": "monterey-2022",
+  "days": {
+    "2022-01-01": {
+      "other": 343,
+      "other_gaps": [
+        12,
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 322,
+      "sampled_gaps": []
+    },
+    "2022-01-02": {
+      "hit_if": {
+        "at_most": 214
+      },
+      "other": 188,
+      "other_gaps": [
+        3
+      ],
+      "outcome": "unresolved",
+      "sampled": 189,
+      "sampled_gaps": []
+    },
+    "2022-01-03": {
+      "other": 156,
+      "other_gaps": [
+        12
+      ],
+      "outcome": "unresolved",
+      "sampled": 168,
+      "sampled_gaps": [
+        13
+      ]
+    },
+    "2022-01-04": {
+      "other": 516,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 440,
+      "sampled_gaps": []
+    },
+    "2022-01-05": {
+      "other": 400,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 434,
+      "sampled_gaps": []
+    },
+    "2022-01-06": {
+      "other": 254,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 243,
+      "sampled_gaps": [
+        13
+      ]
+    },
+    "2022-01-07": {
+      "hit_if": {
+        "at_most": 199
+      },
+      "other": 162,
+      "other_gaps": [
+        20
+      ],
+      "outcome": "unresolved",
+      "sampled": 174,
+      "sampled_gaps": []
+    },
+    "2022-01-08": {
+      "hit_if": {
+        "at_most": 256
+      },
+      "other": 253,
+      "other_gaps": [
+        19
+      ],
+      "outcome": "unresolved",
+      "sampled": 231,
+      "sampled_gaps": []
+    },
+    "2022-01-09": {
+      "hit_if": {
+        "at_most": 249
+      },
+      "other": 235,
+      "other_gaps": [
+        8
+      ],
+      "outcome": "unresolved",
+      "sampled": 224,
+      "sampled_gaps": []
+    },
+    "2022-01-10": {
+      "other": 120,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 123,
+      "sampled_gaps": []
+    },
+    "2022-01-11": {
+      "other": 347,
+      "other_gaps": [
+        8
+      ],
+      "outcome": "unresolved",
+      "sampled": 334,
+      "sampled_gaps": [
+        9
+      ]
+    },
+    "2022-01-12": {
+      "other": 402,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 372,
+      "sampled_gaps": []
+    },
+    "2022-01-13": {
+      "other": 316,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 335,
+      "sampled_gaps": []
+    },
+    "2022-01-14": {
+      "other": 377,
+      "other_gaps": [
+        1
+      ],
+      "outcome": "miss",
+      "sampled": 344,
+      "sampled_gaps": []
+    },
+    "2022-01-15": {
+      "hit_if": {
+        "at_least": 300
+      },
+      "other": 325,
+      "other_gaps": [],
+      "outcome": "unresolved",
+      "sampled": 283,
+      "sampled_gaps": [
+        23
+      ]
+    },
+    "2022-01-16": {
+      "other": 327,
+      "other_gaps": [
+        20
+      ],
+      "outcome": "miss",
+      "sampled": 283,
+      "sampled_gaps": []
+    },
+    "2022-01-17": {
+      "hit_if": {
+        "at_most": 346
+      },
+      "other": 275,
+      "other_gaps": [
+        17
+      ],
+      "outcome": "unresolved",
+      "sampled": 321,
+      "sampled_gaps": []
+    },
+    "2022-01-18": {
+      "other": 226,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 209,
+      "sampled_gaps": []
+    },
+    "2022-01-19": {
+      "other": 223,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 209,
+      "sampled_gaps": []
+    },
+    "2022-01-20": {
+      "hit_if": {
+        "at_most": 229
+      },
+      "other": 204,
+      "other_gaps": [
+        7
+      ],
+      "outcome": "unresolved",
+      "sampled": 204,
+      "sampled_gaps": []
+    },
+    "2022-01-21": {
+      "other": 244,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 229,
+      "sampled_gaps": []
+    },
+    "2022-01-22": {
+      "other": 248,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 234,
+      "sampled_gaps": []
+    },
+    "2022-01-23": {
+      "other": 149,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 154,
+      "sampled_gaps": []
+    },
+    "2022-01-24": {
+      "other": 272,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 239,
+      "sampled_gaps": []
+    },
+    "2022-01-25": {
+      "hit_if": {
+        "at_most": 280
+      },
+      "other": 273,
+      "other_gaps": [
+        15
+      ],
+      "outcome": "unresolved",
+      "sampled": 255,
+      "sampled_gaps": []
+    },
+    "2022-01-26": {
+      "other": 270,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 270,
+      "sampled_gaps": []
+    },
+    "2022-01-27": {
+      "other": 241,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 235,
+      "sampled_gaps": []
+    },
+    "2022-01-28": {
+      "other": 170,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 155,
+      "sampled_gaps": []
+    },
+    "2022-01-29": {
+      "hit_if": {
+        "at_most": 174
+      },
+      "other": 159,
+      "other_gaps": [
+        19
+      ],
+      "outcome": "unresolved",
+      "sampled": 149,
+      "sampled_gaps": []
+    },
+    "2022-01-30": {
+      "hit_if": {
+        "at_most": 232
+      },
+      "other": 198,
+      "other_gaps": [
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 207,
+      "sampled_gaps": []
+    },
+    "2022-01-31": {
+      "other": 235,
+      "other_gaps": [
+        4,
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 239,
+      "sampled_gaps": []
+    },
+    "2022-02-01": {
+      "hit_if": {
+        "at_most": 435
+      },
+      "other": 409,
+      "other_gaps": [
+        8
+      ],
+      "outcome": "unresolved",
+      "sampled": 410,
+      "sampled_gaps": []
+    },
+    "2022-02-02": {
+      "other": 416,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 409,
+      "sampled_gaps": []
+    },
+    "2022-02-03": {
+      "other": 305,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 294,
+      "sampled_gaps": [
+        13
+      ]
+    },
+    "2022-02-04": {
+      "other": 252,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 236,
+      "sampled_gaps": []
+    },
+    "2022-02-05": {
+      "other": 169,
+      "other_gaps": [
+        3
+      ],
+      "outcome": "unresolved",
+      "sampled": 168,
+      "sampled_gaps": [
+        5,
+        9
+      ]
+    },
+    "2022-02-06": {
+      "other": 222,
+      "other_gaps": [
+        10,
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 204,
+      "sampled_gaps": []
+    },
+    "2022-02-07": {
+      "other": 221,
+      "other_gaps": [
+        7,
+        10
+      ],
+      "outcome": "unresolved",
+      "sampled": 212,
+      "sampled_gaps": [
+        9
+      ]
+    },
+    "2022-02-08": {
+      "other": 217,
+      "other_gaps": [
+        11
+      ],
+      "outcome": "unresolved",
+      "sampled": 189,
+      "sampled_gaps": [
+        0,
+        2
+      ]
+    },
+    "2022-02-09": {
+      "other": 237,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 211,
+      "sampled_gaps": []
+    },
+    "2022-02-10": {
+      "other": 269,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 245,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-02-11": {
+      "other": 245,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 235,
+      "sampled_gaps": [
+        2
+      ]
+    },
+    "2022-02-12": {
+      "other": 209,
+      "other_gaps": [
+        12,
+        19
+      ],
+      "outcome": "unresolved",
+      "sampled": 191,
+      "sampled_gaps": []
+    },
+    "2022-02-13": {
+      "other": 132,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 140,
+      "sampled_gaps": []
+    },
+    "2022-02-14": {
+      "other": 159,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 158,
+      "sampled_gaps": []
+    },
+    "2022-02-15": {
+      "other": 359,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 372,
+      "sampled_gaps": []
+    },
+    "2022-02-16": {
+      "other": 392,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 379,
+      "sampled_gaps": [
+        0
+      ]
+    },
+    "2022-02-17": {
+      "other": 380,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 402,
+      "sampled_gaps": []
+    },
+    "2022-02-18": {
+      "hit_if": {
+        "at_most": 277
+      },
+      "other": 254,
+      "other_gaps": [
+        15
+      ],
+      "outcome": "unresolved",
+      "sampled": 252,
+      "sampled_gaps": []
+    },
+    "2022-02-19": {
+      "other": 217,
+      "other_gaps": [
+        3
+      ],
+      "outcome": "miss",
+      "sampled": 179,
+      "sampled_gaps": []
+    },
+    "2022-02-20": {
+      "other": 245,
+      "other_gaps": [
+        8,
+        11
+      ],
+      "outcome": "unresolved",
+      "sampled": 252,
+      "sampled_gaps": []
+    },
+    "2022-02-21": {
+      "other": 446,
+      "other_gaps": [
+        16,
+        20
+      ],
+      "outcome": "miss",
+      "sampled": 402,
+      "sampled_gaps": []
+    },
+    "2022-02-22": {
+      "other": 314,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 323,
+      "sampled_gaps": []
+    },
+    "2022-02-23": {
+      "other": 286,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 275,
+      "sampled_gaps": []
+    },
+    "2022-02-24": {
+      "hit_if": {
+        "at_most": 286
+      },
+      "other": 229,
+      "other_gaps": [
+        3
+      ],
+      "outcome": "unresolved",
+      "sampled": 261,
+      "sampled_gaps": []
+    },
+    "2022-02-25": {
+      "hit_if": {
+        "at_most": 160
+      },
+      "other": 135,
+      "other_gaps": [
+        11
+      ],
+      "outcome": "unresolved",
+      "sampled": 135,
+      "sampled_gaps": []
+    },
+    "2022-02-26": {
+      "hit_if": {
+        "at_most": 193
+      },
+      "other": 188,
+      "other_gaps": [
+        4
+      ],
+      "outcome": "unresolved",
+      "sampled": 168,
+      "sampled_gaps": []
+    },
+    "2022-02-27": {
+      "other": 350,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 309,
+      "sampled_gaps": []
+    },
+    "2022-02-28": {
+      "hit_if": {
+        "at_most": 342
+      },
+      "other": 319,
+      "other_gaps": [
+        1
+      ],
+      "outcome": "unresolved",
+      "sampled": 317,
+      "sampled_gaps": []
+    },
+    "2022-03-01": {
+      "other": 299,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 287,
+      "sampled_gaps": []
+    },
+    "2022-03-02": {
+      "other": 294,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 273,
+      "sampled_gaps": []
+    },
+    "2022-03-03": {
+      "other": 297,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 287,
+      "sampled_gaps": []
+    },
+    "2022-03-04": {
+      "other": 499,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 495,
+      "sampled_gaps": []
+    },
+    "2022-03-05": {
+      "other": 398,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 455,
+      "sampled_gaps": [
+        5,
+        23
+      ]
+    },
+    "2022-03-06": {
+      "hit_if": {
+        "at_most": 400
+      },
+      "other": 375,
+      "other_gaps": [
+        4
+      ],
+      "outcome": "unresolved",
+      "sampled": 375,
+      "sampled_gaps": []
+    },
+    "2022-03-07": {
+      "other": 284,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 283,
+      "sampled_gaps": []
+    },
+    "2022-03-08": {
+      "other": 155,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 159,
+      "sampled_gaps": []
+    },
+    "2022-03-09": {
+      "other": 263,
+      "other_gaps": [
+        11,
+        12
+      ],
+      "outcome": "unresolved",
+      "sampled": 253,
+      "sampled_gaps": []
+    },
+    "2022-03-10": {
+      "other": 356,
+      "other_gaps": [
+        1,
+        19
+      ],
+      "outcome": "unresolved",
+      "sampled": 375,
+      "sampled_gaps": []
+    },
+    "2022-03-11": {
+      "hit_if": {
+        "at_most": 246
+      },
+      "other": 205,
+      "other_gaps": [
+        10
+      ],
+      "outcome": "unresolved",
+      "sampled": 221,
+      "sampled_gaps": []
+    },
+    "2022-03-12": {
+      "hit_if": {
+        "at_most": 151
+      },
+      "other": 137,
+      "other_gaps": [
+        1
+      ],
+      "outcome": "unresolved",
+      "sampled": 126,
+      "sampled_gaps": []
+    },
+    "2022-03-13": {
+      "other": 185,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 194,
+      "sampled_gaps": []
+    },
+    "2022-03-14": {
+      "other": 384,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 345,
+      "sampled_gaps": []
+    },
+    "2022-03-15": {
+      "other": 412,
+      "other_gaps": [
+        6,
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 338,
+      "sampled_gaps": [
+        2
+      ]
+    },
+    "2022-03-16": {
+      "other": 443,
+      "other_gaps": [
+        11,
+        22
+      ],
+      "outcome": "miss",
+      "sampled": 362,
+      "sampled_gaps": []
+    },
+    "2022-03-17": {
+      "hit_if": {
+        "at_most": 346
+      },
+      "other": 345,
+      "other_gaps": [
+        12
+      ],
+      "outcome": "unresolved",
+      "sampled": 321,
+      "sampled_gaps": []
+    },
+    "2022-03-18": {
+      "hit_if": {
+        "at_most": 251
+      },
+      "other": 217,
+      "other_gaps": [
+        10
+      ],
+      "outcome": "unresolved",
+      "sampled": 226,
+      "sampled_gaps": []
+    },
+    "2022-03-19": {
+      "other": 227,
+      "other_gaps": [
+        20
+      ],
+      "outcome": "unresolved",
+      "sampled": 204,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-03-20": {
+      "other": 448,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 432,
+      "sampled_gaps": []
+    },
+    "2022-03-21": {
+      "other": 364,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 389,
+      "sampled_gaps": []
+    },
+    "2022-03-22": {
+      "other": 275,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 284,
+      "sampled_gaps": []
+    },
+    "2022-03-23": {
+      "hit_if": {
+        "at_most": 282
+      },
+      "other": 249,
+      "other_gaps": [
+        8
+      ],
+      "outcome": "unresolved",
+      "sampled": 257,
+      "sampled_gaps": []
+    },
+    "2022-03-24": {
+      "other": 241,
+      "other_gaps": [
+        14,
+        16
+      ],
+      "outcome": "unresolved",
+      "sampled": 249,
+      "sampled_gaps": []
+    },
+    "2022-03-25": {
+      "other": 232,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 210,
+      "sampled_gaps": [
+        2
+      ]
+    },
+    "2022-03-26": {
+      "other": 290,
+      "other_gaps": [
+        3
+      ],
+      "outcome": "unresolved",
+      "sampled": 249,
+      "sampled_gaps": [
+        9
+      ]
+    },
+    "2022-03-27": {
+      "other": 257,
+      "other_gaps": [
+        3,
+        14
+      ],
+      "outcome": "unresolved",
+      "sampled": 260,
+      "sampled_gaps": []
+    },
+    "2022-03-28": {
+      "other": 347,
+      "other_gaps": [
+        14
+      ],
+      "outcome": "unresolved",
+      "sampled": 315,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-03-29": {
+      "hit_if": {
+        "at_most": 280
+      },
+      "other": 274,
+      "other_gaps": [
+        19
+      ],
+      "outcome": "unresolved",
+      "sampled": 255,
+      "sampled_gaps": []
+    },
+    "2022-03-30": {
+      "other": 231,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 227,
+      "sampled_gaps": []
+    },
+    "2022-03-31": {
+      "hit_if": {
+        "at_most": 367
+      },
+      "other": 348,
+      "other_gaps": [
+        11
+      ],
+      "outcome": "unresolved",
+      "sampled": 342,
+      "sampled_gaps": []
+    },
+    "2022-04-01": {
+      "hit_if": {
+        "at_most": 384
+      },
+      "other": 359,
+      "other_gaps": [
+        1
+      ],
+      "outcome": "unresolved",
+      "sampled": 359,
+      "sampled_gaps": []
+    },
+    "2022-04-02": {
+      "hit_if": {
+        "at_most": 350
+      },
+      "other": 314,
+      "other_gaps": [
+        12
+      ],
+      "outcome": "unresolved",
+      "sampled": 325,
+      "sampled_gaps": []
+    },
+    "2022-04-03": {
+      "other": 301,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 310,
+      "sampled_gaps": []
+    },
+    "2022-04-04": {
+      "other": 335,
+      "other_gaps": [
+        3,
+        12
+      ],
+      "outcome": "unresolved",
+      "sampled": 339,
+      "sampled_gaps": []
+    },
+    "2022-04-05": {
+      "other": 461,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 473,
+      "sampled_gaps": []
+    },
+    "2022-04-06": {
+      "other": 521,
+      "other_gaps": [
+        10
+      ],
+      "outcome": "unresolved",
+      "sampled": 476,
+      "sampled_gaps": [
+        2
+      ]
+    },
+    "2022-04-07": {
+      "other": 244,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 258,
+      "sampled_gaps": []
+    },
+    "2022-04-08": {
+      "other": 320,
+      "other_gaps": [
+        15
+      ],
+      "outcome": "unresolved",
+      "sampled": 352,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-04-09": {
+      "other": 540,
+      "other_gaps": [
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 543,
+      "sampled_gaps": [
+        0
+      ]
+    },
+    "2022-04-10": {
+      "hit_if": {
+        "at_most": 550
+      },
+      "other": 485,
+      "other_gaps": [
+        6
+      ],
+      "outcome": "unresolved",
+      "sampled": 525,
+      "sampled_gaps": []
+    },
+    "2022-04-11": {
+      "other": 387,
+      "other_gaps": [
+        7,
+        19
+      ],
+      "outcome": "unresolved",
+      "sampled": 375,
+      "sampled_gaps": []
+    },
+    "2022-04-12": {
+      "other": 395,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 376,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-04-13": {
+      "other": 238,
+      "other_gaps": [
+        12,
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 245,
+      "sampled_gaps": []
+    },
+    "2022-04-14": {
+      "other": 150,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 140,
+      "sampled_gaps": [
+        13
+      ]
+    },
+    "2022-04-15": {
+      "other": 135,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 132,
+      "sampled_gaps": []
+    },
+    "2022-04-16": {
+      "other": 229,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 202,
+      "sampled_gaps": []
+    },
+    "2022-04-17": {
+      "other": 239,
+      "other_gaps": [
+        11,
+        17,
+        20
+      ],
+      "outcome": "unresolved",
+      "sampled": 240,
+      "sampled_gaps": []
+    },
+    "2022-04-18": {
+      "other": 136,
+      "other_gaps": [
+        17
+      ],
+      "outcome": "unresolved",
+      "sampled": 147,
+      "sampled_gaps": [
+        23
+      ]
+    },
+    "2022-04-19": {
+      "hit_if": {
+        "at_most": 184
+      },
+      "other": 151,
+      "other_gaps": [
+        14
+      ],
+      "outcome": "unresolved",
+      "sampled": 159,
+      "sampled_gaps": []
+    },
+    "2022-04-20": {
+      "other": 226,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 211,
+      "sampled_gaps": [
+        23
+      ]
+    },
+    "2022-04-21": {
+      "other": 312,
+      "other_gaps": [
+        1,
+        16
+      ],
+      "outcome": "unresolved",
+      "sampled": 222,
+      "sampled_gaps": [
+        23
+      ]
+    },
+    "2022-04-22": {
+      "other": 546,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 538,
+      "sampled_gaps": []
+    },
+    "2022-04-23": {
+      "other": 417,
+      "other_gaps": [
+        20
+      ],
+      "outcome": "unresolved",
+      "sampled": 428,
+      "sampled_gaps": [
+        23
+      ]
+    },
+    "2022-04-24": {
+      "other": 349,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 300,
+      "sampled_gaps": []
+    },
+    "2022-04-25": {
+      "other": 358,
+      "other_gaps": [
+        14
+      ],
+      "outcome": "miss",
+      "sampled": 326,
+      "sampled_gaps": []
+    },
+    "2022-04-26": {
+      "other": 323,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 312,
+      "sampled_gaps": []
+    },
+    "2022-04-27": {
+      "hit_if": {
+        "at_most": 389
+      },
+      "other": 372,
+      "other_gaps": [
+        19
+      ],
+      "outcome": "unresolved",
+      "sampled": 364,
+      "sampled_gaps": []
+    },
+    "2022-04-28": {
+      "hit_if": {
+        "at_least": 257
+      },
+      "other": 282,
+      "other_gaps": [],
+      "outcome": "unresolved",
+      "sampled": 251,
+      "sampled_gaps": [
+        0
+      ]
+    },
+    "2022-04-29": {
+      "hit_if": {
+        "at_most": 244
+      },
+      "other": 219,
+      "other_gaps": [
+        8
+      ],
+      "outcome": "unresolved",
+      "sampled": 219,
+      "sampled_gaps": []
+    },
+    "2022-04-30": {
+      "other": 196,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 201,
+      "sampled_gaps": []
+    },
+    "2022-05-01": {
+      "other": 322,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 303,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-05-02": {
+      "other": 336,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 320,
+      "sampled_gaps": []
+    },
+    "2022-05-03": {
+      "other": 372,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 337,
+      "sampled_gaps": []
+    },
+    "2022-05-04": {
+      "other": 280,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 270,
+      "sampled_gaps": []
+    },
+    "2022-05-05": {
+      "hit_if": {
+        "at_most": 302
+      },
+      "other": 296,
+      "other_gaps": [
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 277,
+      "sampled_gaps": []
+    },
+    "2022-05-06": {
+      "other": 359,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 348,
+      "sampled_gaps": []
+    },
+    "2022-05-07": {
+      "hit_if": {
+        "at_most": 335
+      },
+      "other": 309,
+      "other_gaps": [
+        11
+      ],
+      "outcome": "unresolved",
+      "sampled": 310,
+      "sampled_gaps": []
+    },
+    "2022-05-08": {
+      "hit_if": {
+        "at_most": 491
+      },
+      "other": 458,
+      "other_gaps": [
+        7
+      ],
+      "outcome": "unresolved",
+      "sampled": 466,
+      "sampled_gaps": []
+    },
+    "2022-05-09": {
+      "other": 406,
+      "other_gaps": [
+        12
+      ],
+      "outcome": "miss",
+      "sampled": 357,
+      "sampled_gaps": []
+    },
+    "2022-05-10": {
+      "hit_if": {
+        "at_most": 294
+      },
+      "other": 275,
+      "other_gaps": [
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 269,
+      "sampled_gaps": []
+    },
+    "2022-05-11": {
+      "other": 238,
+      "other_gaps": [
+        3,
+        19
+      ],
+      "outcome": "unresolved",
+      "sampled": 228,
+      "sampled_gaps": []
+    },
+    "2022-05-12": {
+      "hit_if": {
+        "at_most": 231
+      },
+      "other": 213,
+      "other_gaps": [
+        3
+      ],
+      "outcome": "unresolved",
+      "sampled": 206,
+      "sampled_gaps": []
+    },
+    "2022-05-13": {
+      "other": 190,
+      "other_gaps": [
+        6
+      ],
+      "outcome": "unresolved",
+      "sampled": 169,
+      "sampled_gaps": [
+        0,
+        2
+      ]
+    },
+    "2022-05-14": {
+      "hit_if": {
+        "at_most": 227
+      },
+      "other": 206,
+      "other_gaps": [
+        10
+      ],
+      "outcome": "unresolved",
+      "sampled": 202,
+      "sampled_gaps": []
+    },
+    "2022-05-15": {
+      "other": 198,
+      "other_gaps": [
+        17
+      ],
+      "outcome": "unresolved",
+      "sampled": 201,
+      "sampled_gaps": [
+        13
+      ]
+    },
+    "2022-05-16": {
+      "other": 153,
+      "other_gaps": [
+        11,
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 178,
+      "sampled_gaps": []
+    },
+    "2022-05-17": {
+      "hit_if": {
+        "at_most": 336
+      },
+      "other": 294,
+      "other_gaps": [
+        6
+      ],
+      "outcome": "unresolved",
+      "sampled": 311,
+      "sampled_gaps": []
+    },
+    "2022-05-18": {
+      "hit_if": {
+        "at_most": 336
+      },
+      "other": 325,
+      "other_gaps": [
+        6
+      ],
+      "outcome": "unresolved",
+      "sampled": 311,
+      "sampled_gaps": []
+    },
+    "2022-05-19": {
+      "hit_if": {
+        "at_most": 351
+      },
+      "other": 342,
+      "other_gaps": [
+        17
+      ],
+      "outcome": "unresolved",
+      "sampled": 326,
+      "sampled_gaps": []
+    },
+    "2022-05-20": {
+      "other": 547,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 532,
+      "sampled_gaps": []
+    },
+    "2022-05-21": {
+      "other": 307,
+      "other_gaps": [
+        11,
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 326,
+      "sampled_gaps": []
+    },
+    "2022-05-22": {
+      "other": 264,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 254,
+      "sampled_gaps": [
+        13
+      ]
+    },
+    "2022-05-23": {
+      "other": 273,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 274,
+      "sampled_gaps": []
+    },
+    "2022-05-24": {
+      "other": 294,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 285,
+      "sampled_gaps": []
+    },
+    "2022-05-25": {
+      "hit_if": {
+        "at_most": 287
+      },
+      "other": 246,
+      "other_gaps": [
+        3
+      ],
+      "outcome": "unresolved",
+      "sampled": 262,
+      "sampled_gaps": []
+    },
+    "2022-05-26": {
+      "hit_if": {
+        "at_most": 174
+      },
+      "other": 156,
+      "other_gaps": [
+        3
+      ],
+      "outcome": "unresolved",
+      "sampled": 149,
+      "sampled_gaps": []
+    },
+    "2022-05-27": {
+      "other": 112,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 120,
+      "sampled_gaps": []
+    },
+    "2022-05-28": {
+      "hit_if": {
+        "at_most": 141
+      },
+      "other": 112,
+      "other_gaps": [
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 116,
+      "sampled_gaps": []
+    },
+    "2022-05-29": {
+      "other": 342,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 327,
+      "sampled_gaps": []
+    },
+    "2022-05-30": {
+      "hit_if": {
+        "at_least": 377
+      },
+      "other": 402,
+      "other_gaps": [],
+      "outcome": "unresolved",
+      "sampled": 367,
+      "sampled_gaps": [
+        0
+      ]
+    },
+    "2022-05-31": {
+      "other": 371,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 329,
+      "sampled_gaps": []
+    },
+    "2022-06-01": {
+      "other": 218,
+      "other_gaps": [
+        1,
+        7,
+        8
+      ],
+      "outcome": "unresolved",
+      "sampled": 229,
+      "sampled_gaps": [
+        23
+      ]
+    },
+    "2022-06-02": {
+      "other": 171,
+      "other_gaps": [
+        7
+      ],
+      "outcome": "unresolved",
+      "sampled": 174,
+      "sampled_gaps": [
+        23
+      ]
+    },
+    "2022-06-03": {
+      "other": 203,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 179,
+      "sampled_gaps": []
+    },
+    "2022-06-04": {
+      "other": 190,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 171,
+      "sampled_gaps": []
+    },
+    "2022-06-05": {
+      "other": 165,
+      "other_gaps": [
+        4,
+        6
+      ],
+      "outcome": "unresolved",
+      "sampled": 167,
+      "sampled_gaps": []
+    },
+    "2022-06-06": {
+      "other": 183,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 177,
+      "sampled_gaps": []
+    },
+    "2022-06-07": {
+      "other": 195,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 210,
+      "sampled_gaps": []
+    },
+    "2022-06-08": {
+      "hit_if": {
+        "at_most": 189
+      },
+      "other": 170,
+      "other_gaps": [
+        12
+      ],
+      "outcome": "unresolved",
+      "sampled": 164,
+      "sampled_gaps": []
+    },
+    "2022-06-09": {
+      "hit_if": {
+        "at_most": 253
+      },
+      "other": 253,
+      "other_gaps": [
+        1
+      ],
+      "outcome": "unresolved",
+      "sampled": 228,
+      "sampled_gaps": []
+    },
+    "2022-06-10": {
+      "other": 248,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 248,
+      "sampled_gaps": [
+        13
+      ]
+    },
+    "2022-06-11": {
+      "other": 217,
+      "other_gaps": [
+        8,
+        16
+      ],
+      "outcome": "unresolved",
+      "sampled": 228,
+      "sampled_gaps": [
+        0
+      ]
+    },
+    "2022-06-12": {
+      "other": 194,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 192,
+      "sampled_gaps": []
+    },
+    "2022-06-13": {
+      "other": 351,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 348,
+      "sampled_gaps": []
+    },
+    "2022-06-14": {
+      "other": 366,
+      "other_gaps": [
+        6
+      ],
+      "outcome": "unresolved",
+      "sampled": 348,
+      "sampled_gaps": [
+        0
+      ]
+    },
+    "2022-06-15": {
+      "other": 242,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 220,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-06-16": {
+      "other": 176,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 197,
+      "sampled_gaps": []
+    },
+    "2022-06-17": {
+      "other": 200,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 212,
+      "sampled_gaps": []
+    },
+    "2022-06-18": {
+      "other": 273,
+      "other_gaps": [
+        10
+      ],
+      "outcome": "unresolved",
+      "sampled": 235,
+      "sampled_gaps": [
+        0
+      ]
+    },
+    "2022-06-19": {
+      "other": 244,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 235,
+      "sampled_gaps": []
+    },
+    "2022-06-20": {
+      "other": 271,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 241,
+      "sampled_gaps": []
+    },
+    "2022-06-21": {
+      "hit_if": {
+        "at_most": 255
+      },
+      "other": 238,
+      "other_gaps": [
+        8
+      ],
+      "outcome": "unresolved",
+      "sampled": 230,
+      "sampled_gaps": []
+    },
+    "2022-06-22": {
+      "other": 211,
+      "other_gaps": [
+        16
+      ],
+      "outcome": "unresolved",
+      "sampled": 202,
+      "sampled_gaps": [
+        23
+      ]
+    },
+    "2022-06-23": {
+      "other": 193,
+      "other_gaps": [
+        11
+      ],
+      "outcome": "unresolved",
+      "sampled": 198,
+      "sampled_gaps": [
+        13
+      ]
+    },
+    "2022-06-24": {
+      "other": 204,
+      "other_gaps": [
+        10
+      ],
+      "outcome": "unresolved",
+      "sampled": 198,
+      "sampled_gaps": [
+        2
+      ]
+    },
+    "2022-06-25": {
+      "other": 201,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 204,
+      "sampled_gaps": []
+    },
+    "2022-06-26": {
+      "other": 133,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 125,
+      "sampled_gaps": []
+    },
+    "2022-06-27": {
+      "other": 128,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 143,
+      "sampled_gaps": []
+    },
+    "2022-06-28": {
+      "other": 178,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 181,
+      "sampled_gaps": []
+    },
+    "2022-06-29": {
+      "other": 199,
+      "other_gaps": [
+        3,
+        20
+      ],
+      "outcome": "unresolved",
+      "sampled": 195,
+      "sampled_gaps": [
+        23
+      ]
+    },
+    "2022-06-30": {
+      "hit_if": {
+        "at_most": 213
+      },
+      "other": 185,
+      "other_gaps": [
+        10
+      ],
+      "outcome": "unresolved",
+      "sampled": 188,
+      "sampled_gaps": []
+    },
+    "2022-07-01": {
+      "hit_if": {
+        "at_most": 222
+      },
+      "other": 211,
+      "other_gaps": [
+        8
+      ],
+      "outcome": "unresolved",
+      "sampled": 197,
+      "sampled_gaps": []
+    },
+    "2022-07-02": {
+      "hit_if": {
+        "at_most": 222
+      },
+      "other": 195,
+      "other_gaps": [
+        16
+      ],
+      "outcome": "unresolved",
+      "sampled": 197,
+      "sampled_gaps": []
+    },
+    "2022-07-03": {
+      "other": 144,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 155,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-07-04": {
+      "hit_if": {
+        "at_most": 118
+      },
+      "other": 87,
+      "other_gaps": [
+        7
+      ],
+      "outcome": "unresolved",
+      "sampled": 93,
+      "sampled_gaps": []
+    },
+    "2022-07-05": {
+      "other": 111,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 110,
+      "sampled_gaps": []
+    },
+    "2022-07-06": {
+      "other": 150,
+      "other_gaps": [
+        20,
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 153,
+      "sampled_gaps": []
+    },
+    "2022-07-07": {
+      "hit_if": {
+        "at_most": 169
+      },
+      "other": 149,
+      "other_gaps": [
+        8
+      ],
+      "outcome": "unresolved",
+      "sampled": 144,
+      "sampled_gaps": []
+    },
+    "2022-07-08": {
+      "other": 151,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 153,
+      "sampled_gaps": []
+    },
+    "2022-07-09": {
+      "other": 131,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 136,
+      "sampled_gaps": []
+    },
+    "2022-07-10": {
+      "hit_if": {
+        "at_most": 181
+      },
+      "other": 163,
+      "other_gaps": [
+        4
+      ],
+      "outcome": "unresolved",
+      "sampled": 156,
+      "sampled_gaps": []
+    },
+    "2022-07-11": {
+      "hit_if": {
+        "at_most": 189
+      },
+      "other": 161,
+      "other_gaps": [
+        4
+      ],
+      "outcome": "unresolved",
+      "sampled": 164,
+      "sampled_gaps": []
+    },
+    "2022-07-12": {
+      "hit_if": {
+        "at_most": 180
+      },
+      "other": 161,
+      "other_gaps": [
+        15
+      ],
+      "outcome": "unresolved",
+      "sampled": 155,
+      "sampled_gaps": []
+    },
+    "2022-07-13": {
+      "hit_if": {
+        "at_most": 227
+      },
+      "other": 214,
+      "other_gaps": [
+        16
+      ],
+      "outcome": "unresolved",
+      "sampled": 202,
+      "sampled_gaps": []
+    },
+    "2022-07-14": {
+      "other": 281,
+      "other_gaps": [
+        19
+      ],
+      "outcome": "miss",
+      "sampled": 248,
+      "sampled_gaps": []
+    },
+    "2022-07-15": {
+      "other": 265,
+      "other_gaps": [
+        11
+      ],
+      "outcome": "unresolved",
+      "sampled": 268,
+      "sampled_gaps": [
+        2
+      ]
+    },
+    "2022-07-16": {
+      "other": 234,
+      "other_gaps": [
+        16,
+        19
+      ],
+      "outcome": "unresolved",
+      "sampled": 226,
+      "sampled_gaps": []
+    },
+    "2022-07-17": {
+      "other": 265,
+      "other_gaps": [
+        15,
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 264,
+      "sampled_gaps": []
+    },
+    "2022-07-18": {
+      "other": 248,
+      "other_gaps": [
+        17,
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 234,
+      "sampled_gaps": [
+        2
+      ]
+    },
+    "2022-07-19": {
+      "hit_if": {
+        "at_most": 231
+      },
+      "other": 218,
+      "other_gaps": [
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 206,
+      "sampled_gaps": []
+    },
+    "2022-07-20": {
+      "other": 207,
+      "other_gaps": [
+        19
+      ],
+      "outcome": "unresolved",
+      "sampled": 200,
+      "sampled_gaps": [
+        0
+      ]
+    },
+    "2022-07-21": {
+      "hit_if": {
+        "at_most": 206
+      },
+      "other": 183,
+      "other_gaps": [
+        20
+      ],
+      "outcome": "unresolved",
+      "sampled": 181,
+      "sampled_gaps": []
+    },
+    "2022-07-22": {
+      "hit_if": {
+        "at_most": 227
+      },
+      "other": 214,
+      "other_gaps": [
+        11
+      ],
+      "outcome": "unresolved",
+      "sampled": 202,
+      "sampled_gaps": []
+    },
+    "2022-07-23": {
+      "other": 229,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 200,
+      "sampled_gaps": []
+    },
+    "2022-07-24": {
+      "hit_if": {
+        "at_most": 228
+      },
+      "other": 207,
+      "other_gaps": [
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 203,
+      "sampled_gaps": []
+    },
+    "2022-07-25": {
+      "other": 179,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 185,
+      "sampled_gaps": [
+        2
+      ]
+    },
+    "2022-07-26": {
+      "other": 126,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 116,
+      "sampled_gaps": []
+    },
+    "2022-07-27": {
+      "other": 115,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 114,
+      "sampled_gaps": []
+    },
+    "2022-07-28": {
+      "other": 132,
+      "other_gaps": [
+        1,
+        10
+      ],
+      "outcome": "unresolved",
+      "sampled": 134,
+      "sampled_gaps": []
+    },
+    "2022-07-29": {
+      "other": 142,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 135,
+      "sampled_gaps": []
+    },
+    "2022-07-30": {
+      "hit_if": {
+        "at_most": 160
+      },
+      "other": 127,
+      "other_gaps": [
+        6
+      ],
+      "outcome": "unresolved",
+      "sampled": 135,
+      "sampled_gaps": []
+    },
+    "2022-07-31": {
+      "other": 118,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 120,
+      "sampled_gaps": []
+    },
+    "2022-08-01": {
+      "other": 130,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 127,
+      "sampled_gaps": []
+    },
+    "2022-08-02": {
+      "other": 185,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 182,
+      "sampled_gaps": []
+    },
+    "2022-08-03": {
+      "hit_if": {
+        "at_most": 185
+      },
+      "other": 178,
+      "other_gaps": [
+        6
+      ],
+      "outcome": "unresolved",
+      "sampled": 160,
+      "sampled_gaps": []
+    },
+    "2022-08-04": {
+      "hit_if": {
+        "at_most": 191
+      },
+      "other": 167,
+      "other_gaps": [
+        11
+      ],
+      "outcome": "unresolved",
+      "sampled": 166,
+      "sampled_gaps": []
+    },
+    "2022-08-05": {
+      "hit_if": {
+        "at_most": 191
+      },
+      "other": 156,
+      "other_gaps": [
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 166,
+      "sampled_gaps": []
+    },
+    "2022-08-06": {
+      "hit_if": {
+        "at_most": 162
+      },
+      "other": 144,
+      "other_gaps": [
+        6
+      ],
+      "outcome": "unresolved",
+      "sampled": 137,
+      "sampled_gaps": []
+    },
+    "2022-08-07": {
+      "other": 126,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 135,
+      "sampled_gaps": []
+    },
+    "2022-08-08": {
+      "other": 103,
+      "other_gaps": [
+        11,
+        17,
+        21,
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 98,
+      "sampled_gaps": []
+    },
+    "2022-08-09": {
+      "other": 96,
+      "other_gaps": [
+        8,
+        16,
+        17,
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 98,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-08-10": {
+      "other": 100,
+      "other_gaps": [
+        1,
+        3,
+        4,
+        16,
+        19,
+        20,
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 99,
+      "sampled_gaps": [
+        9
+      ]
+    },
+    "2022-08-11": {
+      "other": 118,
+      "other_gaps": [
+        7,
+        10,
+        11,
+        14,
+        15,
+        17,
+        19,
+        20
+      ],
+      "outcome": "unresolved",
+      "sampled": 119,
+      "sampled_gaps": []
+    },
+    "2022-08-12": {
+      "other": 141,
+      "other_gaps": [
+        6,
+        15,
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 134,
+      "sampled_gaps": [
+        9,
+        23
+      ]
+    },
+    "2022-08-13": {
+      "other": 192,
+      "other_gaps": [
+        1,
+        3,
+        4,
+        10,
+        12,
+        15,
+        16,
+        17,
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 183,
+      "sampled_gaps": [
+        0,
+        5
+      ]
+    },
+    "2022-08-14": {
+      "other": 221,
+      "other_gaps": [
+        1,
+        4,
+        8,
+        19,
+        20
+      ],
+      "outcome": "unresolved",
+      "sampled": 224,
+      "sampled_gaps": []
+    },
+    "2022-08-15": {
+      "other": 234,
+      "other_gaps": [
+        4,
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 223,
+      "sampled_gaps": [
+        9,
+        13
+      ]
+    },
+    "2022-08-16": {
+      "other": 211,
+      "other_gaps": [
+        3,
+        8,
+        11,
+        14,
+        18,
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 198,
+      "sampled_gaps": [
+        5,
+        13
+      ]
+    },
+    "2022-08-17": {
+      "other": 215,
+      "other_gaps": [
+        7,
+        8,
+        12,
+        16,
+        19,
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 209,
+      "sampled_gaps": []
+    },
+    "2022-08-18": {
+      "other": 153,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 142,
+      "sampled_gaps": []
+    },
+    "2022-08-19": {
+      "other": 164,
+      "other_gaps": [
+        1,
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 176,
+      "sampled_gaps": []
+    },
+    "2022-08-20": {
+      "other": 248,
+      "other_gaps": [
+        17
+      ],
+      "outcome": "miss",
+      "sampled": 217,
+      "sampled_gaps": []
+    },
+    "2022-08-21": {
+      "hit_if": {
+        "at_most": 221
+      },
+      "other": 198,
+      "other_gaps": [
+        6
+      ],
+      "outcome": "unresolved",
+      "sampled": 196,
+      "sampled_gaps": []
+    },
+    "2022-08-22": {
+      "hit_if": {
+        "at_most": 164
+      },
+      "other": 134,
+      "other_gaps": [
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 139,
+      "sampled_gaps": []
+    },
+    "2022-08-23": {
+      "other": 228,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 230,
+      "sampled_gaps": []
+    },
+    "2022-08-24": {
+      "hit_if": {
+        "at_most": 244
+      },
+      "other": 231,
+      "other_gaps": [
+        20
+      ],
+      "outcome": "unresolved",
+      "sampled": 219,
+      "sampled_gaps": []
+    },
+    "2022-08-25": {
+      "hit_if": {
+        "at_most": 213
+      },
+      "other": 205,
+      "other_gaps": [
+        11
+      ],
+      "outcome": "unresolved",
+      "sampled": 188,
+      "sampled_gaps": []
+    },
+    "2022-08-26": {
+      "hit_if": {
+        "at_most": 206
+      },
+      "other": 197,
+      "other_gaps": [
+        6
+      ],
+      "outcome": "unresolved",
+      "sampled": 181,
+      "sampled_gaps": []
+    },
+    "2022-08-27": {
+      "hit_if": {
+        "at_most": 206
+      },
+      "other": 189,
+      "other_gaps": [
+        7
+      ],
+      "outcome": "unresolved",
+      "sampled": 181,
+      "sampled_gaps": []
+    },
+    "2022-08-28": {
+      "hit_if": {
+        "at_most": 212
+      },
+      "other": 202,
+      "other_gaps": [
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 187,
+      "sampled_gaps": []
+    },
+    "2022-08-29": {
+      "other": 179,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 181,
+      "sampled_gaps": [
+        13
+      ]
+    },
+    "2022-08-30": {
+      "hit_if": {
+        "at_most": 154
+      },
+      "other": 127,
+      "other_gaps": [
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 129,
+      "sampled_gaps": []
+    },
+    "2022-08-31": {
+      "other": 125,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 131,
+      "sampled_gaps": []
+    },
+    "2022-09-01": {
+      "other": 193,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 205,
+      "sampled_gaps": [
+        2
+      ]
+    },
+    "2022-09-02": {
+      "other": 219,
+      "other_gaps": [
+        1,
+        3,
+        11,
+        12,
+        15,
+        17
+      ],
+      "outcome": "unresolved",
+      "sampled": 216,
+      "sampled_gaps": []
+    },
+    "2022-09-03": {
+      "other": 230,
+      "other_gaps": [
+        6,
+        16,
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 237,
+      "sampled_gaps": [
+        9
+      ]
+    },
+    "2022-09-04": {
+      "other": 210,
+      "other_gaps": [
+        3,
+        4,
+        12,
+        21,
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 215,
+      "sampled_gaps": []
+    },
+    "2022-09-05": {
+      "other": 204,
+      "other_gaps": [
+        3,
+        6,
+        16,
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 220,
+      "sampled_gaps": []
+    },
+    "2022-09-06": {
+      "other": 226,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 233,
+      "sampled_gaps": []
+    },
+    "2022-09-07": {
+      "hit_if": {
+        "at_most": 232
+      },
+      "other": 213,
+      "other_gaps": [
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 207,
+      "sampled_gaps": []
+    },
+    "2022-09-08": {
+      "other": 188,
+      "other_gaps": [
+        10,
+        18,
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 202,
+      "sampled_gaps": [
+        2
+      ]
+    },
+    "2022-09-09": {
+      "hit_if": {
+        "at_most": 271
+      },
+      "other": 265,
+      "other_gaps": [
+        19
+      ],
+      "outcome": "unresolved",
+      "sampled": 246,
+      "sampled_gaps": []
+    },
+    "2022-09-10": {
+      "other": 220,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 222,
+      "sampled_gaps": []
+    },
+    "2022-09-11": {
+      "other": 175,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 172,
+      "sampled_gaps": []
+    },
+    "2022-09-12": {
+      "other": 147,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 146,
+      "sampled_gaps": []
+    },
+    "2022-09-13": {
+      "other": 149,
+      "other_gaps": [
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 149,
+      "sampled_gaps": [
+        5,
+        9
+      ]
+    },
+    "2022-09-14": {
+      "other": 132,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 129,
+      "sampled_gaps": []
+    },
+    "2022-09-15": {
+      "hit_if": {
+        "at_most": 155
+      },
+      "other": 143,
+      "other_gaps": [
+        14
+      ],
+      "outcome": "unresolved",
+      "sampled": 130,
+      "sampled_gaps": []
+    },
+    "2022-09-16": {
+      "other": 194,
+      "other_gaps": [
+        10,
+        15
+      ],
+      "outcome": "unresolved",
+      "sampled": 200,
+      "sampled_gaps": []
+    },
+    "2022-09-17": {
+      "other": 225,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 213,
+      "sampled_gaps": []
+    },
+    "2022-09-18": {
+      "other": 299,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 262,
+      "sampled_gaps": []
+    },
+    "2022-09-19": {
+      "other": 260,
+      "other_gaps": [
+        16,
+        19,
+        20
+      ],
+      "outcome": "unresolved",
+      "sampled": 283,
+      "sampled_gaps": []
+    },
+    "2022-09-20": {
+      "other": 206,
+      "other_gaps": [
+        4,
+        10
+      ],
+      "outcome": "unresolved",
+      "sampled": 216,
+      "sampled_gaps": []
+    },
+    "2022-09-21": {
+      "other": 173,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 184,
+      "sampled_gaps": []
+    },
+    "2022-09-22": {
+      "other": 162,
+      "other_gaps": [
+        14
+      ],
+      "outcome": "unresolved",
+      "sampled": 161,
+      "sampled_gaps": [
+        0
+      ]
+    },
+    "2022-09-23": {
+      "hit_if": {
+        "at_most": 206
+      },
+      "other": 170,
+      "other_gaps": [
+        11
+      ],
+      "outcome": "unresolved",
+      "sampled": 181,
+      "sampled_gaps": []
+    },
+    "2022-09-24": {
+      "other": 151,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 149,
+      "sampled_gaps": []
+    },
+    "2022-09-25": {
+      "other": 130,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 158,
+      "sampled_gaps": []
+    },
+    "2022-09-26": {
+      "hit_if": {
+        "at_most": 187
+      },
+      "other": 170,
+      "other_gaps": [
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 162,
+      "sampled_gaps": []
+    },
+    "2022-09-27": {
+      "other": 157,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 163,
+      "sampled_gaps": []
+    },
+    "2022-09-28": {
+      "other": 159,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 165,
+      "sampled_gaps": []
+    },
+    "2022-09-29": {
+      "other": 286,
+      "other_gaps": [
+        8
+      ],
+      "outcome": "miss",
+      "sampled": 243,
+      "sampled_gaps": []
+    },
+    "2022-09-30": {
+      "other": 264,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 249,
+      "sampled_gaps": []
+    },
+    "2022-10-01": {
+      "hit_if": {
+        "at_most": 227
+      },
+      "other": 185,
+      "other_gaps": [
+        16
+      ],
+      "outcome": "unresolved",
+      "sampled": 202,
+      "sampled_gaps": []
+    },
+    "2022-10-02": {
+      "other": 161,
+      "other_gaps": [
+        18,
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 155,
+      "sampled_gaps": []
+    },
+    "2022-10-03": {
+      "other": 145,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 140,
+      "sampled_gaps": [
+        23
+      ]
+    },
+    "2022-10-04": {
+      "other": 183,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 195,
+      "sampled_gaps": []
+    },
+    "2022-10-05": {
+      "other": 222,
+      "other_gaps": [
+        20
+      ],
+      "outcome": "unresolved",
+      "sampled": 223,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-10-06": {
+      "other": 192,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 192,
+      "sampled_gaps": []
+    },
+    "2022-10-07": {
+      "other": 152,
+      "other_gaps": [
+        17
+      ],
+      "outcome": "unresolved",
+      "sampled": 147,
+      "sampled_gaps": [
+        0
+      ]
+    },
+    "2022-10-08": {
+      "hit_if": {
+        "at_most": 238
+      },
+      "other": 206,
+      "other_gaps": [
+        20
+      ],
+      "outcome": "unresolved",
+      "sampled": 213,
+      "sampled_gaps": []
+    },
+    "2022-10-09": {
+      "hit_if": {
+        "at_most": 215
+      },
+      "other": 203,
+      "other_gaps": [
+        7
+      ],
+      "outcome": "unresolved",
+      "sampled": 190,
+      "sampled_gaps": []
+    },
+    "2022-10-10": {
+      "other": 166,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 161,
+      "sampled_gaps": []
+    },
+    "2022-10-11": {
+      "hit_if": {
+        "at_most": 219
+      },
+      "other": 207,
+      "other_gaps": [
+        15
+      ],
+      "outcome": "unresolved",
+      "sampled": 194,
+      "sampled_gaps": []
+    },
+    "2022-10-12": {
+      "other": 193,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 200,
+      "sampled_gaps": [
+        9
+      ]
+    },
+    "2022-10-13": {
+      "other": 148,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 150,
+      "sampled_gaps": []
+    },
+    "2022-10-14": {
+      "hit_if": {
+        "at_most": 182
+      },
+      "other": 155,
+      "other_gaps": [
+        16
+      ],
+      "outcome": "unresolved",
+      "sampled": 157,
+      "sampled_gaps": []
+    },
+    "2022-10-15": {
+      "other": 127,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 130,
+      "sampled_gaps": []
+    },
+    "2022-10-16": {
+      "other": 114,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 119,
+      "sampled_gaps": []
+    },
+    "2022-10-17": {
+      "other": 95,
+      "other_gaps": [
+        15
+      ],
+      "outcome": "unresolved",
+      "sampled": 97,
+      "sampled_gaps": [
+        0
+      ]
+    },
+    "2022-10-18": {
+      "other": 202,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 200,
+      "sampled_gaps": []
+    },
+    "2022-10-19": {
+      "other": 238,
+      "other_gaps": [
+        3,
+        10,
+        19
+      ],
+      "outcome": "unresolved",
+      "sampled": 235,
+      "sampled_gaps": [
+        23
+      ]
+    },
+    "2022-10-20": {
+      "other": 267,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 275,
+      "sampled_gaps": []
+    },
+    "2022-10-21": {
+      "other": 328,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 353,
+      "sampled_gaps": []
+    },
+    "2022-10-22": {
+      "other": 306,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 269,
+      "sampled_gaps": []
+    },
+    "2022-10-23": {
+      "hit_if": {
+        "at_most": 521
+      },
+      "other": 472,
+      "other_gaps": [
+        18
+      ],
+      "outcome": "unresolved",
+      "sampled": 496,
+      "sampled_gaps": []
+    },
+    "2022-10-24": {
+      "other": 319,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 294,
+      "sampled_gaps": []
+    },
+    "2022-10-25": {
+      "other": 202,
+      "other_gaps": [
+        7,
+        12
+      ],
+      "outcome": "unresolved",
+      "sampled": 200,
+      "sampled_gaps": []
+    },
+    "2022-10-26": {
+      "other": 304,
+      "other_gaps": [
+        7,
+        16
+      ],
+      "outcome": "miss",
+      "sampled": 270,
+      "sampled_gaps": []
+    },
+    "2022-10-27": {
+      "other": 266,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 246,
+      "sampled_gaps": []
+    },
+    "2022-10-28": {
+      "hit_if": {
+        "at_most": 214
+      },
+      "other": 181,
+      "other_gaps": [
+        17
+      ],
+      "outcome": "unresolved",
+      "sampled": 189,
+      "sampled_gaps": []
+    },
+    "2022-10-29": {
+      "other": 332,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 285,
+      "sampled_gaps": []
+    },
+    "2022-10-30": {
+      "other": 337,
+      "other_gaps": [],
+      "outcome": "unresolved",
+      "sampled": 304,
+      "sampled_gaps": [
+        2,
+        23
+      ]
+    },
+    "2022-10-31": {
+      "other": 394,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 383,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-11-01": {
+      "other": 385,
+      "other_gaps": [
+        3,
+        6
+      ],
+      "outcome": "unresolved",
+      "sampled": 440,
+      "sampled_gaps": []
+    },
+    "2022-11-02": {
+      "other": 338,
+      "other_gaps": [
+        7
+      ],
+      "outcome": "unresolved",
+      "sampled": 331,
+      "sampled_gaps": [
+        13
+      ]
+    },
+    "2022-11-03": {
+      "other": 324,
+      "other_gaps": [
+        10,
+        11
+      ],
+      "outcome": "unresolved",
+      "sampled": 352,
+      "sampled_gaps": []
+    },
+    "2022-11-04": {
+      "hit_if": {
+        "at_most": 278
+      },
+      "other": 262,
+      "other_gaps": [
+        12
+      ],
+      "outcome": "unresolved",
+      "sampled": 253,
+      "sampled_gaps": []
+    },
+    "2022-11-05": {
+      "other": 168,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 183,
+      "sampled_gaps": []
+    },
+    "2022-11-06": {
+      "other": 276,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 261,
+      "sampled_gaps": []
+    },
+    "2022-11-07": {
+      "other": 351,
+      "other_gaps": [
+        17,
+        18
+      ],
+      "outcome": "miss",
+      "sampled": 323,
+      "sampled_gaps": []
+    },
+    "2022-11-08": {
+      "hit_if": {
+        "at_most": 445
+      },
+      "other": 441,
+      "other_gaps": [
+        14
+      ],
+      "outcome": "unresolved",
+      "sampled": 420,
+      "sampled_gaps": []
+    },
+    "2022-11-09": {
+      "other": 372,
+      "other_gaps": [],
+      "outcome": "unresolved",
+      "sampled": 343,
+      "sampled_gaps": [
+        2,
+        5
+      ]
+    },
+    "2022-11-10": {
+      "other": 255,
+      "other_gaps": [
+        10,
+        18,
+        19,
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 272,
+      "sampled_gaps": []
+    },
+    "2022-11-11": {
+      "other": 155,
+      "other_gaps": [
+        1,
+        4,
+        6
+      ],
+      "outcome": "unresolved",
+      "sampled": 140,
+      "sampled_gaps": [
+        9
+      ]
+    },
+    "2022-11-12": {
+      "other": 133,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 141,
+      "sampled_gaps": [
+        2
+      ]
+    },
+    "2022-11-13": {
+      "other": 216,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 211,
+      "sampled_gaps": [
+        13
+      ]
+    },
+    "2022-11-14": {
+      "other": 276,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 269,
+      "sampled_gaps": []
+    },
+    "2022-11-15": {
+      "other": 273,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 281,
+      "sampled_gaps": []
+    },
+    "2022-11-16": {
+      "hit_if": {
+        "at_most": 186
+      },
+      "other": 179,
+      "other_gaps": [
+        14
+      ],
+      "outcome": "unresolved",
+      "sampled": 161,
+      "sampled_gaps": []
+    },
+    "2022-11-17": {
+      "other": 174,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 179,
+      "sampled_gaps": []
+    },
+    "2022-11-18": {
+      "hit_if": {
+        "at_most": 247
+      },
+      "other": 238,
+      "other_gaps": [
+        16
+      ],
+      "outcome": "unresolved",
+      "sampled": 222,
+      "sampled_gaps": []
+    },
+    "2022-11-19": {
+      "other": 199,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 217,
+      "sampled_gaps": []
+    },
+    "2022-11-20": {
+      "other": 148,
+      "other_gaps": [
+        1
+      ],
+      "outcome": "unresolved",
+      "sampled": 127,
+      "sampled_gaps": [
+        0,
+        13
+      ]
+    },
+    "2022-11-21": {
+      "other": 131,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 121,
+      "sampled_gaps": [
+        9
+      ]
+    },
+    "2022-11-22": {
+      "hit_if": {
+        "at_most": 202
+      },
+      "other": 155,
+      "other_gaps": [
+        19
+      ],
+      "outcome": "unresolved",
+      "sampled": 177,
+      "sampled_gaps": []
+    },
+    "2022-11-23": {
+      "other": 228,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 210,
+      "sampled_gaps": []
+    },
+    "2022-11-24": {
+      "other": 225,
+      "other_gaps": [
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 206,
+      "sampled_gaps": [
+        13
+      ]
+    },
+    "2022-11-25": {
+      "hit_if": {
+        "at_most": 456
+      },
+      "other": 375,
+      "other_gaps": [
+        12
+      ],
+      "outcome": "unresolved",
+      "sampled": 431,
+      "sampled_gaps": []
+    },
+    "2022-11-26": {
+      "other": 307,
+      "other_gaps": [
+        4
+      ],
+      "outcome": "unresolved",
+      "sampled": 302,
+      "sampled_gaps": [
+        9
+      ]
+    },
+    "2022-11-27": {
+      "hit_if": {
+        "at_most": 375
+      },
+      "other": 343,
+      "other_gaps": [
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 350,
+      "sampled_gaps": []
+    },
+    "2022-11-28": {
+      "hit_if": {
+        "at_most": 331
+      },
+      "other": 299,
+      "other_gaps": [
+        8
+      ],
+      "outcome": "unresolved",
+      "sampled": 306,
+      "sampled_gaps": []
+    },
+    "2022-11-29": {
+      "other": 316,
+      "other_gaps": [
+        3,
+        17
+      ],
+      "outcome": "unresolved",
+      "sampled": 341,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-11-30": {
+      "other": 257,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 245,
+      "sampled_gaps": []
+    },
+    "2022-12-01": {
+      "other": 310,
+      "other_gaps": [
+        1
+      ],
+      "outcome": "miss",
+      "sampled": 256,
+      "sampled_gaps": []
+    },
+    "2022-12-02": {
+      "other": 307,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 308,
+      "sampled_gaps": [
+        5,
+        13
+      ]
+    },
+    "2022-12-03": {
+      "other": 265,
+      "other_gaps": [
+        12,
+        20
+      ],
+      "outcome": "unresolved",
+      "sampled": 250,
+      "sampled_gaps": []
+    },
+    "2022-12-04": {
+      "other": 345,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 296,
+      "sampled_gaps": []
+    },
+    "2022-12-05": {
+      "other": 265,
+      "other_gaps": [
+        15,
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 259,
+      "sampled_gaps": [
+        9
+      ]
+    },
+    "2022-12-06": {
+      "other": 195,
+      "other_gaps": [
+        7,
+        14,
+        15,
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 214,
+      "sampled_gaps": [
+        9
+      ]
+    },
+    "2022-12-07": {
+      "other": 115,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 108,
+      "sampled_gaps": [
+        2
+      ]
+    },
+    "2022-12-08": {
+      "other": 149,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 117,
+      "sampled_gaps": []
+    },
+    "2022-12-09": {
+      "other": 348,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 300,
+      "sampled_gaps": []
+    },
+    "2022-12-10": {
+      "other": 370,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 381,
+      "sampled_gaps": []
+    },
+    "2022-12-11": {
+      "hit_if": {
+        "at_least": 481
+      },
+      "other": 506,
+      "other_gaps": [],
+      "outcome": "unresolved",
+      "sampled": 478,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-12-12": {
+      "other": 541,
+      "other_gaps": [],
+      "outcome": "miss",
+      "sampled": 505,
+      "sampled_gaps": []
+    },
+    "2022-12-13": {
+      "other": 410,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 401,
+      "sampled_gaps": []
+    },
+    "2022-12-14": {
+      "hit_if": {
+        "at_most": 262
+      },
+      "other": 219,
+      "other_gaps": [
+        3
+      ],
+      "outcome": "unresolved",
+      "sampled": 237,
+      "sampled_gaps": []
+    },
+    "2022-12-15": {
+      "other": 181,
+      "other_gaps": [
+        12
+      ],
+      "outcome": "unresolved",
+      "sampled": 170,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-12-16": {
+      "other": 143,
+      "other_gaps": [
+        10
+      ],
+      "outcome": "unresolved",
+      "sampled": 158,
+      "sampled_gaps": [
+        23
+      ]
+    },
+    "2022-12-17": {
+      "hit_if": {
+        "at_most": 146
+      },
+      "other": 130,
+      "other_gaps": [
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 121,
+      "sampled_gaps": []
+    },
+    "2022-12-18": {
+      "other": 99,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 96,
+      "sampled_gaps": []
+    },
+    "2022-12-19": {
+      "other": 110,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 106,
+      "sampled_gaps": []
+    },
+    "2022-12-20": {
+      "other": 81,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 82,
+      "sampled_gaps": []
+    },
+    "2022-12-21": {
+      "other": 98,
+      "other_gaps": [
+        6,
+        11,
+        21
+      ],
+      "outcome": "unresolved",
+      "sampled": 94,
+      "sampled_gaps": [
+        2,
+        9,
+        13
+      ]
+    },
+    "2022-12-22": {
+      "other": 120,
+      "other_gaps": [
+        1
+      ],
+      "outcome": "unresolved",
+      "sampled": 113,
+      "sampled_gaps": [
+        0
+      ]
+    },
+    "2022-12-23": {
+      "other": 229,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 209,
+      "sampled_gaps": [
+        9
+      ]
+    },
+    "2022-12-24": {
+      "hit_if": {
+        "at_most": 258
+      },
+      "other": 244,
+      "other_gaps": [
+        12
+      ],
+      "outcome": "unresolved",
+      "sampled": 233,
+      "sampled_gaps": []
+    },
+    "2022-12-25": {
+      "other": 238,
+      "other_gaps": [
+        3,
+        22
+      ],
+      "outcome": "unresolved",
+      "sampled": 248,
+      "sampled_gaps": []
+    },
+    "2022-12-26": {
+      "hit_if": {
+        "at_most": 387
+      },
+      "other": 311,
+      "other_gaps": [
+        1
+      ],
+      "outcome": "unresolved",
+      "sampled": 362,
+      "sampled_gaps": []
+    },
+    "2022-12-27": {
+      "other": 507,
+      "other_gaps": [
+        7
+      ],
+      "outcome": "unresolved",
+      "sampled": 433,
+      "sampled_gaps": [
+        5
+      ]
+    },
+    "2022-12-28": {
+      "other": 627,
+      "other_gaps": [
+        1,
+        8,
+        22
+      ],
+      "outcome": "miss",
+      "sampled": 569,
+      "sampled_gaps": []
+    },
+    "2022-12-29": {
+      "other": 436,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 458,
+      "sampled_gaps": []
+    },
+    "2022-12-30": {
+      "other": 254,
+      "other_gaps": [],
+      "outcome": "hit",
+      "sampled": 299,
+      "sampled_gaps": [
+        9
+      ]
+    },
+    "2022-12-31": {
+      "other": 338,
+      "other_gaps": [
+        10
+      ],
+      "outcome": "unresolved",
+      "sampled": 386,
+      "sampled_gaps": [
+        9
+      ]
+    }
+  },
+  "lower_hits": 136,
+  "offsets": [
+    0,
+    2,
+    5,
+    9,
+    13,
+    23
+  ],
+  "one_gap_decisive": 98,
+  "required_hits": 329,
+  "series": "4408c1f69f81a71a3bb466065a6b2d8345035e256a6390b80caf612f841c79fb",
+  "tolerance_ticks": 25,
+  "transfer": "0e195aab2cb76c1094bf733f9ab2aacc90cac81005f563dfc3117e3a985c729b",
+  "upper_hits": 332
+}

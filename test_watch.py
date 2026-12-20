@@ -252,7 +252,9 @@ class Watch(unittest.TestCase):
         shutil.rmtree(self.root)
         newer = self.poll(ITEMS[:1], {REPO: dict(mirror=BASE)})
         self.assertEqual(newer["changed"], 1)
-        self.assertEqual(newer["notices"][0]["change"]["uses"], 1)
+        uses = list((BASE / "uses/wave-peaks").glob("*.json"))
+        self.assertTrue(uses)
+        self.assertEqual(newer["notices"][0]["change"]["uses"], len(uses))
 
     def test_refuse_unrelated_database(self):
         with sqlite3.connect(":memory:") as db:

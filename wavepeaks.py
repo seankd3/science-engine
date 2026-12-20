@@ -181,6 +181,40 @@ def transfer(api, plan, baseline):
     )
 
 
+def bounds(api, prior):
+    """Use the exact 2022 series and schedule from the published transfer."""
+    digest = receipt(prior)
+    require(
+        digest == "0e195aab2cb76c1094bf733f9ab2aacc90cac81005f563dfc3117e3a985c729b",
+        "transfer result changed",
+    )
+    key = "monterey-2022"
+    station = prior["stations"][key]
+    _, slots = series.replay(api, key, expected=station["series"])
+    result = series.peak_bounds(slots, 24, prior["hours"], prior["tolerance_ticks"])
+    complete = result["counts"]["complete"]
+    require(
+        complete["hit"] == station["hits"]
+        and sum(complete.values()) == station["complete"],
+        "complete dates disagree with transfer",
+    )
+    days = result.pop("rows")
+    threshold = (9 * len(days) + 9) // 10
+    by_date = {
+        (date(2022, 1, 1) + timedelta(days=i)).isoformat(): row
+        for i, row in enumerate(days)
+    }
+    return dict(
+        transfer=digest,
+        series=station["series"],
+        dataset=key,
+        required_hits=threshold,
+        one_gap_decisive=sum("hit_if" in row for row in days),
+        days=by_date,
+        **result,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mirror", type=Path, default=ROOT)
@@ -189,7 +223,13 @@ def main():
         action="store_true",
         help="print results without comparing the saved file",
     )
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--bounds",
+        action="store_true",
+        help="bound the effect of incomplete Monterey days in 2022",
+    )
+    mode.add_argument(
         "--transfer", action="store_true", help="apply the fixed 2023 schedule to 2022"
     )
     args = parser.parse_args()
@@ -197,7 +237,10 @@ def main():
     api = client.Exchange(mirror=args.mirror)
     baseline = BASE / "result.json"
     target = baseline
-    if args.transfer:
+    if args.bounds:
+        result = bounds(api, json.loads((BASE / "transfer.json").read_bytes()))
+        target = BASE / "bounds.json"
+    elif args.transfer:
         result = transfer(api, plan, json.loads(baseline.read_bytes()))
         target = BASE / "transfer.json"
     else:

@@ -1,0 +1,13 @@
+{
+  "context_sha256": "3518b3037030cb78a26333c900c98641beda370362a8f4a8da4b7b7f74b22db7",
+  "proposal": {
+    "claim": "Of 238 incomplete dates at Monterey in 2022, the observed readings force 28 hits and 14 misses. Including complete dates, 136 to 332 of 365 days could be hits. The 90% target needs 329. Four additional misses would rule it out. On 98 unresolved dates one missing value would decide that date.",
+    "handle": "engine-audit",
+    "locator": "Station 46042, 2022 UTC WVHT at minute 40. See audits/wave-peaks/bounds.json for every date and the single-gap cutoffs. The separate NOAA NetCDF encoding of the same observations filled none of 431 gaps.",
+    "method": "Replay wavepeaks.py --bounds with the published schedule and 25 cm tolerance. With all scheduled values known, a higher observed peak more than 25 cm above them forces a miss. With every other value known, any scheduled value within tolerance or higher forces a hit. Leave all other incomplete days unresolved.",
+    "question_sha256": "dba9a4c0a6692fdcdc88c7757aeb700f9e7890a5aec88eab618253a691c24032",
+    "source": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2022.txt.gz",
+    "uncertainty": "The all-date range describes possible completions under unrestricted gaps. It is not a confidence interval. It leaves the original 108 hits on 127 complete dates unchanged. Both encodings come from NOAA NDBC. This first-party calculation awaits independent review."
+  },
+  "relation": null
+}

@@ -1,9 +1,9 @@
 {
-  "basis": "c0fa0eccd592e671dfb3e4086723b08559c71e6fb6efa598a85574422550e88e",
+  "basis": "ec5b3399eb580bb2b8258effdc72aebcbd00dc777be12f90379cb2d411aeb539",
   "skill": "time-series",
-  "title": "What do Monterey’s incomplete days tell us about missed peaks?",
-  "test": "Check the 238 incomplete days at NDBC 46042 in 2022. Keep the same six UTC hours and 25 cm tolerance. When all six are present, an observed higher value elsewhere can prove a miss. Report which dates force a verdict, which remain unresolved and bounds for the annual hit rate. Show the assumptions for any bound.",
-  "if_yes": "If partial data force the annual result to one side of 90%, provide the exact count and a reproducible check.",
-  "if_no": "If both outcomes remain possible, identify the missing hours most useful to recover and check whether another authorized archive has them.",
-  "stop": "Use only 2022 at station 46042 for this check. Do not infer unobserved peaks, replace gaps by zero or choose new hours."
+  "title": "Did days with one missing observation have larger observed waves?",
+  "test": "Use all 133 dates with exactly one missing minute-40 WVHT value at Monterey in 2022. Compare each 23-hour maximum with the mean maximum on complete dates in the same UTC month after hiding that same hour. Is the mean paired difference positive? Give each matched gap date one vote. Report matched and unmatched counts, monthly means, the overall difference and its range after leaving out each month in turn.",
+  "if_yes": "Report which months drive the difference and whether the sign survives each omission. Flag a possible coverage bias for further study.",
+  "if_no": "Report the size and direction of the difference and any sign changes. A small difference cannot establish that missing observations are random.",
+  "stop": "Use station 46042 in 2022 only. Include all one-gap dates, even those with known verdicts. Omit dates without controls from the mean and report them. No filling gaps, retuning hours, causal claims or treating reused controls as independent."
 }

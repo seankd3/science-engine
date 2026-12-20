@@ -15,8 +15,8 @@
   ],
   "options": {
     "missing-days": {
-      "decision": "annual-peak-coverage",
-      "why": "Bound how much the incomplete Monterey dates can change the annual conclusion before pursuing more data.",
+      "decision": "single-gap-comparison",
+      "why": "Check whether the observed waves on days with a single gap differ from complete dates when comparing the same 23 hours.",
       "value": 12,
       "chance_percent": {
         "low": 60,
@@ -36,7 +36,7 @@
           "repo": "seankd3/science-engine",
           "kind": "next",
           "id": "wave-peaks",
-          "sha256": "9dc2f54469f0216679f42fc8410a016ee1809c90b2cdde7c61b7936f4824767e"
+          "sha256": "28d0c59547fee66c86ded345c1492e5b2e84f44e7604c75761b16c756f191a29"
         },
         {
           "repo": "seankd3/science-engine",

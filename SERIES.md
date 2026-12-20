@@ -29,6 +29,18 @@ Add `--samples` to get the time series itself. At zero-based position i the UTC 
 
 `--peaks BLOCK STRIDE` compares the largest reading in each complete block with the largest retained at every possible start offset for the given stride. It excludes a block for every schedule if even one slot is unusable. `lower` counts strict underestimates, `beyond_tolerance` counts losses greater than the chosen nonnegative tolerance (default zero), and `loss_ticks` sums the losses. An incomplete trailing block is listed in `tail_slots`. With no usable blocks the offsets list is empty. No imputation or time rounding is performed.
 
+## Bound the effect of gaps
+
+For a fixed schedule on any regular series, ask how many blocks must be hits and how many could be. One hit means the scheduled maximum is within the tolerance of the full maximum. For example, compare six of the 24 hours on each day.
+
+```sh
+python3 -ESB series.py read monterey-2022 --mirror . --bound-peaks 24 --offsets 0 2 5 9 13 23 --tolerance-ticks 25
+```
+
+The grid must contain whole blocks, beginning with the series start. Choose a nonempty, sorted, distinct, proper subset of zero-based positions. Bounds allow unrestricted integer values for gaps. They describe possible outcomes under that assumption. Use a separate analysis if physical constraints or linked errors matter.
+
+In each row, `sampled` and `other` are maxima of known ticks inside and outside the schedule. A null maximum means that group has no usable reading. Gap lists give positions within that block. A complete outside group can force a hit. A complete scheduled group can force a miss. For an unresolved block with one gap, `hit_if` gives the inclusive threshold that a recovered value must meet for a hit. Reuse `--samples` to distinguish flagged, absent and missing values. See the [Monterey example](audits/wave-peaks/#which-missing-observations-matter).
+
 ## Try a local instrument log
 
 This example uses invented measurements. Replace them, the public source and the attribution before offering a real series. Review the complete CSV including flagged values, timestamps, identifiers and any location information. Only publish data you have authority to share. Keep private measurements outside public repositories. A [link alone](DATA.md) is enough for discovery when redistribution is inappropriate.
