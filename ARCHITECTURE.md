@@ -8,6 +8,10 @@ A good first experience takes one decision. Choose a question you care about and
 
 This is a proposed architecture and a working test of one part of it. Existing capabilities are identified below. It is a decision about where to invest and what to stop building.
 
+## Can the work change the answer?
+
+[Try a decision before a download](architecture/decisions.md). One public request lists 98 missing buoy readings. Four could rule out a proposed schedule. All 98 combined could never establish that it worked. The same data deserve a different budget depending on the question someone actually needs answered.
+
 ## Test the design by correcting something
 
 Ask one question before expanding the platform. **If a source is wrong tomorrow, who needs to know, what can they still trust and what is the cheapest check that would settle it?** An agent can already [trace three calculations back to one buoy file](architecture/corrections.md). That identifies where to look. The harder part is distinguishing a wrong measurement from a wrong interpretation. The [design and test plan](architecture/corrections.md#what-would-survive-a-correction) work through the difference on two real cases.

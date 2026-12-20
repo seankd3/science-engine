@@ -12,9 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT = "seankd3/science-engine"
 SERIES = "4408c1f69f81a71a3bb466065a6b2d8345035e256a6390b80caf612f841c79fb"
 TEST = "bde47c8ec6368aecf6c45747b2534062ee265002ac35d2a3d8b92ceef618bd12"
+REQUEST = "e32c7c3d7384d28228b5ca6ab2e27baf051be3b1101b8c7ff73b48a0b687eb15"
 
 
-async def run(out):
+async def run(out, aim):
     args = [
         "-EB",
         str(ROOT / "science_mcp.py"),
@@ -60,9 +61,34 @@ async def run(out):
             return task
 
         request = await choose("next", "wave-peaks", TEST)
+        if request["measurement_request"] != REQUEST:
+            raise ValueError("measurement request changed, recheck its scope")
         rule = request["measurements"]["rule"]
         if rule["series"] != SERIES:
             raise ValueError("unexpected source")
+        limits = request["decision_limits"]
+        shortfall = {
+            "inspect": 0,
+            "establish": limits["extra_hits_beyond_request"],
+            "rule-out": limits["extra_misses_beyond_request"],
+        }[aim]
+        if shortfall:
+            print(
+                json.dumps(
+                    dict(
+                        action="defer",
+                        aim=aim,
+                        reason="Even complete coverage would need more evidence.",
+                        additional_blocks_needed=shortfall,
+                        baseline_bytes_skipped=request["baseline_bytes"],
+                        decision_limits=limits,
+                        jobs_left=request["jobs_left"],
+                        bytes_left=request["bytes_left"],
+                    ),
+                    indent=2,
+                )
+            )
+            return
         baseline = await choose("series", rule["dataset"], SERIES)
         await call("start_work", ticket=baseline["ticket"])
         result = await call(
@@ -76,6 +102,7 @@ async def run(out):
                 dict(
                     source=baseline["sources"][rule["dataset"]]["attribution"],
                     requested=request["measurements"]["targets"],
+                    decision_limits=limits,
                     **result,
                 ),
                 indent=2,
@@ -86,4 +113,8 @@ async def run(out):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out", type=Path, default=ROOT / "state" / "find-readings")
-    asyncio.run(run(cli.parse_args().out))
+    cli.add_argument(
+        "--aim", choices=["inspect", "establish", "rule-out"], default="inspect"
+    )
+    args = cli.parse_args()
+    asyncio.run(run(args.out, args.aim))

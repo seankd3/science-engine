@@ -130,6 +130,8 @@ class Desk:
                     quantity=item.get("quantity"),
                     instrument=item.get("instrument"),
                     target_count=item.get("target_count"),
+                    baseline_bytes=item.get("baseline_bytes"),
+                    decision_limits=item.get("decision_limits"),
                     station=item.get("dataset") if k == "work" else None,
                     local=self.state(item["job"]),
                 )
@@ -189,6 +191,8 @@ class Desk:
                         api, name, item["measurement_request"]
                     )
                     brief["baseline_bytes"] = item["baseline_bytes"]
+                    brief["decision_limits"] = item["decision_limits"]
+                    brief["measurement_request"] = item["measurement_request"]
             else:
                 require(size == target["archive_bytes"], "changed archive size")
                 brief = dict(

@@ -59,6 +59,20 @@ python3 -ESB measurements.py wave-peaks --mirror . --max-bytes 613602 > state/ti
 
 Try `--quantity significant-wave-height` to search more broadly. Omit `--kind next` to see both requests and available series. For a remote baseline use `--ref FULL_COMMIT` in place of `--mirror .` with optional `--repo OWNER/REPO`, `--pin INDEX_SHA256` and `--expect MEASUREMENT_REQUEST_SHA256` from discovery. The archive budget excludes description and question reads. Remote reads disclose which public files you access. Use a local mirror to stay offline.
 
+### What can this request settle?
+
+Both directory search and the local agent report `decision_limits` from the advertised counts. These are planning hints until you reproduce the request from the original data. Each requested reading can settle one distinct block.
+
+| Field | Monterey | Interpretation |
+|---|---:|---|
+| `hits_needed_to_reach` | 193 | To establish the target, raise the lower bound from 136 to 329. |
+| `misses_needed_to_rule_out` | 4 | To rule it out, reduce the upper bound from 332 to 328. |
+| `extra_hits_beyond_request` | 95 | Even 98 hits leave at least 95 more hits to establish elsewhere. |
+| `extra_misses_beyond_request` | 0 | The request is large enough to look for four misses. Their existence is unknown. |
+| `unresolved_after_full_coverage` | 98 | Other days would remain unresolved even after 98 usable readings. |
+
+An agent may skip a job if the **only** aim requires more blocks than the request covers. Narrowing the range, checking an implementation and combining complementary archives can still be worthwhile. A zero shortfall gives no assurance of access, quality or a favorable value. Keep the same reporting rule for all outcomes. [How an agent should decide](architecture/decisions.md).
+
 ### Compare an additional log privately
 
 Use the [metadata format](examples/thermometer.json) and [CSV rules](#accepted-files) below. Preserve source attribution and the instrument's real timing, calibration and uncertainty. For this case the fields must match `NDBC station 46042`, `significant-wave-height`, `m` and two decimal places. The log can cover a smaller interval. Mark the 99.00 missing code with a blank value and status `missing`. Keep original quality flags and source files available separately. Never change instrument labels to force a match.

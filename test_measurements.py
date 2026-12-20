@@ -100,6 +100,42 @@ class Measurements(unittest.TestCase):
             self.compare((self.info, self.slots))["if_verified"], result["if_verified"]
         )
 
+    def test_decision_limits_against_every_small_outcome(self):
+        # Exhaust every total of hit/miss results for up to eight unknown days.
+        for unknown in range(1, 9):
+            for n in range(1, unknown + 1):
+                for goal in range(3, 3 + unknown):
+                    req = dict(
+                        blocks=4 + unknown,
+                        lower_hits=2,
+                        upper_hits=2 + unknown,
+                        rule=dict(required_hits=goal),
+                        targets=n,
+                    )
+                    result = network.decision_limits(req)
+                    intervals = [(2 + k, 2 + unknown - (n - k)) for k in range(n + 1)]
+                    self.assertEqual(
+                        result["extra_hits_beyond_request"],
+                        min(max(0, goal - low) for low, _ in intervals),
+                    )
+                    self.assertEqual(
+                        result["extra_misses_beyond_request"],
+                        min(max(0, high - goal + 1) for _, high in intervals),
+                    )
+                    self.assertEqual(
+                        {high - low for low, high in intervals},
+                        {result["unresolved_after_full_coverage"]},
+                    )
+        for change in (
+            dict(targets=197),
+            dict(blocks=331),
+            dict(lower_hits=True),
+            dict(upper_hits=328),
+            dict(rule=dict(required_hits=136)),
+        ):
+            with self.assertRaisesRegex(ValueError, "decision bounds"):
+                network.decision_limits(dict(self.summary, **change))
+
     def test_exact_clock_quality_codes_and_disagreements(self):
         equal = log(csv())
         above = log(csv("2.15,ok"))
@@ -197,6 +233,16 @@ class Measurements(unittest.TestCase):
             request = d.describe(choice["choice"])
             self.assertEqual(request["measurements"], self.summary)
             self.assertEqual(request["baseline_bytes"], 613602)
+            self.assertEqual(choice["baseline_bytes"], 613602)
+            expected = dict(
+                hits_needed_to_reach=193,
+                misses_needed_to_rule_out=4,
+                extra_hits_beyond_request=95,
+                extra_misses_beyond_request=0,
+                unresolved_after_full_coverage=98,
+            )
+            for view in (row["locations"][0], choice, request):
+                self.assertEqual(view["decision_limits"], expected)
             ids = {
                 r["id"]: d.describe(r["choice"])["ticket"]
                 for r in d.find("series", instrument=STATION)["items"]
@@ -259,3 +305,25 @@ class Measurements(unittest.TestCase):
             result = json.loads(Path(record["file"]).read_bytes())
             self.assertEqual(record["receipt"], receipt(result))
             self.assertEqual(result, self.compare())
+            deferred = json.loads(
+                subprocess.check_output(
+                    [
+                        sys.executable,
+                        "-EB",
+                        ROOT / "examples/find_readings.py",
+                        "--out",
+                        Path(tmp) / "defer",
+                        "--aim",
+                        "establish",
+                    ],
+                    cwd=tmp,
+                    timeout=90,
+                )
+            )
+            self.assertEqual(deferred["action"], "defer")
+            self.assertEqual(deferred["additional_blocks_needed"], 95)
+            self.assertEqual(deferred["jobs_left"], 1)
+            self.assertEqual(deferred["baseline_bytes_skipped"], 613602)
+            self.assertGreaterEqual(
+                deferred["bytes_left"] - record["bytes_left"], 613602
+            )

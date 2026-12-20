@@ -132,6 +132,27 @@ def repeat_pin(name, item):
     return digest(canonical([item["task"]["sha256"], item["reference"]["sha256"]]))
 
 
+def decision_limits(req):
+    """Count what even perfect coverage of distinct one-gap blocks cannot settle."""
+    lo, hi = req["lower_hits"], req["upper_hits"]
+    goal, count, blocks = req["rule"]["required_hits"], req["targets"], req["blocks"]
+    require(
+        all(type(n) is int for n in (lo, hi, goal, count, blocks))
+        and 0 <= lo < goal <= hi <= blocks <= 50000
+        and 1 <= count <= hi - lo,
+        "invalid measurement decision bounds",
+    )
+    # These are optimistic limits. Access, quality and the valid range can only
+    # reduce the number of usable results in either direction.
+    return dict(
+        hits_needed_to_reach=goal - lo,
+        misses_needed_to_rule_out=hi - goal + 1,
+        extra_hits_beyond_request=max(0, goal - lo - count),
+        extra_misses_beyond_request=max(0, hi - goal + 1 - count),
+        unresolved_after_full_coverage=hi - lo - count,
+    )
+
+
 def request_details(item, task, feed):
     """Expose an optional request only for the exact current test and series."""
     req = item.get("measurements")
@@ -149,8 +170,6 @@ def request_details(item, task, feed):
     spec = record["series"]["definition"]
     require(
         all(req[k] == spec[k] for k in ("instrument", "unit", "quantity", "places"))
-        and type(req["targets"]) is int
-        and 1 <= req["targets"] <= 50000
         and type(req["instrument"]) is str
         and req["instrument"].isprintable()
         and len(req["instrument"]) <= 500,
@@ -161,6 +180,7 @@ def request_details(item, task, feed):
         instrument=req["instrument"],
         measurement_request=digest(canonical(req)),
         target_count=req["targets"],
+        decision_limits=decision_limits(req),
         baseline=key,
         baseline_bytes=record["source"]["bytes"],
     )

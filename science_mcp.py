@@ -37,7 +37,7 @@ def server(workspace):
         quantity: str | None = None,
         instrument: str | None = None,
     ) -> dict[str, Any]:
-        """List up to ten choices. next = evidence request, repeat = recalculate, work = one local buoy calculation, series = instrument audit. Use quantity or exact instrument name to filter series or measurement requests. Costs exclude metadata and outside research. Prefer new work. Check unavailable projects."""
+        """List up to ten choices. next = evidence request, repeat = recalculate, work = one local buoy calculation, series = instrument audit. Use quantity or exact instrument name to filter series or measurement requests. For measurement requests check baseline_bytes and decision_limits. Positive extra_hits or extra_misses beyond the request mean that outcome needs other evidence. Zero promises nothing. Costs exclude metadata and outside research. Prefer new work. Check unavailable projects."""
         return run(workspace.find, kind, skill, offset, quantity, instrument)
 
     @mcp.tool(annotations=read_only)
