@@ -86,6 +86,7 @@ For CMP0116, examine the hard-band events in XMM observation 9328500003. Compare
 [All source records and terms](datasets.json)
 
 - [`astroos`](../../datasets/astroos.json) · AstroOS · 124 telescope tracks
+  - **[Interpretation notice](questions/sky-gaps.md#record-f63eeb63a74a)** · Evidence pending. The practice split holds out a UTC date. Seven leads are under 26 minutes and six share a target timestamp. This concerns the interpretation of the split. The positions and clocks are unchanged. Report actual lead times and check shared targets before treating the cases as independent overnight forecasts.
 - [`bodega-2022`](../../datasets/bodega-2022.json) · NDBC buoy 46013 · 2022 standard meteorology · 5389/8760 usable samples
 - [`bodega-2024`](../../datasets/bodega-2024.json) · Bodega Bay buoy 46013 · 2024 standard meteorology
 - [`bodega-waves`](../../datasets/bodega-waves.json) · Bodega Bay buoy 46013 · 2023 standard meteorology · 8330/8760 usable samples

@@ -8,6 +8,7 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
+import advisories
 import follow
 import influence
 import network
@@ -29,21 +30,33 @@ def selections(items):
     seen = set()
     for item in items:
         require(
-            type(item) is dict and set(item) <= {"repo", "id", "kind", "handle"},
+            type(item) is dict
+            and set(item) <= {"repo", "id", "kind", "handle", "sha256"},
             "unexpected watch fields",
         )
         repo = client.repo_name(item["repo"])
         kind, name = item["kind"], network.identifier(item["id"])
-        require(kind in ("question", "work", "series", "repeat"), "invalid watch kind")
+        require(
+            kind in ("question", "work", "series", "repeat", "dataset"),
+            "invalid watch kind",
+        )
         handle = item.get("handle")
         if handle is not None:
             alias(handle)
-            require(kind != "series", "series have no contributor profiles")
+            require(
+                kind not in ("series", "dataset"),
+                "sources have no contributor profiles",
+            )
             handle = handle.lower()
         key = (repo.lower(), kind, name)
         require(key not in seen, "duplicate watch")
         seen.add(key)
-        checked.append(dict(repo=repo, kind=kind, id=name, handle=handle))
+        selection = dict(repo=repo, kind=kind, id=name, handle=handle)
+        if "sha256" in item:
+            require(kind == "dataset", "only a dataset takes a source pin")
+            fingerprint(item["sha256"])
+            selection["sha256"] = item["sha256"]
+        checked.append(selection)
     require(
         len({x["repo"] for x in checked}) <= network.MAX_SOURCES, "too many publishers"
     )
@@ -191,6 +204,8 @@ def sensor(api, name):
 
 def changes(old, fresh, item):
     name, kind = item["id"], item["kind"]
+    if kind == "dataset":
+        return advisories.changes(old, fresh, name, item.get("sha256"))
     if kind == "repeat":
         after = returns.replay(fresh, name)
         if old is None:
@@ -323,14 +338,16 @@ def checkpoint(db, item, fresh):
     old = Reader(db, item["repo"], previous=row[0]) if row else None
     fresh.used = {fresh.head}
     change = changes(old, fresh, item)
-    if not row:
-        status = "started"
-    elif change is None:
-        status = "quiet"
-    else:
-        status = "changed"
+    status = "started" if not row else ("quiet" if change is None else "changed")
+    # A new subscriber must see pre-existing warnings on the very first poll.
+    if change is not None and (old or item["kind"] == "dataset"):
         summary, detail = change
-        summary = dict(item=item, before=old.head, after=fresh.head, change=summary)
+        summary = dict(
+            item=item,
+            before=old.head if old else None,
+            after=fresh.head,
+            change=summary,
+        )
         db.execute(
             "INSERT INTO notices(summary,detail) VALUES (?,?)",
             (encode(summary), encode(detail)),

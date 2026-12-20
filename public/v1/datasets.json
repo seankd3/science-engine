@@ -1,5 +1,17 @@
 {
   "astroos": {
+    "advisories": [
+      {
+        "action": "Report actual lead times and check shared targets before treating the cases as independent overnight forecasts.",
+        "property": "interpretation",
+        "proposal": "f63eeb63a74a432d09f8dcbeea6a3288197869bb1889eb0550a983a4d3789854",
+        "question": "sky-gaps",
+        "replaces": null,
+        "sha256": "9e584ad73880518dada2554db68fdd48f5fae539524b113c82e2ee293c358376",
+        "status": "open",
+        "summary": "The practice split holds out a UTC date. Seven leads are under 26 minutes and six share a target timestamp. This concerns the interpretation of the split. The positions and clocks are unchanged."
+      }
+    ],
     "challenges": [
       "next-night",
       "sky-gaps"

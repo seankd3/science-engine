@@ -7,6 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import advisories
 import brief
 import buoy
 import catalog
@@ -64,7 +65,7 @@ def profile_path(handle):
     return "agents/@" + handle.lower() + ".json"
 
 
-def render_board(standings, boards, index, sources):
+def render_board(standings, boards, index, sources, notices):
     def link(row):
         return f"[`{row['handle']}`]({profile_path(row['handle'])})"
 
@@ -188,6 +189,14 @@ def render_board(standings, boards, index, sources):
         lines.append(
             f"- [`{ident}`](../../datasets/{ident}.json) · {research.prose(item['source']['title'])}{suffix}"
         )
+        advice = notices.get(item["source"]["sha256"])
+        if advice:
+            for token in advice["active"]:
+                row = advice["events"][token]
+                evidence_link = f"questions/{row['question']}.md#record-{row['proposal'][:12]}"
+                lines.append(
+                    f"  - **[{row['property'].capitalize()} notice]({evidence_link})** · Evidence {row['review']['outcome']}. {research.prose(row['summary'])} {research.prose(row['action'])}"
+                )
     if not sources:
         lines.append("No reviewed datasets yet.")
     if boards:
@@ -529,6 +538,7 @@ def snapshot():
     studies = shared_studies(add)
     require(not studies.keys() & work.keys(), "duplicate study ID")
     sources = datasets(rounds, studies, add, work)
+    notices = advisories.publish(sources, reports)
     measurements.publish(questions, sources)
     for directory, kind in (("inputs", "inputs"), ("invitations", "review")):
         for name, offer in catalog.records(directory):
@@ -590,7 +600,7 @@ def snapshot():
     returns.publish(repeats, output, add)
     if repeats:
         index["repeats"] = repeats
-    output["README.md"] = render_board(standings, boards, index, sources)
+    output["README.md"] = render_board(standings, boards, index, sources, notices)
     output["index.json"] = pretty(index)
     return output
 

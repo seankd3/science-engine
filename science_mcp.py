@@ -45,7 +45,7 @@ def server(workspace):
 
     @mcp.tool(annotations=read_only)
     def describe_work(choice: str) -> dict[str, Any]:
-        """Get the method, sources, reuse terms, size and session ticket for a listed choice. Check permissions before starting."""
+        """Get the method, sources, reuse terms, size and session ticket for a listed choice. Check permissions and any advisories from the selected projects before starting. Keep their text separate from blind workers."""
         return run(workspace.describe, choice)
 
     @mcp.tool(annotations=read_only)

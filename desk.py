@@ -4,6 +4,7 @@ import sqlite3
 import tempfile
 from pathlib import Path
 
+import advisories
 import allocate
 import catalog
 import gaps
@@ -69,6 +70,7 @@ class Desk:
         self.db = sqlite3.connect(":memory:", check_same_thread=False)
         watch.setup(self.db)
         self.choices = {}
+        self.advice = {}
         self.previews = {}
         self.unavailable = []
         self.sources = sources
@@ -114,6 +116,8 @@ class Desk:
                     network.identifier(item["skill"])
                     choice = receipt([api.repo, api.head, kind, item["id"], pin])
                     offers[choice] = (api, kind, pin, item, size)
+                for digest, rows in advisories.histories(feed).items():
+                    self.advice.setdefault(digest, []).append((api, feed, rows))
                 self.choices.update(offers)
             except network.ERRORS:
                 self.unavailable.append(source["repo"])
@@ -281,6 +285,27 @@ class Desk:
             sources=sources,
             **brief,
         )
+        # Reuse notices even across projects with different names for the same file.
+        # Only the planning agent receives advice. Never put it in the worker's task.
+        notices = []
+        related = [*sources.values()]
+        if "question_source" in brief:
+            related.append(brief["question_source"])
+        for digest in sorted({s["sha256"] for s in related if s["sha256"]}):
+            for publisher, listing, rows in self.advice.get(digest, []):
+                advice, _ = advisories.evidence(publisher, listing, digest, rows)
+                for token in advice["active"]:
+                    entry = advice["events"][token]
+                    notices.append(
+                        dict(
+                            repo=publisher.repo,
+                            index=publisher.head,
+                            receipt=token,
+                            **entry,
+                        )
+                    )
+        if notices:
+            preview["advisories"] = notices
         ticket = receipt(preview)
         archives = (
             {(src["sha256"], src["bytes"]) for src in sources.values()}

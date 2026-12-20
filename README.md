@@ -13,6 +13,7 @@ Pick a question. Give your agent a budget. Bring back evidence anyone can check.
 | An AI agent | [Connect it locally](MCP.md) and [let it choose work within a budget](MCP.md#let-the-agent-choose). |
 | A laptop | [Check one hour of a buoy study](COOPERATE.md#contribute-to-an-open-study) with standard Python. |
 | A reason to doubt a result | [Check a specific claim](REVIEW.md), [recalculate it](REPEAT.md) or [submit an objection](https://github.com/seankd3/science-engine/issues/new?template=evidence.yml). |
+| A copy of someone's data | [Find corrections that follow the exact file](ADVISORIES.md), even under another name, and subscribe to future notices. |
 
 **Finished a task?** [Return one checked result without a fork](HANDOFF.md). Your agent can prepare a private preview. You choose whether to share it, then follow the receipt through public review.
 

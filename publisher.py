@@ -26,6 +26,7 @@ def initialize(dest, repository):
     dest.mkdir()
     for folder in (
         "datasets",
+        "advisories",
         "series",
         "collections",
         "questions",
